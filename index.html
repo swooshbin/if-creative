@@ -7,22 +7,23 @@
   <meta name="description" content="IF Creative is a platform focused on creativity, visual, AIGC, and tech." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- ======================================================================
-       VIEW 1: HERO AIRDROP STAGE (Exact 82.6% x 75.6% Card + Dynamic Fresco Backdrop)
+       VIEW 1: HERO AIRDROP STAGE (Exact 82.6% x 75.6% Card + Micro Decode Trail)
        ====================================================================== -->
   <div class="fresco-shell" id="heroView">
     <!-- Dynamic Living Renaissance Fresco Backdrop -->
     <div class="fresco-motion-bg" id="frescoMotionBg" aria-hidden="true"></div>
     <canvas class="fresco-motes-canvas" id="frescoMotesCanvas" aria-hidden="true"></canvas>
 
-    <!-- Rounded White Gallery Card (Expands seamlessly into Pure-White Gallery Portal on Start) -->
+    <!-- Rounded White Gallery Card -->
     <main class="stage-card" id="stageCard">
-      <canvas class="watermark-canvas" id="watermarkCanvas" aria-hidden="true"></canvas>
       <div class="card-halo" aria-hidden="true"></div>
+      <!-- Interactive Micro-Scale "IF CREATIVE" Dense Character Decode Loop Canvas -->
+      <canvas class="decode-canvas" id="decodeCanvas" aria-hidden="true"></canvas>
 
       <!-- Pure Hero Interactive Stage -->
       <section class="hero-stage" id="heroStage" aria-label="IF Creative Interactive AirDrop Stage">
@@ -135,7 +136,7 @@
   </div>
 
   <!-- ======================================================================
-       SEAMLESS ARCHITECTURAL PORTAL VEIL (Pure White Light Bloom — Zero Fake Stripes!)
+       SEAMLESS ARCHITECTURAL PORTAL VEIL
        ====================================================================== -->
   <div class="portal-veil" id="portalVeil" aria-hidden="true">
     <div class="portal-sheen"></div>
@@ -146,9 +147,9 @@
   </div>
 
   <!-- ======================================================================
-       VIEW 2: FULL-WIDTH PURE-WHITE (#FFFFFF) 4-COLUMN SALON + NATIVE VELVET CURTAINS
+       VIEW 2: PURE-WHITE (#FFFFFF) 24-PIECE WATERFALL MUSEUM + VELVET CURTAINS
        ====================================================================== -->
-  <section class="gallery-view" id="galleryView" aria-label="IF Creative Salon Exhibition Gallery" aria-hidden="true">
+  <section class="gallery-view" id="galleryView" aria-label="IF Creative Curated Waterfall Gallery" aria-hidden="true">
     <!-- Native Unstretched Photorealistic Tied-Back Dark-Crimson Velvet Opera Curtains -->
     <div class="velvet-curtain velvet-curtain-left" id="velvetLeft" aria-hidden="true">
       <img src="./assets/curtain-velvet-left.png" alt="" draggable="false" />
@@ -157,7 +158,7 @@
       <img src="./assets/curtain-velvet-right.png" alt="" draggable="false" />
     </div>
 
-    <!-- Scrollable Pure-White Full-Width 4-Column Salon Wall -->
+    <!-- Scrollable Pure-White Waterfall Wall -->
     <div class="gallery-scroll" id="galleryScroll">
       <header class="gallery-topbar">
         <button type="button" class="gallery-back-btn" id="btnBackHero" aria-label="Return to IF Creative Hero">
@@ -167,35 +168,67 @@
         <div class="gallery-title-mini">
           <span class="mini-eyebrow">IF CREATIVE</span>
           <span class="mini-sep">·</span>
-          <span class="mini-sub">Selected Brand Salon</span>
+          <span class="mini-sub">Curated Visual Archive · 24 Works</span>
         </div>
       </header>
 
-      <!-- Full-Width 4-Column Densely Packed Ornate Frame Salon Wall -->
+      <!-- 4-Column Wide-Spaced Waterfall Museum Wall -->
       <div class="salon-wall" id="salonWall"></div>
     </div>
-  </section>
 
-  <!-- Museum Artwork Inspection Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <button type="button" class="lb-close" id="lbClose" aria-label="Close artwork view">×</button>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous artwork">‹</button>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next artwork">›</button>
-    <div class="lb-stage">
-      <div class="lb-frame-box" id="lbFrameBox">
-        <div class="lb-art-aperture" id="lbArtAperture">
-          <img id="lbImage" src="" alt="" />
+    <!-- ====================================================================
+         HOVER CLOSE-UP SPOTLIGHT & APPLE-INSPIRED EDITORIAL PROJECT PANEL
+         Dimmed museum theater backdrop + magnified close-up + right Apple typography
+         ==================================================================== -->
+    <div class="hover-spotlight" id="hoverSpotlight" aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="spTitle">
+      <div class="sp-backdrop" id="spBackdrop"></div>
+
+      <!-- Navigation controls shown smoothly when pinned/clicked -->
+      <button type="button" class="sp-ctrl sp-close" id="spClose" aria-label="Close close-up view">×</button>
+      <button type="button" class="sp-ctrl sp-prev" id="spPrev" aria-label="Previous work">‹</button>
+      <button type="button" class="sp-ctrl sp-next" id="spNext" aria-label="Next work">›</button>
+
+      <div class="sp-stage" id="spStage">
+        <!-- Left: Magnified Crisp Framed Artwork Close-Up -->
+        <div class="sp-visual">
+          <div class="sp-frame-box" id="spFrameBox">
+            <div class="sp-art-aperture" id="spArtAperture">
+              <img id="spImage" src="" alt="" />
+            </div>
+            <img id="spFrameOverlay" class="sp-frame-overlay" src="" alt="" aria-hidden="true" />
+          </div>
         </div>
-        <img id="lbFrameOverlay" class="lb-frame-overlay" src="" alt="" aria-hidden="true" />
-      </div>
-      <div class="lb-meta">
-        <div class="lb-brand" id="lbBrand"></div>
-        <h3 class="lb-title" id="lbTitle"></h3>
-        <p class="lb-desc" id="lbDesc"></p>
-        <div class="lb-tags" id="lbTags"></div>
+
+        <!-- Right: Apple.com Editorial Specification & Project Story Panel -->
+        <aside class="sp-apple-panel" id="spApplePanel">
+          <div class="apple-eyebrow" id="spEyebrow"></div>
+          <h2 class="apple-title" id="spTitle"></h2>
+          <div class="apple-subtitle" id="spSubtitle"></div>
+          <p class="apple-desc" id="spDesc"></p>
+
+          <div class="apple-divider" aria-hidden="true"></div>
+
+          <dl class="apple-specs">
+            <div class="apple-spec-col">
+              <dt>项目时间</dt>
+              <dd id="spDate"></dd>
+            </div>
+            <div class="apple-spec-col">
+              <dt>视觉类目</dt>
+              <dd id="spCategory"></dd>
+            </div>
+            <div class="apple-spec-col">
+              <dt>画框工艺</dt>
+              <dd id="spCraft"></dd>
+            </div>
+          </dl>
+
+          <div class="apple-tags" id="spTags"></div>
+          <div class="apple-hint" id="spHint">移开指针返回展墙 · 点击可固定并切换浏览</div>
+        </aside>
       </div>
     </div>
-  </div>
+  </section>
 
   <script src="./app.js"></script>
 </body>

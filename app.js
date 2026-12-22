@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IF Creative — Exact Reference Hero + Portal Push-In + 4-Column Salon Wall
+   IF Creative — V6 Micro-Decode Hero + 24-Work Simplified Museum Waterfall + Apple Spotlight
    ========================================================================== */
 (() => {
   'use strict';
@@ -10,7 +10,7 @@
   const frescoMotesCanvas = document.getElementById('frescoMotesCanvas');
   const stageCard = document.getElementById('stageCard');
   const heroStage = document.getElementById('heroStage');
-  const watermarkCanvas = document.getElementById('watermarkCanvas');
+  const decodeCanvas = document.getElementById('decodeCanvas');
   const fxCanvas = document.getElementById('fxCanvas');
   const handLeftEl = document.getElementById('handLeft');
   const handRightEl = document.getElementById('handRight');
@@ -33,19 +33,26 @@
   const salonWall = document.getElementById('salonWall');
   const btnBackHero = document.getElementById('btnBackHero');
 
-  // Lightbox DOM
-  const lightbox = document.getElementById('lightbox');
-  const lbFrameBox = document.getElementById('lbFrameBox');
-  const lbArtAperture = document.getElementById('lbArtAperture');
-  const lbImage = document.getElementById('lbImage');
-  const lbFrameOverlay = document.getElementById('lbFrameOverlay');
-  const lbBrand = document.getElementById('lbBrand');
-  const lbTitle = document.getElementById('lbTitle');
-  const lbDesc = document.getElementById('lbDesc');
-  const lbTags = document.getElementById('lbTags');
-  const lbClose = document.getElementById('lbClose');
-  const lbPrev = document.getElementById('lbPrev');
-  const lbNext = document.getElementById('lbNext');
+  // Hover Close-Up Spotlight & Apple Editorial Panel DOM
+  const hoverSpotlight = document.getElementById('hoverSpotlight');
+  const spBackdrop = document.getElementById('spBackdrop');
+  const spStage = document.getElementById('spStage');
+  const spFrameBox = document.getElementById('spFrameBox');
+  const spArtAperture = document.getElementById('spArtAperture');
+  const spImage = document.getElementById('spImage');
+  const spFrameOverlay = document.getElementById('spFrameOverlay');
+  const spEyebrow = document.getElementById('spEyebrow');
+  const spTitle = document.getElementById('spTitle');
+  const spSubtitle = document.getElementById('spSubtitle');
+  const spDesc = document.getElementById('spDesc');
+  const spDate = document.getElementById('spDate');
+  const spCategory = document.getElementById('spCategory');
+  const spCraft = document.getElementById('spCraft');
+  const spTags = document.getElementById('spTags');
+  const spHint = document.getElementById('spHint');
+  const spClose = document.getElementById('spClose');
+  const spPrev = document.getElementById('spPrev');
+  const spNext = document.getElementById('spNext');
 
   const ORB_SPECS = [
     { id: 0, arcX: 0.398, arcY: 0.256, sizeRatio: 0.054, minPx: 42, maxPx: 80,  phase: 0.0, amp: 4.5 },
@@ -55,125 +62,225 @@
   ];
 
   // =========================================================================
-  // 11 DISTINCT REAL CARVED BAROQUE / ROCOCO / ANTIQUE MUSEUM FRAMES
+  // 12 CRISP SIMPLIFIED MUSEUM FRAMES (Zero JPEG blur, 45-deg mitered joinery)
   // =========================================================================
   const FRAMES = {
-    antGoldLand:    { src: './assets/frames/frame-ant-1.png',          w: 355, h: 266, l: 11.2, r: 11.2, t: 14.6, b: 14.6 },
-    antBrassTall:   { src: './assets/frames/frame-ant-2.png',          w: 386, h: 524, l: 11.6, r: 11.6, t: 8.1,  b: 8.9  },
-    antBronzeSq:    { src: './assets/frames/frame-ant-3.png',          w: 358, h: 352, l: 14.2, r: 14.8, t: 14.4, b: 14.4 },
-    antMiniJewel:   { src: './assets/frames/frame-ant-4.png',          w: 224, h: 160, l: 10.4, r: 10.4, t: 13.4, b: 14.6 },
-    antRosetteSq:   { src: './assets/frames/frame-ant-5.png',          w: 246, h: 224, l: 19.0, r: 19.0, t: 21.8, b: 18.4 },
-    antFiligree:    { src: './assets/frames/frame-ant-6.png',          w: 386, h: 506, l: 19.3, r: 19.3, t: 15.0, b: 14.6 },
-    antScrollWide:  { src: './assets/frames/frame-ant-7.png',          w: 556, h: 480, l: 13.0, r: 13.0, t: 16.3, b: 16.7 },
-    rococoWhite:    { src: './assets/frames/frame-rococo-white.png',   w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoGold:     { src: './assets/frames/frame-rococo-gold.png',    w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoObsidian: { src: './assets/frames/frame-rococo-obsidian.png',w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoBronze:   { src: './assets/frames/frame-rococo-bronze.png',  w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 }
+    brassLand:      { src: './assets/frames/simp-brass-land.png',       w: 1080, h: 810,  l: 8.70,  r: 8.70,  t: 11.60, b: 11.60, craft: '拉丝古董金框' },
+    walnutWide:     { src: './assets/frames/simp-walnut-wide.png',      w: 1120, h: 700,  l: 4.64,  r: 4.64,  t: 7.43,  b: 7.43,  craft: '胡桃木金线框' },
+    oakMatSq:       { src: './assets/frames/simp-oak-mat-sq.png',       w: 960,  h: 960,  l: 11.25, r: 11.25, t: 11.25, b: 11.25, craft: '白橡木卡纸框' },
+    obsidianMat:    { src: './assets/frames/simp-obsidian-mat-port.png',w: 900,  h: 1125, l: 11.33, r: 11.33, t: 9.07,  b: 9.07,  craft: '黑曜石卡纸框' },
+    flutedGold:     { src: './assets/frames/simp-fluted-gold-port.png', w: 900,  h: 1125, l: 6.67,  r: 6.67,  t: 5.33,  b: 5.33,  craft: '香槟金细槽框' },
+    beadedBrass:    { src: './assets/frames/simp-beaded-brass-tall.png',w: 840,  h: 1260, l: 6.43,  r: 6.43,  t: 4.29,  b: 4.29,  craft: '简约珠边金框' },
+    ivoryCove:      { src: './assets/frames/simp-ivory-cove-port.png',  w: 900,  h: 1125, l: 6.22,  r: 6.22,  t: 4.98,  b: 4.98,  craft: '象牙凹槽金线' },
+    bronzeStepSq:   { src: './assets/frames/simp-bronze-step-sq.png',   w: 960,  h: 960,  l: 5.63,  r: 5.63,  t: 5.63,  b: 5.63,  craft: '烟熏古铜梯框' },
+    blackGoldTall:  { src: './assets/frames/simp-black-gold-tall.png',  w: 840,  h: 1260, l: 12.14, r: 12.14, t: 8.10,  b: 8.10,  craft: '黑金双层卡纸' },
+    oakSlimLand:    { src: './assets/frames/simp-oak-slim-land.png',    w: 1080, h: 810,  l: 3.89,  r: 3.89,  t: 5.19,  b: 5.19,  craft: '原木极简细框' },
+    champagneMat:   { src: './assets/frames/simp-champagne-mat-tall.png',w: 840, h: 1260, l: 11.19, r: 11.19, t: 7.46,  b: 7.46,  craft: '缎面香槟卡纸' },
+    heritageGold:   { src: './assets/frames/simp-heritage-gold-port.png',w: 640, h: 741,  l: 18.50, r: 18.80, t: 15.20, b: 16.00, craft: '精修典藏金框' }
   };
 
   // =========================================================================
-  // 13 BRAND EXHIBITS SPREAD ACROSS FULL-WIDTH 4-COLUMN SALON WALL
-  // Outer columns (Col 0 & Col 3) tuck organically beneath the upper velvet curve!
-  // Balanced heights across all 4 columns; ZERO clipped frames!
+  // 24 CURATED EXHIBITS FROM BINSPACE IMAGE ARCHIVE (4-Column Waterfall)
   // =========================================================================
   const EXHIBITS = [
-    // --- COL 0 (Outer Left — hugs left velvet curtain!) ---
+    // --- COL 0 (Outer Left — 6 works, starts below upper left velvet arch) ---
     {
-      id: 0, col: 0, order: 2, frameKey: 'antGoldLand', sizeClass: '',
-      brand: '奥迪 Audi', title: 'Monolith of Light', year: '2026',
-      cover: './assets/gallery/cover-audi.jpg',
-      tags: ['Automotive Visual', 'AIGC Concept', 'Light Architecture'],
-      desc: '粗野主义光影建筑与拉丝钛金属流线雕塑对话，在镜面黑曜水池之上呈现未来德系工业美学。'
+      id: 0, col: 0, order: 2, frameKey: 'brassLand', sizeClass: '',
+      title: '极地重型越野概念', subtitle: 'Polar Expedition Rig',
+      date: '2026 年 11 月', category: '工业概念视觉',
+      cover: './assets/gallery/bin-03.jpg',
+      tags: ['工业设计', '概念载具', '硬核科幻'],
+      desc: '蓝白高识别度涂装与全地形重型底盘在极地雪原中建立强烈体量对比，通过冷冽大气透视强化未来科考载具的工程真实感。'
     },
     {
-      id: 1, col: 0, order: 4, frameKey: 'antFiligree', sizeClass: '',
-      brand: '一汽红旗', title: 'Crimson Ascension', year: '2026',
-      cover: './assets/gallery/cover-hongqi.jpg',
-      tags: ['Brand Sculpture', 'Oriental Modernism', 'Spatial Key Visual'],
-      desc: '以东方朱漆与香槟金锻造的垂直雕塑视觉，将红旗经典中轴意象凝练为当代美术馆级的空间语言。'
+      id: 1, col: 0, order: 5, frameKey: 'blackGoldTall', sizeClass: '',
+      title: 'Nike 暗调运动墨镜大片', subtitle: 'Shadow Pace · Editorial',
+      date: '2026 年 09 月', category: '品牌人物摄影',
+      cover: './assets/gallery/bin-07.jpg',
+      tags: ['Nike', '人物摄影', '暗调光影'],
+      desc: '以高反差单侧硬光雕琢面部轮廓与流线运动镜片反光，将克制沉静的专注气息浓缩进极简肖像构图。'
     },
     {
-      id: 2, col: 0, order: 7, frameKey: 'rococoWhite', sizeClass: 'is-compact',
-      brand: '微信派', title: 'Luminous Dialogue', year: '2026',
-      cover: './assets/gallery/cover-wechat.jpg',
-      tags: ['Editorial Photography', 'Glass Craft', 'Brand Story'],
-      desc: '两枚吹制玉青与乳白玻璃球体在午后斜阳中投射交织的焦散光斑，以诗意材质隐喻人与人的温和连接。'
-    },
-
-    // --- COL 1 (Inner Left — rises right to top!) ---
-    {
-      id: 3, col: 1, order: 0, frameKey: 'antBrassTall', sizeClass: '',
-      brand: 'ima.copilot', title: 'Atrium of Light', year: '2026',
-      cover: './assets/gallery/cover-ima.jpg',
-      tags: ['AI Spatial Visual', 'Knowledge Architecture', 'AIGC'],
-      desc: '悬浮于纯白中庭的透明玻璃知识切片与微光星图，将个人知识库的思考脉络具象为静谧建筑装置。'
+      id: 2, col: 0, order: 8, frameKey: 'bronzeStepSq', sizeClass: 'is-compact',
+      title: '银灰复古宽体概念跑车', subtitle: 'Silver GT Prototype',
+      date: '2026 年 07 月', category: '3D 载具视觉',
+      cover: './assets/gallery/bin-05.jpg',
+      tags: ['汽车设计', '3D 渲染', '极简工业'],
+      desc: '融合七十年代宽体赛车比例与当代拉丝液态银漆面，在纯白棚拍无影环境中纯粹呈现机械曲面张力。'
     },
     {
-      id: 4, col: 1, order: 3, frameKey: 'antBronzeSq', sizeClass: 'is-compact',
-      brand: 'OPPO', title: 'Optics in Silence', year: '2026',
-      cover: './assets/gallery/cover-oppo.jpg',
-      tags: ['Optical Craft', 'Minimalist Print', 'Hardware Aesthetic'],
-      desc: '精密光学镜环与温和翡翠色散光晕，致敬极简工业设计在光影折射中的克制之美。'
+      id: 3, col: 0, order: 11, frameKey: 'ivoryCove', sizeClass: '',
+      title: '白色护目镜机能风肖像', subtitle: 'Alpine Technical Study',
+      date: '2026 年 04 月', category: '机能时尚摄影',
+      cover: './assets/gallery/bin-10.jpg',
+      tags: ['机能风', '高寒装备', '极简黑白'],
+      desc: '哑光黑冲锋廓形与纯白针织面罩形成鲜明结构层次，以低温自然光定格先锋机能服饰的雕塑质感。'
     },
     {
-      id: 5, col: 1, order: 6, frameKey: 'rococoObsidian', sizeClass: '',
-      brand: 'CapCut', title: 'Kinetic Cut · Vol. IV', year: '2026',
-      cover: './assets/gallery/cover-capcut.jpg',
-      tags: ['Motion Identity', '3D Art Direction', 'Global Campaign'],
-      desc: '围绕剪辑节奏与立体黑曜石符号重构的 CapCut 视觉实验，探索动态影像在极简画廊中的静止张力。'
-    },
-
-    // --- COL 2 (Inner Right — rises right to top!) ---
-    {
-      id: 6, col: 2, order: 1, frameKey: 'rococoGold', sizeClass: '',
-      brand: '追觅科技', title: 'Aero Vortex', year: '2026',
-      cover: './assets/gallery/cover-dreame.jpg',
-      tags: ['Industrial Art', 'CGI Simulation', 'High-Speed Aesthetics'],
-      desc: '以高速数字马达涡轮为灵感打造的悬浮镜面钛合金流体雕塑，让不可见的气流轨迹化作精密艺术品。'
+      id: 4, col: 0, order: 14, frameKey: 'champagneMat', sizeClass: '',
+      title: 'Still Young 橙黑工业识别', subtitle: 'Industrial Identity System',
+      date: '2025 年 11 月', category: '品牌视觉全案',
+      cover: './assets/gallery/bin-20.jpg',
+      tags: ['视觉识别', '工业仓储', '橙黑美学'],
+      desc: '从工业周转箱编号系统与金属推车结构汲取灵感，以高饱和安全橙搭配冷静灰白网格重塑街头品牌辨识度。'
     },
     {
-      id: 7, col: 2, order: 3, frameKey: 'antMiniJewel', sizeClass: 'is-jewel',
-      brand: '字节跳动', title: 'Prism Rhythm', year: '2026',
-      cover: './assets/gallery/cover-bytedance.jpg',
-      tags: ['Architectural Prism', 'Brand System', 'Spectral Light'],
-      desc: '四根斜切二向色玻璃棱柱在日光中庭依次跃升，将品牌律动基因转化为通透的光谱空间装置。'
-    },
-    {
-      id: 8, col: 2, order: 5, frameKey: 'antScrollWide', sizeClass: '',
-      brand: '美团青山计划', title: 'Glass Terraces', year: '2026',
-      cover: './assets/gallery/cover-meituan.jpg',
-      tags: ['Eco Installation', 'Spatial Art', 'Sustainability'],
-      desc: '层叠翡翠玻璃筑起微雾青山，在自然天光与石灰岩静水之间演绎环保与未来生态的东方诗学。'
-    },
-    {
-      id: 9, col: 2, order: 8, frameKey: 'antRosetteSq', sizeClass: 'is-jewel',
-      brand: '豆包', title: 'Playful Intelligence', year: '2026',
-      cover: './assets/gallery/cover-doubao.jpg',
-      tags: ['Character Craft', 'Soft 3D', 'AIGC Campaign'],
-      desc: '柔和日光拱门与蔚蓝通透光晕相映，让亲和灵动的 AI 角色符号呈现出当代艺术藏品般的质感。'
+      id: 5, col: 0, order: 17, frameKey: 'oakSlimLand', sizeClass: '',
+      title: '橙色弹力绳与金属环', subtitle: 'Tension Study · Vol. 04',
+      date: '2025 年 07 月', category: '3D 材质实验',
+      cover: './assets/gallery/bin-19.jpg',
+      tags: ['3D 材质', '力学构图', '极简静物'],
+      desc: '围绕编织尼龙弹力绳与CNC精雕阳极金属环的张力平衡展开，通过克制留白让物理质感本身成为画面主角。'
     },
 
-    // --- COL 3 (Outer Right — hugs right velvet curtain!) ---
+    // --- COL 1 (Inner Left — 6 works, starts cleanly at top) ---
     {
-      id: 10, col: 3, order: 2, frameKey: 'antGoldLand', sizeClass: '',
-      brand: '美的集团', title: 'Porcelain Breeze', year: '2026',
-      cover: './assets/gallery/cover-midea.jpg',
-      tags: ['Spatial Climate', 'Sculptural Ribbon', 'Home Aesthetics'],
-      desc: '流动的哑光白瓷飘带横贯日光美术馆，以雕塑化的柔和曲率诠释空气、温度与家的静谧律动。'
+      id: 6, col: 1, order: 0, frameKey: 'flutedGold', sizeClass: '',
+      title: 'Nike 绿茵光影足球', subtitle: 'Pitch Geometry',
+      date: '2026 年 12 月', category: '运动商业摄影',
+      cover: './assets/gallery/bin-06.jpg',
+      tags: ['Nike', '几何光影', '户外摄影'],
+      desc: '午后斜阳在中圈白线与深翠草坪上切出锐利阴影，以俯视几何构图礼赞竞技场开球瞬间的静谧力量。'
     },
     {
-      id: 11, col: 3, order: 5, frameKey: 'rococoBronze', sizeClass: '',
-      brand: 'NIKE', title: 'Form of Velocity', year: '2026',
-      cover: './assets/gallery/cover-nike.jpg',
-      tags: ['Kinetic Poster', 'Sports Innovation', 'Visual System'],
-      desc: '暗红建筑光晕与银丝速度弧线共同托起立体黑曜石 Swoosh，在静态画框内封存爆发前的速度势能。'
+      id: 7, col: 1, order: 3, frameKey: 'walnutWide', sizeClass: '',
+      title: '电视头机器人风格化场景', subtitle: 'Retro-Bot Narrative',
+      date: '2026 年 10 月', category: '3D 电影感场景',
+      cover: './assets/gallery/bin-11.jpg',
+      tags: ['风格化 3D', '叙事分镜', '赛博复古'],
+      desc: '将复古显像管角色置入高对比冷暖补光剧场中，融合手绘笔触材质与电影广角镜头语言构建荒诞趣味世界观。'
     },
     {
-      id: 12, col: 3, order: 7, frameKey: 'rococoWhite', sizeClass: 'is-compact',
-      brand: '腾讯元宝', title: 'Harmony · AI', year: '2026',
-      cover: './assets/gallery/cover-yuanbao.jpg',
-      tags: ['AI Brand Visual', 'Eastern Futurism', '3D Emblem'],
-      desc: '在深邃青玉光晕与极简几何圆弧之中，重新演绎东方太极平衡与 AI 智能伙伴的温度。'
+      id: 8, col: 1, order: 6, frameKey: 'obsidianMat', sizeClass: '',
+      title: 'Louis Vuitton 橙色俯拍网球场', subtitle: 'Court Monogram',
+      date: '2026 年 08 月', category: '奢品创意视觉',
+      cover: './assets/gallery/bin-14.jpg',
+      tags: ['奢侈品', '上帝视角', '红土色彩'],
+      desc: '以经典红土网球场为画布嵌入品牌暗纹图腾，借助垂直航拍视角将优雅运动瞬间化作当代平面艺术挂毯。'
+    },
+    {
+      id: 9, col: 1, order: 9, frameKey: 'oakMatSq', sizeClass: 'is-compact',
+      title: 'LV × NBA 联名篮球架装置', subtitle: 'Court Sculpture 3D',
+      date: '2026 年 05 月', category: '3D 联名空间',
+      cover: './assets/gallery/bin-17.webp',
+      tags: ['跨界联名', '空间装置', 'CGI 渲染'],
+      desc: '打破街头篮球场与高级时装工坊的边界，在洁净画廊光线下重构极具收藏属性的三维联名雕塑装置。'
+    },
+    {
+      id: 10, col: 1, order: 12, frameKey: 'beadedBrass', sizeClass: '',
+      title: '蓝光暗调黑色篮球静物', subtitle: 'Nocturne Leather',
+      date: '2026 年 01 月', category: '静物光影摄影',
+      cover: './assets/gallery/bin-08.jpg',
+      tags: ['静物摄影', '深蓝轮廓光', '材质肌理'],
+      desc: '以深邃钴蓝轮廓光轻扫磨砂黑色球面颗粒，在克制的低照度层次里呈现近乎雕塑般的现代运动器物美学。'
+    },
+    {
+      id: 11, col: 1, order: 15, frameKey: 'bronzeStepSq', sizeClass: '',
+      title: 'Nike 透明真空袋概念', subtitle: 'Vacuum Archive · 01',
+      date: '2025 年 09 月', category: '产品概念艺术',
+      cover: './assets/gallery/bin-23.jpg',
+      tags: ['Nike', '包装实验', '波普概念'],
+      desc: '将立体黑曜石 Swoosh 封存于带条码标签的真空塑封袋中，以档案标本般的幽默视角解构潮流符号价值。'
+    },
+
+    // --- COL 2 (Inner Right — 6 works, starts cleanly at top) ---
+    {
+      id: 12, col: 2, order: 1, frameKey: 'obsidianMat', sizeClass: '',
+      title: '银色金属眼镜冷调肖像', subtitle: 'Chrome Gaze',
+      date: '2026 年 12 月', category: '未来感时尚大片',
+      cover: './assets/gallery/bin-09.jpg',
+      tags: ['未来时尚', '液态镜面', '高调棚拍'],
+      desc: '高纯度白光与镜面液态银眼镜构成极具穿透力的视觉焦点，对称手势强化冷静、先锋的当代未来主义气质。'
+    },
+    {
+      id: 13, col: 2, order: 4, frameKey: 'heritageGold', sizeClass: '',
+      title: 'Craig Green 雕塑感机能马甲', subtitle: 'Kinetic Armor',
+      date: '2026 年 10 月', category: '先锋时装视觉',
+      cover: './assets/gallery/bin-16.jpg',
+      tags: ['先锋时装', '结构雕塑', '中性色调'],
+      desc: '模压护甲轮廓与建筑褶皱结构交错叠合，在柔和暖灰光影下展现出介于工业盔甲与高级成衣之间的雕塑张力。'
+    },
+    {
+      id: 14, col: 2, order: 7, frameKey: 'walnutWide', sizeClass: '',
+      title: 'Nike 金属徽章与橙色丝带', subtitle: 'Medal & Kinetic Ribbon',
+      date: '2026 年 07 月', category: '品牌 3D 动效静帧',
+      cover: './assets/gallery/bin-22.jpg',
+      tags: ['Nike', '3D 金属', '丝带动力学'],
+      desc: '精工拉丝纪念章与高饱和橙色织带在空中轻盈缠绕，捕捉动态流体模拟中最具仪式感的定格瞬间。'
+    },
+    {
+      id: 15, col: 2, order: 10, frameKey: 'ivoryCove', sizeClass: '',
+      title: 'Nike Move To Zero 环保海报', subtitle: 'Refresh Your Old Gear',
+      date: '2026 年 03 月', category: '整合平面排版',
+      cover: './assets/gallery/bin-01.jpg',
+      tags: ['Nike', '可持续设计', '杂志排版'],
+      desc: '将再生颗粒跑鞋特写、低角度动感人像与经典衬线排版有机编排，清晰传递循环再生的现代环保主张。'
+    },
+    {
+      id: 16, col: 2, order: 13, frameKey: 'blackGoldTall', sizeClass: '',
+      title: 'NOMAD 户外登山扣海报', subtitle: 'Alpine Hardware',
+      date: '2025 年 12 月', category: '户外品牌视觉',
+      cover: './assets/gallery/bin-21.jpg',
+      tags: ['户外美学', '精工金属', '平面海报'],
+      desc: '阳极氧化朱红登山扣悬垂于冷蓝雪山岩壁之前，以极简中心构图与高反差字标彰显专业户外装备的可靠感。'
+    },
+    {
+      id: 17, col: 2, order: 16, frameKey: 'brassLand', sizeClass: '',
+      title: '赛博机械臂与全息人像', subtitle: 'Cybernetic Halo',
+      date: '2025 年 08 月', category: '科幻概念插画',
+      cover: './assets/gallery/bin-12.jpg',
+      tags: ['赛博朋克', '概念艺术', '全息光效'],
+      desc: '精密机械臂环绕半透明全息数据薄膜，在冷暖光束交汇处探讨人体感性与智能机械共生的未来美学。'
+    },
+
+    // --- COL 3 (Outer Right — 6 works, starts below upper right velvet arch) ---
+    {
+      id: 18, col: 3, order: 2, frameKey: 'oakSlimLand', sizeClass: '',
+      title: '极地蓝白模块化科考车', subtitle: 'Modular Arctic Rover',
+      date: '2026 年 11 月', category: '工业造型设计',
+      cover: './assets/gallery/bin-04.jpg',
+      tags: ['模块化设计', '载具概念', '硬表面'],
+      desc: '六轮独立悬挂搭配可替换太阳能舱体模块，以精准的等轴测透视与细腻做旧贴图展示完整工业设定。'
+    },
+    {
+      id: 19, col: 3, order: 5, frameKey: 'flutedGold', sizeClass: '',
+      title: 'Nike 暗调街头篮球场俯拍', subtitle: 'Midnight Arena',
+      date: '2026 年 08 月', category: '空间航拍摄影',
+      cover: './assets/gallery/bin-13.jpg',
+      tags: ['Nike', '球场空间', '夜景灯光'],
+      desc: '环形桁架射灯照亮暗夜球场木纹中心，高机位对称视角将城市街头赛场转化为充满戏剧张力的光影剧场。'
+    },
+    {
+      id: 20, col: 3, order: 8, frameKey: 'oakMatSq', sizeClass: 'is-compact',
+      title: '白色针织头套与雪镜', subtitle: 'Monochrome Snow',
+      date: '2026 年 06 月', category: '极简时尚人像',
+      cover: './assets/gallery/bin-18.jpg',
+      tags: ['极简冬装', '质感对比', '冷调人像'],
+      desc: '粗针毛线织物纹理、蓬松哑光羽绒与深邃墨镜镜片在同一纯白色系中层层递进，诠释克制而锋利的冰雪摩登感。'
+    },
+    {
+      id: 21, col: 3, order: 11, frameKey: 'heritageGold', sizeClass: '',
+      title: 'Lucky Bite 3D 红金毒蛇海报', subtitle: 'Crimson Serpent · 3D',
+      date: '2026 年 02 月', category: '商业 3D 海报',
+      cover: './assets/gallery/bin-02.jpg',
+      tags: ['3D 视觉', '红金质感', '商业主视觉'],
+      desc: '盘绕筹码与玉质元素的炽红金属毒蛇在暗红聚光中蓄势待发，融合华丽戏剧光影与高完成度商业排版。'
+    },
+    {
+      id: 22, col: 3, order: 14, frameKey: 'champagneMat', sizeClass: '',
+      title: 'ArcMatrix 渐变光球视觉', subtitle: 'Luminous Gradient',
+      date: '2025 年 10 月', category: '数字艺术实验',
+      cover: './assets/gallery/bin-24.jpg',
+      tags: ['数字视觉', '弥散光感', '色彩构成'],
+      desc: '两枚电光紫蓝柔焦球体在纯白虚空中轻盈相切，通过极细腻的光学弥散梯度营造失重般的前沿数字氛围。'
+    },
+    {
+      id: 23, col: 3, order: 17, frameKey: 'obsidianMat', sizeClass: '',
+      title: '冰蓝流体纹饰发光球体', subtitle: 'Cryo Fluid Sphere',
+      date: '2025 年 06 月', category: '3D 流体视觉',
+      cover: './assets/gallery/bin-15.jpg',
+      tags: ['流体模拟', '玻璃质感', '极简白底'],
+      desc: '晶莹釉面球体内封存着冰川蓝流体波纹，在极简留白画布中央释放出清冽、通透的当代数字雕塑气息。'
     }
   ];
 
@@ -220,7 +327,216 @@
   }
 
   // =========================================================================
-  // Dynamic Outer Renaissance Fresco Motes & Watermark
+  // HERO MICRO-SCALE "IF CREATIVE" DENSE CHARACTER DECODE TRAIL ENGINE
+  // Ultra-fine hairline microprint following mouse inside white card with
+  // cyclic character decoding loop & lingering calligraphic residual wake!
+  // =========================================================================
+  const TARGET_TOKEN = 'IF CREATIVE ';
+  const DECODE_GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/:+·-<>#';
+  const CELL_W = 5.0;  // Ultra-dense horizontal pitch (px)
+  const CELL_H = 6.6;  // Ultra-dense vertical pitch (px)
+  const BRUSH_RADIUS = 64;
+
+  const decodeField = {
+    w: 0, h: 0, dpr: 1,
+    cols: 0, rows: 0,
+    energy: new Float32Array(0),
+    scramble: new Float32Array(0),
+    seed: new Float32Array(0),
+    activeCount: 0,
+    pointerInside: false,
+    mx: -999, my: -999,
+    prevMx: -999, prevMy: -999,
+    lastMoveAt: 0,
+    lastFrameAt: performance.now()
+  };
+
+  function initDecodeGrid() {
+    const rect = stageCard.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    decodeField.w = Math.max(1, rect.width);
+    decodeField.h = Math.max(1, rect.height);
+    decodeField.dpr = dpr;
+    decodeCanvas.width = Math.max(1, Math.floor(decodeField.w * dpr));
+    decodeCanvas.height = Math.max(1, Math.floor(decodeField.h * dpr));
+
+    const cols = Math.ceil(decodeField.w / CELL_W);
+    const rows = Math.ceil(decodeField.h / CELL_H);
+    const total = cols * rows;
+
+    if (cols !== decodeField.cols || rows !== decodeField.rows) {
+      decodeField.cols = cols;
+      decodeField.rows = rows;
+      decodeField.energy = new Float32Array(total);
+      decodeField.scramble = new Float32Array(total);
+      decodeField.seed = new Float32Array(total);
+      // Fast deterministic hash per cell for organic edge scatter & decode cadence
+      let s = 133791;
+      for (let i = 0; i < total; i++) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        decodeField.seed[i] = s / 4294967296;
+      }
+      decodeField.activeCount = 0;
+    }
+  }
+
+  function energizeDecodeBrush(cx, cy, radius, intensity = 1.0) {
+    const { cols, rows, energy, scramble, seed } = decodeField;
+    if (!cols || !rows) return;
+    const cMin = Math.max(0, Math.floor((cx - radius) / CELL_W));
+    const cMax = Math.min(cols - 1, Math.ceil((cx + radius) / CELL_W));
+    const rMin = Math.max(0, Math.floor((cy - radius) / CELL_H));
+    const rMax = Math.min(rows - 1, Math.ceil((cy + radius) / CELL_H));
+    const invR = 1 / radius;
+
+    for (let r = rMin; r <= rMax; r++) {
+      const py = (r + 0.5) * CELL_H;
+      const dy = py - cy;
+      const rowOff = r * cols;
+      for (let c = cMin; c <= cMax; c++) {
+        const px = (c + 0.5) * CELL_W;
+        const dx = px - cx;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > radius) continue;
+
+        const idx = rowOff + c;
+        const nd = dist * invR;
+        // Organic feathery outer rim so the wake looks like fine engraved micro-data dust
+        const rimNoise = seed[idx] * 0.28;
+        if (nd > 0.72 + rimNoise) continue;
+
+        const falloff = Math.pow(Math.max(0, 1 - nd), 1.32) * intensity;
+        const prevE = energy[idx];
+        if (falloff > prevE) {
+          if (prevE <= 0.012) decodeField.activeCount++;
+          energy[idx] = Math.min(1, falloff);
+        }
+        // Trigger rapid decode-scramble loop when freshly awakened or passing core
+        if (prevE < 0.22 || (nd < 0.35 && scramble[idx] < 0.04)) {
+          scramble[idx] = 0.14 + seed[idx] * 0.26;
+        }
+      }
+    }
+  }
+
+  function handleHeroPointerMove(clientX, clientY) {
+    if (state.view !== 'hero') return;
+    const rect = stageCard.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+      const now = performance.now();
+      if (!decodeField.pointerInside) {
+        decodeField.prevMx = x;
+        decodeField.prevMy = y;
+      }
+      decodeField.pointerInside = true;
+      decodeField.mx = x;
+      decodeField.my = y;
+      decodeField.lastMoveAt = now;
+
+      // Interpolate segments so fast mouse sweeps leave an unbroken calligraphic trail
+      const dx = x - decodeField.prevMx;
+      const dy = y - decodeField.prevMy;
+      const segDist = Math.sqrt(dx * dx + dy * dy);
+      const steps = Math.max(1, Math.min(28, Math.ceil(segDist / 8)));
+      for (let s = 1; s <= steps; s++) {
+        const t = s / steps;
+        energizeDecodeBrush(
+          decodeField.prevMx + dx * t,
+          decodeField.prevMy + dy * t,
+          BRUSH_RADIUS,
+          1.0
+        );
+      }
+      decodeField.prevMx = x;
+      decodeField.prevMy = y;
+    } else {
+      decodeField.pointerInside = false;
+    }
+  }
+
+  function renderDecodeTrail(now) {
+    const dt = Math.min(0.05, Math.max(0.004, (now - decodeField.lastFrameAt) * 0.001));
+    decodeField.lastFrameAt = now;
+
+    // Gentle live cyclic decode pulse around resting cursor inside the white card
+    if (decodeField.pointerInside && state.view === 'hero' && (now - decodeField.lastMoveAt) < 4200) {
+      energizeDecodeBrush(decodeField.mx, decodeField.my, BRUSH_RADIUS * 0.78, 0.86);
+    }
+
+    const ctx = decodeCanvas.getContext('2d');
+    const { w, h, dpr, cols, rows, energy, scramble, seed } = decodeField;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    if (decodeField.activeCount <= 0) return;
+
+    // Ultra-fine hairline microprint ("0.5px stroke weight" dense IF CREATIVE matrix)
+    ctx.font = '300 5.6px "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+
+    const glyphTick = Math.floor(now * 0.024); // ~42ms cyclic scramble cadence
+    const waveTime = now * 0.0082;
+    let alive = 0;
+
+    for (let r = 0; r < rows; r++) {
+      const py = (r + 0.5) * CELL_H;
+      const rowOff = r * cols;
+      const rowTokenShift = (r * 5) % TARGET_TOKEN.length;
+
+      for (let c = 0; c < cols; c++) {
+        const idx = rowOff + c;
+        let e = energy[idx];
+        if (e <= 0.012) continue;
+
+        // Lingering residual decay (~2.3 - 3.2 seconds trail persistence)
+        e -= dt * (0.30 + seed[idx] * 0.16);
+        if (e <= 0.012) {
+          energy[idx] = 0;
+          scramble[idx] = 0;
+          continue;
+        }
+        energy[idx] = e;
+        alive++;
+
+        let sc = scramble[idx];
+        if (sc > 0) {
+          sc = Math.max(0, sc - dt);
+          scramble[idx] = sc;
+        }
+
+        const targetChar = TARGET_TOKEN[(c + rowTokenShift) % TARGET_TOKEN.length];
+        // Continuous cyclic decode wave pulsing through active + trailing cells
+        const cyclicWave = Math.sin(waveTime - c * 0.24 - r * 0.16 + seed[idx] * 6.283);
+        const isDecoding = (sc > 0) || (e > 0.26 && cyclicWave > 0.86) || (e < 0.17 && cyclicWave > 0.68);
+
+        let ch = targetChar;
+        if (isDecoding) {
+          // Skip blank spaces on low energy so word rhythm stays crisp
+          if (targetChar === ' ' && e < 0.48) continue;
+          const gIdx = (glyphTick + c * 7 + r * 13 + Math.floor(seed[idx] * 37)) % DECODE_GLYPHS.length;
+          ch = DECODE_GLYPHS[gIdx];
+        } else if (targetChar === ' ') {
+          continue;
+        }
+
+        // Crisp hairline ink opacity curve
+        const alpha = Math.min(0.84, Math.pow(e, 0.82) * (isDecoding ? 0.56 : 0.78));
+        ctx.fillStyle = isDecoding
+          ? `rgba(68, 72, 82, ${alpha.toFixed(3)})`
+          : `rgba(14, 14, 18, ${alpha.toFixed(3)})`;
+        ctx.fillText(ch, (c + 0.5) * CELL_W, py);
+      }
+    }
+
+    decodeField.activeCount = alive;
+  }
+
+  // =========================================================================
+  // Dynamic Outer Renaissance Fresco Motes
   // =========================================================================
   const frescoMotes = Array.from({ length: 48 }, (_, i) => ({
     x: (i * 0.073 + 0.11) % 1,
@@ -250,44 +566,6 @@
       ctx.beginPath();
       ctx.arc(px, py, m.r * 3.2, 0, Math.PI * 2);
       ctx.fill();
-    }
-  }
-
-  const WATERMARK_TOKENS = [
-    '0x9F2A18D4', '0xA01B44C9', '0x77E0F21B', '0x4C8190E2', '0xD2A05F11',
-    'CREATIVE_NODE', 'VISUAL_PIPE', 'AIGC_RENDER', 'AIRDROP_SYNC', 'TX_0.0024',
-    '0.0018', '0.0241', '1.4092', '98.42', '4096x2160', 'FRAME_60', 'SEED_8821',
-    'LATENCY_4MS', 'MESH_04', 'SHADER_V2', 'VECTOR_ARC', 'DIFFUSION_OK',
-    '0x18C4E9', '0x5B02FA', '0xE3190C', '0x04A9B8', 'IF_CORE_01', 'STUDIO_NET'
-  ];
-
-  function renderWatermark() {
-    const rect = stageCard.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    watermarkCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    watermarkCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    const ctx = watermarkCanvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, rect.width, rect.height);
-
-    let seed = 42197;
-    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-
-    ctx.font = '500 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.textBaseline = 'middle';
-    const cx = rect.width * 0.5, cy = rect.height * 0.46;
-
-    for (let y = 24; y < rect.height - 82; y += 22) {
-      for (let x = 22; x < rect.width - 54; x += 92) {
-        if (rand() < 0.42) continue;
-        const dx = (x - cx) / (rect.width * 0.42);
-        const dy = (y - cy) / (rect.height * 0.42);
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const alpha = Math.max(0.014, Math.min(0.062, 0.018 + dist * 0.032)) * (0.6 + rand() * 0.7);
-        const token = WATERMARK_TOKENS[Math.floor(rand() * WATERMARK_TOKENS.length)];
-        ctx.fillStyle = `rgba(28, 28, 32, ${alpha.toFixed(4)})`;
-        ctx.fillText(token, x + (rand() - 0.5) * 28, y + (rand() - 0.5) * 8);
-      }
     }
   }
 
@@ -511,33 +789,39 @@
     });
   });
 
+  let lastClientX = 0;
+  let lastClientY = 0;
   window.addEventListener('pointermove', (e) => {
+    lastClientX = e.clientX;
+    lastClientY = e.clientY;
     state.mouseNX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
     state.mouseNY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    handleHeroPointerMove(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointerleave', () => {
+    decodeField.pointerInside = false;
   });
 
   // =========================================================================
-  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> REAL VELVET OPERA CURTAINS UNVEIL
-  // Zero clunky fake striped transition curtain! Pure gallery luxury!
+  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> GALLERY
   // =========================================================================
   function enterGallery() {
     if (state.view !== 'hero') return;
     state.view = 'transitioning';
     state.isInteractiveAudio = true;
+    decodeField.pointerInside = false;
     playPortalChord();
 
-    // 1. Part Renaissance hands gracefully outward & smoothly expand white card to 100vw x 100vh pure white!
     state.leftTargetX = -260; state.leftTargetRot = 4;
     state.rightTargetX = 260; state.rightTargetRot = -4;
     heroView.classList.add('is-portal-open');
 
-    // 2. Soft luminous architectural portal sheen + crisp quiet wordmark breath
     setTimeout(() => {
       portalVeil.classList.add('is-active');
       requestAnimationFrame(() => portalVeil.classList.add('show-wordmark'));
     }, 260);
 
-    // 3. Reveal pure-white 4-column Salon Wall & unfurl REAL tied-back dark-crimson velvet curtains!
     setTimeout(() => {
       heroView.classList.add('is-hidden');
       heroView.classList.remove('is-portal-open');
@@ -558,7 +842,7 @@
   function returnToHero() {
     if (state.view !== 'gallery') return;
     state.view = 'transitioning';
-    closeLightbox();
+    closeSpotlight(true);
     playPortalChord();
 
     portalVeil.classList.add('is-active');
@@ -568,7 +852,6 @@
       galleryView.setAttribute('aria-hidden', 'true');
       document.querySelectorAll('.salon-piece').forEach((el) => el.classList.remove('is-revealed'));
 
-      // Reset hands & contract white portal back into exact 82.6% x 75.6% Hero card
       state.leftX = -140; state.leftTargetX = 0; state.leftTargetScaleX = 1; state.leftTargetRot = 0;
       state.rightX = 140; state.rightTargetX = 0; state.rightTargetScaleX = 1; state.rightTargetRot = 0;
       heroView.classList.add('is-portal-open');
@@ -591,10 +874,24 @@
   btnBackHero.addEventListener('click', returnToHero);
 
   // =========================================================================
-  // BUILD FULL-WIDTH 4-COLUMN INTERLOCKING BAROQUE SALON WALL
+  // BUILD 4-COLUMN WIDE-SPACED 24-WORK SIMPLIFIED MUSEUM WATERFALL
   // =========================================================================
+  const pieceElsById = new Map();
+  let lastScrollAt = 0;
+  let hoverIntentTimer = null;
+
+  galleryScroll.addEventListener('scroll', () => {
+    lastScrollAt = performance.now();
+    if (hoverIntentTimer) {
+      clearTimeout(hoverIntentTimer);
+      hoverIntentTimer = null;
+    }
+  }, { passive: true });
+
   function buildSalonWall() {
     salonWall.innerHTML = '';
+    pieceElsById.clear();
+
     const cols = [0, 1, 2, 3].map((ci) => {
       const c = document.createElement('div');
       c.className = (ci === 0 || ci === 3) ? 'salon-col salon-col-outer' : 'salon-col';
@@ -607,24 +904,51 @@
       const fig = document.createElement('figure');
       fig.className = `salon-piece ${item.sizeClass || ''}`.trim();
       fig.dataset.order = String(item.order);
+      fig.dataset.id = String(item.id);
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ornate-frame-btn';
       btn.style.aspectRatio = `${f.w} / ${f.h}`;
-      btn.setAttribute('aria-label', `${item.brand} — ${item.title}`);
+      btn.setAttribute('aria-label', `${item.title} — ${item.date}`);
 
       btn.innerHTML = `
         <div class="art-aperture" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
-          <img src="${item.cover}" alt="${item.brand} — ${item.title}" loading="eager" decoding="async" />
+          <img src="${item.cover}" alt="${item.title}" loading="${item.order < 8 ? 'eager' : 'lazy'}" decoding="async" />
         </div>
         <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
-        <span class="frame-hover-label">${item.brand} · ${item.title}</span>
       `;
 
-      btn.addEventListener('click', () => openLightbox(item.id));
+      // Hover triggers close-up magnification + dimmed backdrop + right Apple info panel!
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        if (state.view !== 'gallery' || spState.open) return;
+        if (performance.now() - lastScrollAt < 180) return;
+        if (hoverIntentTimer) clearTimeout(hoverIntentTimer);
+        hoverIntentTimer = setTimeout(() => {
+          hoverIntentTimer = null;
+          if (state.view === 'gallery' && !spState.open && (performance.now() - lastScrollAt >= 150)) {
+            openSpotlight(item.id, btn, false, lastClientX, lastClientY);
+          }
+        }, 95);
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        if (hoverIntentTimer) {
+          clearTimeout(hoverIntentTimer);
+          hoverIntentTimer = null;
+        }
+      });
+
+      // Clicking opens or pins inspection mode cleanly
+      btn.addEventListener('click', () => {
+        if (hoverIntentTimer) { clearTimeout(hoverIntentTimer); hoverIntentTimer = null; }
+        openSpotlight(item.id, btn, true, lastClientX, lastClientY);
+      });
+
       fig.appendChild(btn);
       cols[item.col].appendChild(fig);
+      pieceElsById.set(item.id, { fig, btn });
     });
   }
 
@@ -632,60 +956,200 @@
     const pieces = salonWall.querySelectorAll('.salon-piece');
     pieces.forEach((el) => {
       const ord = Number(el.dataset.order || 0);
-      setTimeout(() => el.classList.add('is-revealed'), 140 + ord * 65);
+      setTimeout(() => el.classList.add('is-revealed'), 110 + Math.min(ord, 12) * 48);
     });
   }
 
-  // Lightbox showing the real carved frame
-  let activeLightboxIdx = 0;
+  // =========================================================================
+  // APPLE-INSPIRED HOVER CLOSE-UP SPOTLIGHT ENGINE (Zero-Flicker FLIP Zoom)
+  // =========================================================================
+  const spState = {
+    open: false,
+    pinned: false,
+    activeIdx: 0,
+    sourceFig: null,
+    sourceRect: null,
+    openMouseX: 0,
+    openMouseY: 0,
+    openedAt: 0
+  };
 
-  function populateLightbox(idx) {
-    activeLightboxIdx = (idx + EXHIBITS.length) % EXHIBITS.length;
-    const item = EXHIBITS[activeLightboxIdx];
+  function populateSpotlight(idx, animateFlip = false, sourceBtn = null) {
+    spState.activeIdx = (idx + EXHIBITS.length) % EXHIBITS.length;
+    const item = EXHIBITS[spState.activeIdx];
     const f = FRAMES[item.frameKey];
     const ratio = f.w / f.h;
 
-    const maxH = Math.min(window.innerHeight * 0.74, 620);
-    const maxW = Math.min(window.innerWidth * 0.48, 540);
-    let boxW = maxW, boxH = boxW / ratio;
-    if (boxH > maxH) { boxH = maxH; boxW = boxH * ratio; }
+    const isNarrow = window.innerWidth <= 820;
+    const maxH = Math.min(window.innerHeight * (isNarrow ? 0.48 : 0.76), 660);
+    const maxW = Math.min(window.innerWidth * (isNarrow ? 0.84 : 0.46), 560);
+    let boxW = maxW;
+    let boxH = boxW / ratio;
+    if (boxH > maxH) {
+      boxH = maxH;
+      boxW = boxH * ratio;
+    }
 
-    lbFrameBox.style.width = `${Math.round(boxW)}px`;
-    lbFrameBox.style.height = `${Math.round(boxH)}px`;
-    lbArtAperture.style.left = `${f.l}%`;
-    lbArtAperture.style.right = `${f.r}%`;
-    lbArtAperture.style.top = `${f.t}%`;
-    lbArtAperture.style.bottom = `${f.b}%`;
-    lbFrameOverlay.src = f.src;
+    spFrameBox.style.width = `${Math.round(boxW)}px`;
+    spFrameBox.style.height = `${Math.round(boxH)}px`;
+    spArtAperture.style.left = `${f.l}%`;
+    spArtAperture.style.right = `${f.r}%`;
+    spArtAperture.style.top = `${f.t}%`;
+    spArtAperture.style.bottom = `${f.b}%`;
+    spFrameOverlay.src = f.src;
 
-    lbImage.src = item.cover;
-    lbImage.alt = `${item.brand} — ${item.title}`;
-    lbBrand.textContent = `${item.brand} · ${item.year}`;
-    lbTitle.textContent = item.title;
-    lbDesc.textContent = item.desc;
-    lbTags.innerHTML = item.tags.map((t) => `<span class="lb-tag">${t}</span>`).join('');
+    spImage.src = item.cover;
+    spImage.alt = item.title;
+
+    // Apple.com editorial metadata hierarchy
+    spEyebrow.textContent = `${item.date} · ${item.category}`;
+    spTitle.textContent = item.title;
+    spSubtitle.textContent = item.subtitle;
+    spDesc.textContent = item.desc;
+    spDate.textContent = item.date;
+    spCategory.textContent = item.category;
+    spCraft.textContent = f.craft;
+    spTags.innerHTML = item.tags.map((t) => `<span class="apple-tag">${t}</span>`).join('');
+    spHint.textContent = spState.pinned
+      ? '使用 ← / → 键或两侧按钮切换 · 点击空白处关闭'
+      : '移开指针返回展墙 · 点击画面可固定并切换浏览';
+
+    // Update source highlight on the wall behind the dimmed backdrop
+    if (spState.sourceFig) spState.sourceFig.classList.remove('is-spotlight-source');
+    const entry = pieceElsById.get(item.id);
+    spState.sourceFig = entry ? entry.fig : null;
+    if (spState.sourceFig) spState.sourceFig.classList.add('is-spotlight-source');
+
+    // Silky FLIP zoom straight from the exact hovered frame on the wall!
+    if (animateFlip && sourceBtn) {
+      const fromR = sourceBtn.getBoundingClientRect();
+      spState.sourceRect = fromR;
+      const toR = spFrameBox.getBoundingClientRect();
+      if (toR.width > 10 && toR.height > 10) {
+        const dx = (fromR.left + fromR.width * 0.5) - (toR.left + toR.width * 0.5);
+        const dy = (fromR.top + fromR.height * 0.5) - (toR.top + toR.height * 0.5);
+        const sx = clamp(fromR.width / toR.width, 0.25, 1.0);
+        const sy = clamp(fromR.height / toR.height, 0.25, 1.0);
+
+        spFrameBox.style.transition = 'none';
+        spFrameBox.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        // Force reflow
+        void spFrameBox.offsetWidth;
+        spFrameBox.style.transition = 'transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)';
+        spFrameBox.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+      }
+    } else {
+      spFrameBox.style.transition = 'transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)';
+      spFrameBox.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+    }
   }
 
-  function openLightbox(idx) {
-    populateLightbox(idx);
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
+  function openSpotlight(idx, sourceBtn, pinned = false, mx = lastClientX, my = lastClientY) {
+    spState.open = true;
+    spState.pinned = pinned;
+    spState.openMouseX = mx;
+    spState.openMouseY = my;
+    spState.openedAt = performance.now();
+
+    hoverSpotlight.classList.add('is-open');
+    hoverSpotlight.classList.toggle('is-pinned', pinned);
+    hoverSpotlight.setAttribute('aria-hidden', 'false');
+    hoverSpotlight.setAttribute('aria-modal', pinned ? 'true' : 'false');
+
+    populateSpotlight(idx, Boolean(sourceBtn), sourceBtn);
   }
 
-  function closeLightbox() {
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
+  function closeSpotlight(instant = false) {
+    if (!spState.open) return;
+    spState.open = false;
+    spState.pinned = false;
+
+    if (!instant && spState.sourceFig) {
+      const btn = spState.sourceFig.querySelector('.ornate-frame-btn');
+      if (btn) {
+        const toR = btn.getBoundingClientRect();
+        const curR = spFrameBox.getBoundingClientRect();
+        if (curR.width > 10 && toR.width > 10) {
+          const dx = (toR.left + toR.width * 0.5) - (curR.left + curR.width * 0.5);
+          const dy = (toR.top + toR.height * 0.5) - (curR.top + curR.height * 0.5);
+          const sx = clamp(toR.width / curR.width, 0.25, 1.0);
+          const sy = clamp(toR.height / curR.height, 0.25, 1.0);
+          spFrameBox.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+          spFrameBox.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        }
+      }
+    }
+
+    hoverSpotlight.classList.remove('is-open', 'is-pinned');
+    hoverSpotlight.setAttribute('aria-hidden', 'true');
+    if (spState.sourceFig) {
+      const figRef = spState.sourceFig;
+      setTimeout(() => figRef.classList.remove('is-spotlight-source'), instant ? 0 : 120);
+      spState.sourceFig = null;
+    }
   }
 
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', () => populateLightbox(activeLightboxIdx - 1));
-  lbNext.addEventListener('click', () => populateLightbox(activeLightboxIdx + 1));
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  function pointInRect(x, y, rect, pad = 0) {
+    if (!rect) return false;
+    return (
+      x >= rect.left - pad &&
+      x <= rect.right + pad &&
+      y >= rect.top - pad &&
+      y <= rect.bottom + pad
+    );
+  }
+
+  // Zero-flicker hover dismissal: stays open anywhere over the original frame OR the zoomed stage + Apple panel;
+  // effortlessly returns to the white wall as soon as the pointer drifts out onto the dark margin!
+  hoverSpotlight.addEventListener('pointermove', (e) => {
+    if (!spState.open || spState.pinned) return;
+    if (performance.now() - spState.openedAt < 180) return;
+
+    const moved = Math.hypot(e.clientX - spState.openMouseX, e.clientY - spState.openMouseY);
+    if (moved < 24) return;
+
+    const inOrigin = pointInRect(e.clientX, e.clientY, spState.sourceRect, 28);
+    const inStage = pointInRect(e.clientX, e.clientY, spStage.getBoundingClientRect(), 34);
+    if (!inOrigin && !inStage) {
+      closeSpotlight(false);
+    }
+  });
+
+  // Scrolling the mouse wheel while previewing smoothly dismisses & continues scrolling the waterfall!
+  hoverSpotlight.addEventListener('wheel', (e) => {
+    if (!spState.open || spState.pinned) return;
+    closeSpotlight(false);
+    galleryScroll.scrollTop += e.deltaY;
+  }, { passive: true });
+
+  // Clicking the magnified close-up pins it so user can step prev/next
+  spFrameBox.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!spState.pinned) {
+      spState.pinned = true;
+      hoverSpotlight.classList.add('is-pinned');
+      hoverSpotlight.setAttribute('aria-modal', 'true');
+      spHint.textContent = '使用 ← / → 键或两侧按钮切换 · 点击空白处关闭';
+    }
+  });
+
+  spBackdrop.addEventListener('click', () => closeSpotlight(false));
+  spClose.addEventListener('click', () => closeSpotlight(false));
+  spPrev.addEventListener('click', () => populateSpotlight(spState.activeIdx - 1, false, null));
+  spNext.addEventListener('click', () => populateSpotlight(spState.activeIdx + 1, false, null));
+
   window.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('is-open')) {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft') populateLightbox(activeLightboxIdx - 1);
-      else if (e.key === 'ArrowRight') populateLightbox(activeLightboxIdx + 1);
+    if (spState.open) {
+      if (e.key === 'Escape') closeSpotlight(false);
+      else if (e.key === 'ArrowLeft') {
+        spState.pinned = true;
+        hoverSpotlight.classList.add('is-pinned');
+        populateSpotlight(spState.activeIdx - 1, false, null);
+      } else if (e.key === 'ArrowRight') {
+        spState.pinned = true;
+        hoverSpotlight.classList.add('is-pinned');
+        populateSpotlight(spState.activeIdx + 1, false, null);
+      }
     } else if (e.key === 'Escape' && state.view === 'gallery') {
       returnToHero();
     }
@@ -695,7 +1159,7 @@
   // FX CANVAS & MAIN 60FPS ANIMATION LOOP
   // =========================================================================
   function resizeHeroCanvases() {
-    renderWatermark();
+    initDecodeGrid();
     const r = heroStage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     fxCanvas.width = Math.max(1, Math.floor(r.width * dpr));
@@ -771,7 +1235,10 @@
       frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.06)`;
       renderFrescoMotes(now);
 
-      // 2. Living HD Hands organic micro-motion
+      // 2. Micro-scale "IF CREATIVE" mouse decode trail inside white card
+      renderDecodeTrail(now);
+
+      // 3. Living HD Hands organic micro-motion
       const breatheY_L = Math.sin(now * 0.00145) * 4.2 + Math.sin(now * 0.00072) * 1.6;
       const swayX_L    = Math.cos(now * 0.00095) * 2.2;
       const tiltR_L    = Math.sin(now * 0.00115 + 0.6) * 0.8;
@@ -795,7 +1262,7 @@
       handRightEl.style.transform =
         `translate3d(${(state.rightX + state.rightRecoilX + swayX_R + pX * 0.4).toFixed(2)}px, ${(breatheY_R + pY * 0.4).toFixed(2)}px, 0) scaleX(${state.rightScaleX.toFixed(4)}) rotate(${(state.rightRot + tiltR_R).toFixed(2)}deg)`;
 
-      // 3. Orbs AirDrop & Floating Physics
+      // 4. Orbs AirDrop & Floating Physics
       if (state.view === 'transitioning') {
         for (let i = 0; i < orbState.length; i++) {
           orbState[i].y -= 2.4;
@@ -924,7 +1391,7 @@
       renderFx(now);
     }
 
-    // GALLERY VIEW: Ultra-Delicate Natural Velvet Breathing Sway (Zero Skew Distortion!)
+    // GALLERY VIEW: Ultra-Delicate Natural Velvet Breathing Sway
     if (state.view === 'gallery') {
       const t = now * 0.001;
       const rotL   = Math.sin(t * 0.65) * 0.42 + Math.sin(t * 1.18 + 0.6) * 0.16;
@@ -944,7 +1411,7 @@
   // =========================================================================
   window.addEventListener('resize', () => {
     resizeHeroCanvases();
-    if (lightbox.classList.contains('is-open')) populateLightbox(activeLightboxIdx);
+    if (spState.open) populateSpotlight(spState.activeIdx, false, null);
   });
 
   buildSalonWall();
