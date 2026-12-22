@@ -1,16 +1,12 @@
 /* ==========================================================================
-   IF Creative — Renaissance AirDrop Stage & White Textured Museum Exhibition
+   IF Creative — Enlarged Dynamic-Backdrop Hero & Pure-White Baroque Salon Wall
    ========================================================================== */
 
 :root {
   --card-bg: #f3f3f3;
   --ink-primary: #0a0a0a;
-  --ink-secondary: #4a4a4a;
   --brand-gray: #9a9a9a;
-  --gallery-wall: #faf9f6;
-  --crimson-deep: #3d060e;
-  --crimson-mid: #610d19;
-  --crimson-sheen: #8d1f2d;
+  --crimson-deep: #3d050c;
   --font-serif: 'Playfair Display', 'Georgia', 'Songti SC', 'STSong', 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -30,7 +26,7 @@ body {
   width: 100%;
   height: 100%;
   min-height: 100vh;
-  background-color: #19130f;
+  background-color: #19110d;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -39,7 +35,7 @@ body {
 }
 
 /* ==========================================================================
-   VIEW 1: RENAISSANCE FRESCO SHELL & PURE GALLERY CARD (NO TOP NAVBAR)
+   VIEW 1: ENLARGED WHITE CARD + DYNAMIC LIVING RENAISSANCE FRESCO BORDER
    ========================================================================== */
 .fresco-shell {
   position: fixed;
@@ -49,22 +45,40 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(14px, 3.2vh, 40px) clamp(14px, 3.4vw, 52px);
+  /* Slim poetic fresco rim so the white stage card fills the viewport proportionally */
+  padding: clamp(8px, 1.35vh, 16px) clamp(10px, 1.45vw, 20px);
+  overflow: hidden;
+  z-index: 10;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+
+/* Dynamic moving Renaissance fresco background (slow drift + breathing zoom + mouse parallax) */
+.fresco-motion-bg {
+  position: absolute;
+  inset: -10%;
   background-image: url('./assets/fresco-bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  z-index: 10;
-  transition: opacity 0.65s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+  will-change: transform, filter;
+  z-index: 0;
 }
 
-.fresco-shell::before {
+.fresco-motion-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(16, 10, 6, 0.06) 42%, rgba(12, 8, 5, 0.42) 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(18, 10, 6, 0.06) 35%, rgba(14, 7, 4, 0.34) 100%);
+}
+
+/* Drifting warm cathedral golden motes floating across the visible fresco rim */
+.fresco-motes-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .fresco-shell.is-leaving {
@@ -72,9 +86,8 @@ body {
 }
 
 .fresco-shell.is-leaving .stage-card {
-  transform: scale(1.045);
+  transform: scale(1.03);
   border-radius: 0;
-  opacity: 0.92;
 }
 
 .fresco-shell.is-leaving .hero-copy {
@@ -84,7 +97,7 @@ body {
 
 .fresco-shell.is-leaving .brand-wall {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
 }
 
 .fresco-shell.is-hidden {
@@ -93,25 +106,25 @@ body {
   visibility: hidden;
 }
 
+/* Proportionally enlarged rounded white card leaving only a slim dynamic fresco rim */
 .stage-card {
   position: relative;
-  z-index: 1;
-  width: min(100%, 1480px);
-  height: min(calc(100vh - clamp(28px, 6.4vh, 80px)), 940px);
-  min-height: 600px;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
   background: var(--card-bg);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.52),
-    0 4px 16px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 24px 64px rgba(0, 0, 0, 0.52),
+    0 4px 14px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 0.7s var(--ease-out-expo), border-radius 0.6s ease, opacity 0.5s ease;
+  transition: transform 0.65s var(--ease-out-expo), border-radius 0.55s ease;
 }
 
 .watermark-canvas {
@@ -121,7 +134,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.68;
+  opacity: 0.66;
 }
 
 .card-halo {
@@ -129,7 +142,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(ellipse 48% 46% at 50% 45%, rgba(248, 248, 248, 0.9) 0%, rgba(244, 244, 244, 0.42) 64%, rgba(234, 234, 234, 0.14) 100%);
+  background: radial-gradient(ellipse 48% 46% at 50% 46%, rgba(248, 248, 248, 0.92) 0%, rgba(244, 244, 244, 0.44) 64%, rgba(234, 234, 234, 0.14) 100%);
 }
 
 /* ==========================================================================
@@ -155,7 +168,6 @@ body {
   z-index: 14;
 }
 
-/* HD Renaissance Hands Holding Smartphones (with organic ambient micro-motion) */
 .hand-wrap {
   position: absolute;
   z-index: 16;
@@ -183,22 +195,20 @@ body {
   filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.18));
 }
 
-/* Positioned cleanly flush to outer edges with subtle shoulder tuck for organic reach & sway */
 .hand-left {
   left: -2.2%;
-  top: 15.5%;
+  top: 15%;
   width: 39.2%;
   transform-origin: 0% 50%;
 }
 
 .hand-right {
   right: -2.2%;
-  top: 20.5%;
+  top: 20%;
   width: 38.4%;
   transform-origin: 100% 50%;
 }
 
-/* Exact Titanium iPhone Tip Anchors on HD Hands */
 .phone-anchor {
   position: absolute;
   width: 24px;
@@ -207,15 +217,8 @@ body {
   transform: translate(-50%, -50%);
 }
 
-.hand-left .phone-anchor {
-  left: 96.4%;
-  top: 28.4%;
-}
-
-.hand-right .phone-anchor {
-  left: 3.6%;
-  top: 29.2%;
-}
+.hand-left .phone-anchor { left: 96.4%; top: 28.4%; }
+.hand-right .phone-anchor { left: 3.6%; top: 29.2%; }
 
 .phone-glow {
   position: absolute;
@@ -243,31 +246,15 @@ body {
   transform: scale(0.5);
 }
 
-.hand-wrap.is-ready-sender .radar-1 {
-  animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-}
-
-.hand-wrap.is-ready-sender .radar-2 {
-  animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) 1.6s infinite;
-}
+.hand-wrap.is-ready-sender .radar-1 { animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+.hand-wrap.is-ready-sender .radar-2 { animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) 1.6s infinite; }
 
 @keyframes airRadar {
-  0% {
-    opacity: 0;
-    transform: scale(0.42);
-  }
-  22% {
-    opacity: 0.48;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.55);
-  }
+  0% { opacity: 0; transform: scale(0.42); }
+  22% { opacity: 0.48; }
+  100% { opacity: 0; transform: scale(2.55); }
 }
 
-/* ==========================================================================
-   3D GLOSSY BLACK BRAND LOGO SPHERES
-   ========================================================================== */
 .orbs-layer {
   position: absolute;
   inset: 0;
@@ -296,24 +283,22 @@ body {
   height: 100%;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.18));
   transition: filter 0.28s ease;
 }
 
 .orb:hover img {
-  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.3)) brightness(1.06);
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.26)) brightness(1.05);
 }
 
-/* ==========================================================================
-   CENTER HERO TYPOGRAPHY & ENTER GALLERY BUTTON
-   ========================================================================== */
+/* Center Hero Typography & Start Button */
 .hero-copy {
   position: relative;
   z-index: 15;
   text-align: center;
-  max-width: 820px;
+  max-width: 880px;
   padding: 0 24px;
-  margin-top: clamp(128px, 21vh, 216px);
+  margin-top: clamp(140px, 22vh, 230px);
   pointer-events: none;
   transition: opacity 0.48s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
 }
@@ -321,7 +306,7 @@ body {
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(30px, 3.85vw, 58px);
+  font-size: clamp(32px, 4.1vw, 64px);
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: #080808;
@@ -331,22 +316,20 @@ body {
 }
 
 @media (min-width: 720px) {
-  .hero-title span {
-    white-space: nowrap;
-  }
+  .hero-title span { white-space: nowrap; }
 }
 
 .hero-subtitle {
-  margin-top: clamp(12px, 1.8vh, 20px);
+  margin-top: clamp(14px, 1.9vh, 22px);
   font-family: var(--font-sans);
-  font-size: clamp(11px, 0.92vw, 14px);
+  font-size: clamp(12px, 0.98vw, 15px);
   font-weight: 400;
   color: #3a3a3a;
   letter-spacing: -0.005em;
 }
 
 .hero-cta-row {
-  margin-top: clamp(24px, 4.2vh, 46px);
+  margin-top: clamp(26px, 4.4vh, 48px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -358,15 +341,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 142px;
-  height: 46px;
-  padding: 0 42px;
+  min-width: 148px;
+  height: 48px;
+  padding: 0 46px;
   border-radius: 999px;
   border: none;
   background: #060606;
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -375,37 +358,22 @@ body {
   overflow: hidden;
 }
 
-.btn-start::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.24), transparent 68%);
-  opacity: 0;
-  transition: opacity 0.28s ease;
-}
-
 .btn-start:hover {
   transform: translateY(-2px) scale(1.02);
   background: #141414;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
 }
 
-.btn-start:hover::after {
-  opacity: 1;
-}
-
 .btn-start:active {
   transform: translateY(0) scale(0.97);
 }
 
-/* ==========================================================================
-   FOOTER MONOCHROME BRAND WALL (13 BRANDS)
-   ========================================================================== */
+/* Footer Monochrome Brand Wall (13 Brands) */
 .brand-wall {
   position: relative;
   z-index: 20;
   flex-shrink: 0;
-  padding: 6px 0 clamp(24px, 3.8vh, 42px);
+  padding: 6px 0 clamp(24px, 3.6vh, 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -415,7 +383,7 @@ body {
 
 .powered-by {
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
   color: #b0b0b0;
@@ -437,15 +405,13 @@ body {
   animation: brandMarquee 42s linear infinite;
 }
 
-.marquee-viewport:hover .marquee-track {
-  animation-play-state: paused;
-}
+.marquee-viewport:hover .marquee-track { animation-play-state: paused; }
 
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: clamp(36px, 3.8vw, 56px);
-  padding-right: clamp(36px, 3.8vw, 56px);
+  gap: clamp(38px, 4vw, 58px);
+  padding-right: clamp(38px, 4vw, 58px);
 }
 
 .brand-item {
@@ -459,17 +425,9 @@ body {
   transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo);
 }
 
-.brand-item:hover {
-  opacity: 1;
-  color: #4a4a4a;
-  transform: translateY(-1px);
-}
+.brand-item:hover { opacity: 1; color: #4a4a4a; transform: translateY(-1px); }
 
-.brand-svg {
-  display: block;
-  width: auto;
-  height: clamp(20px, 1.7vw, 25px);
-}
+.brand-svg { display: block; width: auto; height: clamp(21px, 1.75vw, 26px); }
 
 @keyframes brandMarquee {
   0% { transform: translate3d(0, 0, 0); }
@@ -477,7 +435,7 @@ body {
 }
 
 /* ==========================================================================
-   THEATRICAL CRIMSON SATIN CURTAIN TRANSITION VEIL
+   THEATRICAL DEEP-CRIMSON VELVET CURTAIN TRANSITION
    ========================================================================== */
 .curtain-transition {
   position: fixed;
@@ -498,49 +456,35 @@ body {
   top: 0;
   bottom: 0;
   width: 55vw;
-  background-color: var(--crimson-deep);
+  background-color: #36040a;
   background-image:
     linear-gradient(90deg,
-      rgba(22, 3, 6, 0.72) 0%,
-      rgba(112, 20, 34, 0.28) 14%,
-      rgba(34, 5, 10, 0.62) 28%,
-      rgba(132, 26, 42, 0.30) 44%,
-      rgba(28, 4, 8, 0.66) 58%,
-      rgba(126, 24, 38, 0.32) 74%,
-      rgba(26, 3, 7, 0.62) 88%,
-      rgba(18, 2, 5, 0.85) 100%),
+      rgba(22, 2, 5, 0.78) 0%,
+      rgba(116, 18, 28, 0.34) 16%,
+      rgba(30, 3, 7, 0.68) 32%,
+      rgba(136, 22, 34, 0.36) 48%,
+      rgba(28, 3, 6, 0.72) 64%,
+      rgba(122, 20, 30, 0.34) 80%,
+      rgba(16, 2, 4, 0.88) 100%),
     url('./assets/curtain-satin.png');
   background-size: 100% 100%, 126% 100%;
   background-position: center center, left center;
   background-repeat: no-repeat, no-repeat;
-  box-shadow: 0 0 90px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.75);
   will-change: transform;
-  transition: transform 0.62s var(--ease-curtain);
+  transition: transform 0.6s var(--ease-curtain);
 }
 
-.tr-panel-left {
-  left: 0;
-  transform: translateX(-106%);
-}
+.tr-panel-left { left: 0; transform: translateX(-106%); }
+.tr-panel-right { right: 0; transform: translateX(106%) scaleX(-1); }
 
-.tr-panel-right {
-  right: 0;
-  transform: translateX(106%) scaleX(-1);
-}
-
-.curtain-transition.phase-close .tr-panel-left {
-  transform: translateX(0%);
-}
-
-.curtain-transition.phase-close .tr-panel-right {
-  transform: translateX(0%) scaleX(-1);
-}
+.curtain-transition.phase-close .tr-panel-left { transform: translateX(0%); }
+.curtain-transition.phase-close .tr-panel-right { transform: translateX(0%) scaleX(-1); }
 
 .curtain-transition.phase-open .tr-panel-left {
   transform: translateX(-108%);
   transition-duration: 0.82s;
 }
-
 .curtain-transition.phase-open .tr-panel-right {
   transform: translateX(108%) scaleX(-1);
   transition-duration: 0.82s;
@@ -557,7 +501,7 @@ body {
   z-index: 2;
   opacity: 0;
   transform: scale(0.96);
-  transition: opacity 0.34s ease, transform 0.45s var(--ease-out-expo);
+  transition: opacity 0.32s ease, transform 0.42s var(--ease-out-expo);
 }
 
 .curtain-transition.phase-crest .tr-crest {
@@ -569,33 +513,33 @@ body {
   font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.32em;
-  color: rgba(242, 224, 214, 0.72);
+  letter-spacing: 0.34em;
+  color: rgba(238, 212, 176, 0.85);
   margin-bottom: 10px;
 }
 
 .tr-crest-title {
   font-family: var(--font-serif);
-  font-size: clamp(30px, 4.2vw, 56px);
+  font-size: clamp(32px, 4.2vw, 56px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #f9f3ee;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+  color: #fbf5ec;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
 }
 
 /* ==========================================================================
-   VIEW 2: PURE-WHITE TEXTURED PLASTER MUSEUM EXHIBITION WALL
+   VIEW 2: PURE-WHITE (#FFFFFF) DENSE BAROQUE SALON WALL + TIED-BACK VELVET CURTAINS
    ========================================================================== */
 .gallery-view {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background-color: var(--gallery-wall);
+  background-color: #ffffff;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
 .gallery-view.is-open {
@@ -604,97 +548,42 @@ body {
   pointer-events: auto;
 }
 
-.plaster-canvas {
+/* Photorealistic Tied-Back Dark-Crimson Velvet Opera Curtains with Gold Tassels (Ref 1) */
+.velvet-curtain {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Architectural ceiling museum spotlights softly grazing the white plaster wall */
-.gallery-spotlights {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background:
-    radial-gradient(ellipse 36% 42% at 28% 0%, rgba(255, 253, 248, 0.92) 0%, transparent 72%),
-    radial-gradient(ellipse 38% 46% at 50% 0%, rgba(255, 254, 250, 0.95) 0%, transparent 75%),
-    radial-gradient(ellipse 36% 42% at 72% 0%, rgba(255, 253, 248, 0.92) 0%, transparent 72%),
-    linear-gradient(180deg, rgba(226, 221, 214, 0.16) 0%, rgba(250, 249, 246, 0) 14%, rgba(250, 249, 246, 0) 84%, rgba(215, 208, 198, 0.22) 100%);
-}
-
-/* Left & Right Vintage Dark-Crimson Satin Curtains (Real-time Canvas Silk Billow) */
-.satin-curtain {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  height: 100vh;
-  width: clamp(86px, 11.5vw, 184px);
+  top: -1vh;
+  height: 102vh;
+  width: clamp(135px, 16.5vw, 260px);
   pointer-events: none;
   z-index: 30;
   will-change: transform;
-  transition: transform 0.9s var(--ease-out-expo), opacity 0.6s ease;
-}
-
-.satin-curtain-left {
-  left: 0;
-  transform: translateX(-30%);
   opacity: 0;
+  transition: opacity 0.7s ease;
 }
 
-.satin-curtain-right {
-  right: 0;
-  transform: translateX(30%);
-  opacity: 0;
+.velvet-curtain img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  filter: drop-shadow(0 18px 26px rgba(45, 6, 12, 0.24));
 }
 
-.gallery-view.is-open .satin-curtain-left,
-.gallery-view.is-open .satin-curtain-right {
-  transform: translateX(0);
+.velvet-curtain-left {
+  left: -4px;
+  transform-origin: 0% 0%;
+}
+
+.velvet-curtain-right {
+  right: -4px;
+  transform-origin: 100% 0%;
+}
+
+.gallery-view.is-open .velvet-curtain {
   opacity: 1;
 }
 
-/* Quiet Gallery Return Plaque (flows naturally above masonry wall — never overlaps frames) */
-.gallery-topbar {
-  max-width: 1180px;
-  margin: 0 auto 8px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.gallery-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(25, 22, 18, 0.13);
-  background: rgba(252, 251, 248, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #2b2723;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo), border-color 0.25s ease;
-}
-
-.gallery-back-btn:hover {
-  background: #141210;
-  color: #faf8f5;
-  border-color: #141210;
-  transform: translateX(-2px);
-}
-
-/* Scrollable Exhibition Wall Content */
+/* Scrollable Pure-White Salon Wall — Sized Safely Between the Velvet Curtains (ZERO Clipping!) */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -702,259 +591,216 @@ body {
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: clamp(26px, 3.6vh, 42px) clamp(92px, 12.8vw, 210px) 104px;
+  background-color: #ffffff;
+  padding: 18px clamp(148px, 17.5vw, 276px) 52px;
   scroll-behavior: smooth;
 }
 
-/* Custom ultra-subtle gallery scrollbar */
-.gallery-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.gallery-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+.gallery-scroll::-webkit-scrollbar { width: 6px; }
+.gallery-scroll::-webkit-scrollbar-track { background: #ffffff; }
 .gallery-scroll::-webkit-scrollbar-thumb {
-  background: rgba(90, 20, 28, 0.22);
+  background: rgba(110, 18, 28, 0.24);
   border-radius: 999px;
 }
 
-.gallery-intro {
-  text-align: center;
-  margin-bottom: clamp(38px, 6vh, 66px);
+.gallery-topbar {
+  max-width: 1080px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.gallery-eyebrow {
-  display: inline-block;
+.gallery-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 22, 18, 0.14);
+  background: #ffffff;
+  color: #241f1c;
   font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  color: #8b7f76;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-out-expo);
 }
 
-.gallery-heading {
-  margin-top: 10px;
+.gallery-back-btn:hover {
+  background: #141110;
+  color: #ffffff;
+  border-color: #141110;
+  transform: translateX(-2px);
+}
+
+.gallery-title-mini {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.mini-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #221d1a;
+}
+
+.mini-sep {
+  color: #8b1e2b;
+  font-weight: 700;
+}
+
+.mini-sub {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(28px, 3.2vw, 44px);
-  letter-spacing: -0.02em;
-  color: #161412;
+  font-style: italic;
+  font-size: 13px;
+  color: #7c7269;
 }
 
 /* ==========================================================================
-   ASYMMETRIC WATERFALL MASONRY ART EXHIBITION (VARIED MUSEUM FRAMES)
+   DENSE 3-COLUMN INTERLOCKING SALON WALL (REF 3 RHYTHM, 100% UNCROPPED FRAMES!)
    ========================================================================== */
-.masonry-wall {
-  max-width: 1180px;
+.salon-wall {
+  max-width: 1080px;
   margin: 0 auto;
-  column-count: 3;
-  column-gap: clamp(24px, 3vw, 44px);
+  display: grid;
+  grid-template-columns: 1.02fr 0.96fr 1.02fr;
+  gap: clamp(14px, 1.5vw, 22px);
+  align-items: start;
 }
 
-.exhibit-piece {
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  margin-bottom: clamp(32px, 4.4vw, 56px);
+.salon-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 22px);
+}
+
+/* Compact twin-frame sub-row inside column (mirrors Ref 3 dense small-frame pairing!) */
+.salon-pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(12px, 1.25vw, 18px);
+  align-items: center;
+}
+
+/* Each complete, uncropped ornate museum frame piece */
+.salon-piece {
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.72s var(--ease-out-expo), transform 0.82s var(--ease-out-expo);
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
 }
 
-.gallery-view.is-open .exhibit-piece.is-revealed {
+.gallery-view.is-open .salon-piece.is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Varied optical frame widths so EVERY frame has distinct size & salon rhythm */
-.exhibit-piece.scale-xl .frame-outer { width: 100%; }
-.exhibit-piece.scale-lg .frame-outer { width: 93%; }
-.exhibit-piece.scale-md .frame-outer { width: 82%; }
-.exhibit-piece.scale-sm .frame-outer { width: 70%; }
+/* Miniature jewel frame centered cleanly between grand frames (Ref 3 signature punctuation!) */
+.salon-piece.is-jewel .ornate-frame-btn {
+  width: 74%;
+}
 
-/* Subtle organic horizontal salon alignment variation */
-.exhibit-piece.align-left  { align-items: flex-start; }
-.exhibit-piece.align-right { align-items: flex-end; }
-.exhibit-piece.align-center { align-items: center; }
+.salon-piece.is-compact .ornate-frame-btn {
+  width: 90%;
+}
 
-.frame-outer {
+.ornate-frame-btn {
   position: relative;
-  cursor: pointer;
-  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
-  background: transparent;
+  width: 100%;
   border: none;
+  background: transparent;
   padding: 0;
-  text-align: left;
+  cursor: pointer;
+  display: block;
   outline: none;
+  transition: transform 0.42s var(--ease-out-expo), filter 0.42s ease;
+  filter: drop-shadow(0 12px 22px rgba(32, 22, 12, 0.18));
 }
 
-.frame-outer:hover {
-  transform: translateY(-6px);
+.ornate-frame-btn:hover {
+  transform: translateY(-5px) scale(1.015);
+  filter: drop-shadow(0 20px 34px rgba(32, 22, 12, 0.26));
+  z-index: 8;
 }
 
-/* Frame Style 1: Matte Obsidian Gallery Wood + Warm Archival Passe-Partout Mat */
-.frame-obsidian-mat {
-  padding: 10px;
-  background: linear-gradient(145deg, #252322 0%, #111010 52%, #1d1b1a 100%);
-  box-shadow:
-    0 22px 44px -12px rgba(24, 18, 12, 0.24),
-    0 8px 18px -6px rgba(24, 18, 12, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.frame-obsidian-mat .frame-mat {
-  padding: clamp(14px, 1.8vw, 24px);
-  background: linear-gradient(160deg, #faf8f3 0%, #f1ede5 100%);
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-/* Frame Style 2: Antique Brushed-Gold Classical Museum Moulding */
-.frame-gilt {
-  padding: 9px;
-  background: linear-gradient(135deg, #c9ad76 0%, #9b7d48 38%, #dec58e 68%, #7b5f31 100%);
-  box-shadow:
-    0 24px 48px -12px rgba(32, 22, 10, 0.26),
-    0 8px 16px -6px rgba(32, 22, 10, 0.14),
-    inset 0 1px 1px rgba(255, 246, 220, 0.65);
-}
-
-.frame-gilt .frame-mat {
-  padding: clamp(10px, 1.3vw, 18px);
-  background: #f6f2ea;
-  box-shadow: inset 0 0 0 1px rgba(125, 96, 48, 0.22), inset 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-/* Frame Style 3: Smoked Walnut Timber + Wide Cream Archival Mat */
-.frame-walnut {
-  padding: 12px;
-  background: linear-gradient(145deg, #563e2d 0%, #37251a 55%, #4b3424 100%);
-  box-shadow:
-    0 22px 42px -12px rgba(28, 18, 10, 0.25),
-    0 7px 14px -5px rgba(28, 18, 10, 0.14),
-    inset 0 1px 0 rgba(255, 225, 195, 0.18);
-}
-
-.frame-walnut .frame-mat {
-  padding: clamp(16px, 2vw, 28px);
-  background: #f8f5ef;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-/* Frame Style 4: Contemporary Frameless Museum Shadow-Box Mount */
-.frame-float {
-  padding: 5px;
-  background: #141414;
-  box-shadow:
-    0 26px 50px -10px rgba(18, 14, 10, 0.28),
-    0 10px 20px -6px rgba(18, 14, 10, 0.16);
-}
-
-.frame-float .frame-mat {
-  padding: 0;
-  background: #141414;
-}
-
-/* Frame Style 5: Champagne Brass Thin Gallery Frame + Generous White Mat */
-.frame-brass-wide {
-  padding: 5px;
-  background: linear-gradient(145deg, #d7c39c 0%, #a58d63 50%, #c8b288 100%);
-  box-shadow:
-    0 20px 40px -12px rgba(28, 22, 12, 0.22),
-    0 6px 14px -5px rgba(28, 22, 12, 0.12);
-}
-
-.frame-brass-wide .frame-mat {
-  padding: clamp(18px, 2.3vw, 32px);
-  background: #fbfaf7;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.frame-window {
-  position: relative;
+/* Artwork seated precisely inside the carved frame's transparent aperture */
+.art-aperture {
+  position: absolute;
   overflow: hidden;
-  background: #1a1918;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  background: #171615;
+  z-index: 1;
 }
 
-.frame-window img {
+.art-aperture img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.72s var(--ease-out-expo), filter 0.45s ease;
+  transition: transform 0.68s var(--ease-out-expo);
 }
 
-.frame-outer:hover .frame-window img {
-  transform: scale(1.035);
+.ornate-frame-btn:hover .art-aperture img {
+  transform: scale(1.045);
 }
 
-/* Subtle museum glass reflection across the framed art */
-.frame-window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(128deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 100%);
+/* Real carved transparent Baroque / Rococo / Antique Frame PNG layered cleanly on top */
+.frame-png {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
 }
 
-/* Minimal Museum Wall Placard Under Each Frame */
-.wall-placard {
-  margin-top: 12px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 0 2px;
-}
-
-.placard-brand {
+/* Subtle Hover Museum Label Pill tucked neatly at bottom of frame (keeps Salon densely packed!) */
+.frame-hover-label {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 4;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(18, 14, 12, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #faf7f2;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.04em;
-  color: #201d1a;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
 }
 
-.placard-sep {
-  font-size: 10px;
-  color: #bfb5aa;
-}
-
-.placard-work {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 11.5px;
-  color: #7c7268;
-}
-
-.gallery-colophon {
-  margin-top: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: #9b9085;
-}
-
-.colophon-dot {
-  color: #82202b;
+.ornate-frame-btn:hover .frame-hover-label,
+.ornate-frame-btn:focus-visible .frame-hover-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ==========================================================================
-   MUSEUM LIGHTBOX VIEWER
+   MUSEUM LIGHTBOX VIEWER (Displays the Real Ornate Frame Around the Artwork!)
    ========================================================================== */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(16, 13, 12, 0.88);
+  background: rgba(16, 12, 11, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   display: flex;
@@ -976,7 +822,7 @@ body {
 .lb-close,
 .lb-nav {
   position: fixed;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.08);
   color: #f6f3ee;
   width: 42px;
@@ -988,13 +834,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .lb-close:hover,
-.lb-nav:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+.lb-nav:hover { background: rgba(255, 255, 255, 0.22); }
 
 .lb-close { top: 24px; right: 26px; }
 .lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
@@ -1002,47 +846,56 @@ body {
 
 .lb-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 340px);
   gap: clamp(24px, 4vw, 52px);
   align-items: center;
-  max-width: 1060px;
+  max-width: 1020px;
   width: 100%;
   transform: scale(0.96);
   transition: transform 0.42s var(--ease-out-expo);
 }
 
-.lightbox.is-open .lb-stage {
-  transform: scale(1);
-}
+.lightbox.is-open .lb-stage { transform: scale(1); }
 
-.lb-frame-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-  background: #f7f4ee;
-  border: 10px solid #181615;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
-}
-
-.lb-frame-wrap img {
-  display: block;
+.lb-frame-box {
+  position: relative;
+  margin: 0 auto;
   max-width: 100%;
-  max-height: 74vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  max-height: 76vh;
+  filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.65));
 }
 
-.lb-meta {
-  color: #f4efe8;
+.lb-art-aperture {
+  position: absolute;
+  overflow: hidden;
+  background: #141312;
+  z-index: 1;
 }
+
+.lb-art-aperture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-frame-overlay {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.lb-meta { color: #f4efe8; }
 
 .lb-brand {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: #d7979f;
+  color: #e2b878;
   text-transform: uppercase;
 }
 
@@ -1059,7 +912,7 @@ body {
   margin-top: 14px;
   font-size: 13.5px;
   line-height: 1.72;
-  color: rgba(244, 239, 232, 0.78);
+  color: rgba(244, 239, 232, 0.8);
 }
 
 .lb-tags {
@@ -1072,26 +925,26 @@ body {
 .lb-tag {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06);
   font-size: 11px;
-  color: rgba(248, 244, 240, 0.86);
+  color: rgba(248, 244, 240, 0.88);
 }
 
 /* ==========================================================================
-   RESPONSIVE ADJUSTMENTS
+   RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1080px) {
-  .masonry-wall {
-    column-count: 2;
-  }
-
-  .satin-curtain {
-    width: clamp(58px, 9.5vw, 118px);
+@media (max-width: 1024px) {
+  .velvet-curtain {
+    width: clamp(90px, 13.5vw, 156px);
   }
 
   .gallery-scroll {
-    padding: 28px clamp(68px, 11vw, 134px) 84px;
+    padding: 18px clamp(98px, 14.5vw, 168px) 48px;
+  }
+
+  .salon-wall {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1102,64 +955,20 @@ body {
     max-height: 88vh;
     overflow-y: auto;
   }
-
-  .lb-frame-wrap img {
-    max-height: 48vh;
-  }
 }
 
 @media (max-width: 640px) {
-  .fresco-shell {
-    padding: 10px;
-  }
+  .fresco-shell { padding: 6px; }
+  .stage-card { border-radius: 10px; }
 
-  .stage-card {
-    border-radius: 12px;
-    min-height: 580px;
-  }
+  .hand-left { width: 48%; left: -5%; top: 17%; }
+  .hand-right { width: 47%; right: -5%; top: 21%; }
+  .hero-copy { margin-top: 165px; padding: 0 16px; }
+  .hero-title { font-size: 30px; }
 
-  .hand-left {
-    width: 48%;
-    left: -5%;
-    top: 17%;
-  }
-
-  .hand-right {
-    width: 47%;
-    right: -5%;
-    top: 21%;
-  }
-
-  .hero-copy {
-    margin-top: 165px;
-    padding: 0 16px;
-  }
-
-  .hero-title {
-    font-size: 30px;
-  }
-
-  .masonry-wall {
-    column-count: 1;
-  }
-
-  .satin-curtain {
-    width: 44px;
-  }
-
-  .gallery-scroll {
-    padding: 24px 54px 72px;
-  }
-
-  .gallery-back-btn {
-    padding: 6px 12px;
-    font-size: 10px;
-  }
-
-  .exhibit-piece.scale-sm .frame-outer,
-  .exhibit-piece.scale-md .frame-outer {
-    width: 88%;
-  }
+  .velvet-curtain { width: 58px; }
+  .gallery-scroll { padding: 14px 62px 44px; }
+  .salon-wall { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
