@@ -43,43 +43,7 @@
   const lbPrev = document.getElementById('lbPrev');
   const lbNext = document.getElementById('lbNext');
 
-  // =========================================================================
-  // 13 Curated Brand 3D Black Orbs (Cycled Across AirDrops in Sets of 4)
-  // =========================================================================
-  const BRAND_ORB_SETS = [
-    [
-      { name: 'CapCut',     src: './assets/orbs/orb-capcut.png' },
-      { name: 'NIKE',       src: './assets/orbs/orb-nike.png' },
-      { name: '奥迪 Audi',   src: './assets/orbs/orb-audi.png' },
-      { name: 'OPPO',       src: './assets/orbs/orb-oppo.png' }
-    ],
-    [
-      { name: '字节跳动',    src: './assets/orbs/orb-bytedance.png' },
-      { name: '腾讯元宝',    src: './assets/orbs/orb-yuanbao.png' },
-      { name: '微信派',      src: './assets/orbs/orb-wechat.png' },
-      { name: '一汽红旗',    src: './assets/orbs/orb-hongqi.png' }
-    ],
-    [
-      { name: '美的集团',    src: './assets/orbs/orb-midea.png' },
-      { name: '豆包',        src: './assets/orbs/orb-doubao.png' },
-      { name: '追觅科技',    src: './assets/orbs/orb-dreame.png' },
-      { name: '美团青山计划', src: './assets/orbs/orb-meituan.png' }
-    ],
-    [
-      { name: 'ima.copilot', src: './assets/orbs/orb-ima.png' },
-      { name: 'CapCut',      src: './assets/orbs/orb-capcut.png' },
-      { name: '奥迪 Audi',    src: './assets/orbs/orb-audi.png' },
-      { name: 'NIKE',        src: './assets/orbs/orb-nike.png' }
-    ]
-  ];
-
-  // Preload all 3D brand orbs silently so switching sets on AirDrop is instant
-  BRAND_ORB_SETS.flat().forEach((b) => {
-    const im = new Image();
-    im.src = b.src;
-  });
-
-  // Exact normalized arc coordinates & size ratios with clean clearance from both titanium phones
+  // Exact normalized arc coordinates & size ratios matching the original 4 spheres with clean phone clearance
   const ORB_SPECS = [
     { id: 0, arcX: 0.398, arcY: 0.256, sizeRatio: 0.055, minPx: 46, maxPx: 82,  phase: 0.0, amp: 4.8 },
     { id: 1, arcX: 0.464, arcY: 0.180, sizeRatio: 0.070, minPx: 56, maxPx: 104, phase: 1.5, amp: 5.5 },
@@ -387,18 +351,6 @@
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
-  function applyBrandOrbSet(setIdx) {
-    const set = BRAND_ORB_SETS[setIdx % BRAND_ORB_SETS.length];
-    orbEls.forEach((el, i) => {
-      const img = el.querySelector('img');
-      if (img && set[i]) {
-        img.src = set[i].src;
-        img.alt = `${set[i].name} 3D Sphere`;
-        el.setAttribute('aria-label', `${set[i].name} 3D Brand Sphere`);
-      }
-    });
-  }
-
   function getAnchorPoint(side) {
     const stageRect = heroStage.getBoundingClientRect();
     const el = side === 'left' ? anchorLeftEl : anchorRightEl;
@@ -449,11 +401,10 @@
     }
   }
 
-  // Initial subtle one-by-one reveal of the 4 black 3D brand spheres into their resting arc
+  // Initial subtle one-by-one reveal of the 4 creative spheres into their resting arc
   function runIntroReveal() {
     state.mode = 'intro';
     state.holder = 'left';
-    applyBrandOrbSet(state.brandSetIdx);
     const now = performance.now();
     const startPt = getAnchorPoint('left');
 
@@ -489,20 +440,13 @@
     }, 1480);
   }
 
-  // Pure Clean AirDrop: Sequential One-by-One Drop of 3D Black Brand Spheres (ZERO popup/received hints!)
+  // Pure Clean AirDrop: Sequential One-by-One Drop of the 4 Spheres (ZERO popup/received hints!)
   function startAirDrop(fromSide, userInitiated = true) {
     if (state.view !== 'hero' || state.mode === 'dropping') return;
     if (userInitiated) state.isInteractiveAudio = true;
 
     const toSide = fromSide === 'left' ? 'right' : 'left';
     state.direction = fromSide === 'left' ? 'L2R' : 'R2L';
-
-    // Cycle brand orb set cleanly on subsequent drops so visitors see many accurate 3D brand logos!
-    if (state.mode === 'docked') {
-      state.brandSetIdx = (state.brandSetIdx + 1) % BRAND_ORB_SETS.length;
-      applyBrandOrbSet(state.brandSetIdx);
-    }
-
     state.mode = 'dropping';
 
     // Hands smoothly lean in together (stays strictly within authentic sleeve tuck!)
