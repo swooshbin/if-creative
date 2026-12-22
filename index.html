@@ -12,22 +12,20 @@
 </head>
 <body>
   <!-- ======================================================================
-       VIEW 1: HERO AIRDROP STAGE (Enlarged White Card + Dynamic Moving Fresco Border)
+       VIEW 1: HERO AIRDROP STAGE (Exact 82.6% x 75.6% Card + Dynamic Fresco Backdrop)
        ====================================================================== -->
   <div class="fresco-shell" id="heroView">
-    <!-- Dynamic Living Renaissance Fresco Backdrop (slow Ken Burns drift + parallax + golden motes) -->
+    <!-- Dynamic Living Renaissance Fresco Backdrop -->
     <div class="fresco-motion-bg" id="frescoMotionBg" aria-hidden="true"></div>
     <canvas class="fresco-motes-canvas" id="frescoMotesCanvas" aria-hidden="true"></canvas>
 
-    <!-- Proportionally Enlarged Rounded White Gallery Card -->
+    <!-- Rounded White Gallery Card (Expands seamlessly into Pure-White Gallery Portal on Start) -->
     <main class="stage-card" id="stageCard">
-      <!-- Subtle Hex/Data Watermark Layer -->
       <canvas class="watermark-canvas" id="watermarkCanvas" aria-hidden="true"></canvas>
       <div class="card-halo" aria-hidden="true"></div>
 
-      <!-- Pure Hero Interactive Stage (No Top Header / No Login / No Contact Us) -->
+      <!-- Pure Hero Interactive Stage -->
       <section class="hero-stage" id="heroStage" aria-label="IF Creative Interactive AirDrop Stage">
-        <!-- AirDrop Waves & Particles Canvas -->
         <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
         <!-- Left HD Renaissance Hand Holding Smartphone -->
@@ -95,12 +93,11 @@
         </div>
       </section>
 
-      <!-- Footer Brand Wall (13 Requested Brands — Exact Size, Position & Monochrome Marquee) -->
+      <!-- Footer Monochrome Brand Wall (13 Partner Brands) -->
       <footer class="brand-wall" aria-label="Powered by partner brands">
         <div class="powered-by">POWERED BY</div>
         <div class="marquee-viewport">
           <div class="marquee-track" id="marqueeTrack">
-            <!-- Set 1 -->
             <div class="marquee-group">
               <div class="brand-item" title="CapCut"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor" aria-label="CapCut"><path d="M5.5 7.4c0-1 .8-1.8 1.8-1.8h12.6c1 0 1.8.8 1.8 1.8v2.3l5.3-2.9c.7-.4 1.6.1 1.6 1v1.7l-7.2 4 7.2 4v1.7c0 .9-.9 1.4-1.6 1l-5.3-2.9v2.3c0 1-.8 1.8-1.8 1.8H7.3c-1 0-1.8-.8-1.8-1.8v-2.1l4.9-2.7-4.9-2.7V7.4zm2.6 1.2v2l5.6 3.1-5.6 3.1v2h11v-2.1l-4.5-2.5 4.5-2.5V8.6H8.1z"/><text x="34" y="19.5" font-family="'Inter', sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.03em">CapCut</text></svg></div>
               <div class="brand-item" title="腾讯元宝"><svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor" aria-label="腾讯元宝"><circle cx="14.5" cy="14" r="8.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14.5 5.2a8.8 8.8 0 0 1 0 17.6 4.4 4.4 0 0 1 0-8.8 4.4 4.4 0 0 0 0-8.8z"/><ellipse cx="17.1" cy="10.4" rx="1.15" ry="1.8" fill="#f3f3f3"/><ellipse cx="11.9" cy="17.6" rx="1.15" ry="1.8" fill="currentColor"/><text x="30" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text></svg></div>
@@ -116,7 +113,6 @@
               <div class="brand-item" title="字节跳动"><svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor" aria-label="字节跳动"><polygon points="5,7.2 8.4,6 8.4,21.4 5,20.2"/><polygon points="10.4,12.2 13.8,11 13.8,20 10.4,21.2"/><polygon points="15.8,9.6 19.2,10.8 19.2,21.2 15.8,20"/><polygon points="21.2,5.8 24.6,7 24.6,22.2 21.2,21"/><text x="31" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">字节跳动</text></svg></div>
               <div class="brand-item" title="美的集团"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor" aria-label="美的集团"><path d="M5.2 19.2c0-5.4 2.4-10.2 5.4-10.2 1.8 0 3 1.4 3.4 3.4 1.1-2.2 2.7-3.4 4.6-3.4 3 0 5.2 4.6 5.2 10.2h-2.9c0-4.2-1.2-7.4-2.7-7.4-1.3 0-2.5 1.8-3 4.5l-.4 2.9h-2.7l-.4-2.9c-.4-2.7-1.2-4.5-2.2-4.5-1.3 0-2.2 3.2-2.2 7.4H5.2z"/><circle cx="24.5" cy="8.4" r="1.6"/><text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">美的集团</text></svg></div>
             </div>
-            <!-- Set 2 (Seamless Loop Duplicate) -->
             <div class="marquee-group" aria-hidden="true">
               <div class="brand-item"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor"><path d="M5.5 7.4c0-1 .8-1.8 1.8-1.8h12.6c1 0 1.8.8 1.8 1.8v2.3l5.3-2.9c.7-.4 1.6.1 1.6 1v1.7l-7.2 4 7.2 4v1.7c0 .9-.9 1.4-1.6 1l-5.3-2.9v2.3c0 1-.8 1.8-1.8 1.8H7.3c-1 0-1.8-.8-1.8-1.8v-2.1l4.9-2.7-4.9-2.7V7.4zm2.6 1.2v2l5.6 3.1-5.6 3.1v2h11v-2.1l-4.5-2.5 4.5-2.5V8.6H8.1z"/><text x="34" y="19.5" font-family="'Inter', sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.03em">CapCut</text></svg></div>
               <div class="brand-item"><svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor"><circle cx="14.5" cy="14" r="8.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14.5 5.2a8.8 8.8 0 0 1 0 17.6 4.4 4.4 0 0 1 0-8.8 4.4 4.4 0 0 0 0-8.8z"/><ellipse cx="17.1" cy="10.4" rx="1.15" ry="1.8" fill="#f3f3f3"/><ellipse cx="11.9" cy="17.6" rx="1.15" ry="1.8" fill="currentColor"/><text x="30" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text></svg></div>
@@ -139,22 +135,21 @@
   </div>
 
   <!-- ======================================================================
-       THEATRICAL DARK-CRIMSON VELVET CURTAIN TRANSITION VEIL
+       SEAMLESS ARCHITECTURAL PORTAL VEIL (Pure White Light Bloom — Zero Fake Stripes!)
        ====================================================================== -->
-  <div class="curtain-transition" id="curtainTransition" aria-hidden="true">
-    <div class="tr-panel tr-panel-left" id="trPanelLeft"></div>
-    <div class="tr-panel tr-panel-right" id="trPanelRight"></div>
-    <div class="tr-crest" id="trCrest">
-      <div class="tr-crest-eyebrow">EXHIBITION ARCHIVE</div>
-      <div class="tr-crest-title">IF Creative.</div>
+  <div class="portal-veil" id="portalVeil" aria-hidden="true">
+    <div class="portal-sheen"></div>
+    <div class="portal-wordmark" id="portalWordmark">
+      <span class="pw-eyebrow">IF CREATIVE · ARCHIVE</span>
+      <span class="pw-title">Entering Gallery</span>
     </div>
   </div>
 
   <!-- ======================================================================
-       VIEW 2: PURE-WHITE (#FFFFFF) DENSE SALON EXHIBITION + REAL VELVET CURTAINS
+       VIEW 2: FULL-WIDTH PURE-WHITE (#FFFFFF) 4-COLUMN SALON + NATIVE VELVET CURTAINS
        ====================================================================== -->
   <section class="gallery-view" id="galleryView" aria-label="IF Creative Salon Exhibition Gallery" aria-hidden="true">
-    <!-- Real Photorealistic Tied-Back Dark-Crimson Velvet Curtains with Gold Tassels -->
+    <!-- Native Unstretched Photorealistic Tied-Back Dark-Crimson Velvet Opera Curtains -->
     <div class="velvet-curtain velvet-curtain-left" id="velvetLeft" aria-hidden="true">
       <img src="./assets/curtain-velvet-left.png" alt="" draggable="false" />
     </div>
@@ -162,7 +157,7 @@
       <img src="./assets/curtain-velvet-right.png" alt="" draggable="false" />
     </div>
 
-    <!-- Scrollable Pure-White Dense Salon Gallery Stage (Zero Cropped Frames!) -->
+    <!-- Scrollable Pure-White Full-Width 4-Column Salon Wall -->
     <div class="gallery-scroll" id="galleryScroll">
       <header class="gallery-topbar">
         <button type="button" class="gallery-back-btn" id="btnBackHero" aria-label="Return to IF Creative Hero">
@@ -176,7 +171,7 @@
         </div>
       </header>
 
-      <!-- Densely Packed 3-Column Interlocking Antique & Rococo Salon Wall -->
+      <!-- Full-Width 4-Column Densely Packed Ornate Frame Salon Wall -->
       <div class="salon-wall" id="salonWall"></div>
     </div>
   </section>

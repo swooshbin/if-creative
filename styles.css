@@ -1,16 +1,15 @@
 /* ==========================================================================
-   IF Creative — Enlarged Dynamic-Backdrop Hero & Pure-White Baroque Salon Wall
+   IF Creative — Exact Reference Hero Card + Portal Transition + 4-Col Salon Wall
    ========================================================================== */
 
 :root {
   --card-bg: #f3f3f3;
   --ink-primary: #0a0a0a;
   --brand-gray: #9a9a9a;
-  --crimson-deep: #3d050c;
   --font-serif: 'Playfair Display', 'Georgia', 'Songti SC', 'STSong', 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-portal: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -35,7 +34,8 @@ body {
 }
 
 /* ==========================================================================
-   VIEW 1: ENLARGED WHITE CARD + DYNAMIC LIVING RENAISSANCE FRESCO BORDER
+   VIEW 1: HERO CARD MATCHING EXACT REFERENCE RATIOS (82.6% W x 75.6% H)
+   Margins measured pixel-exact: Top/Bottom = 12.2vh, Left/Right = 8.7vw
    ========================================================================== */
 .fresco-shell {
   position: fixed;
@@ -45,14 +45,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Slim poetic fresco rim so the white stage card fills the viewport proportionally */
-  padding: clamp(8px, 1.35vh, 16px) clamp(10px, 1.45vw, 20px);
+  padding: 12.2vh 8.7vw;
   overflow: hidden;
   z-index: 10;
-  transition: opacity 0.6s var(--ease-out-expo);
+  transition: padding 0.72s var(--ease-portal), opacity 0.45s ease;
 }
 
-/* Dynamic moving Renaissance fresco background (slow drift + breathing zoom + mouse parallax) */
 .fresco-motion-bg {
   position: absolute;
   inset: -10%;
@@ -62,16 +60,16 @@ body {
   background-repeat: no-repeat;
   will-change: transform, filter;
   z-index: 0;
+  transition: opacity 0.55s ease;
 }
 
 .fresco-motion-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(18, 10, 6, 0.06) 35%, rgba(14, 7, 4, 0.34) 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(18, 10, 6, 0.05) 35%, rgba(14, 7, 4, 0.34) 100%);
 }
 
-/* Drifting warm cathedral golden motes floating across the visible fresco rim */
 .fresco-motes-canvas {
   position: absolute;
   inset: 0;
@@ -79,25 +77,35 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  transition: opacity 0.4s ease;
 }
 
-.fresco-shell.is-leaving {
+/* Seamless Portal Push-In: Hero Card expands edge-to-edge into Pure White Gallery! */
+.fresco-shell.is-portal-open {
+  padding: 0;
   pointer-events: none;
 }
 
-.fresco-shell.is-leaving .stage-card {
-  transform: scale(1.03);
+.fresco-shell.is-portal-open .stage-card {
   border-radius: 0;
+  background-color: #ffffff;
+  box-shadow: none;
 }
 
-.fresco-shell.is-leaving .hero-copy {
+.fresco-shell.is-portal-open .watermark-canvas,
+.fresco-shell.is-portal-open .card-halo,
+.fresco-shell.is-portal-open .fresco-motes-canvas {
   opacity: 0;
-  transform: translateY(-20px) scale(0.97);
 }
 
-.fresco-shell.is-leaving .brand-wall {
+.fresco-shell.is-portal-open .hero-copy {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(-22px) scale(0.96);
+}
+
+.fresco-shell.is-portal-open .brand-wall {
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .fresco-shell.is-hidden {
@@ -106,17 +114,16 @@ body {
   visibility: hidden;
 }
 
-/* Proportionally enlarged rounded white card leaving only a slim dynamic fresco rim */
 .stage-card {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
   background: var(--card-bg);
-  border-radius: 12px;
+  border-radius: clamp(14px, 2vh, 24px);
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.52),
-    0 4px 14px rgba(0, 0, 0, 0.24),
+    0 28px 78px rgba(0, 0, 0, 0.52),
+    0 4px 16px rgba(0, 0, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.88);
   display: flex;
   flex-direction: column;
@@ -124,7 +131,10 @@ body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 0.65s var(--ease-out-expo), border-radius 0.55s ease;
+  transition:
+    border-radius 0.68s var(--ease-portal),
+    background-color 0.62s ease,
+    box-shadow 0.55s ease;
 }
 
 .watermark-canvas {
@@ -134,7 +144,8 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.66;
+  opacity: 0.64;
+  transition: opacity 0.45s ease;
 }
 
 .card-halo {
@@ -143,10 +154,11 @@ body {
   pointer-events: none;
   z-index: 1;
   background: radial-gradient(ellipse 48% 46% at 50% 46%, rgba(248, 248, 248, 0.92) 0%, rgba(244, 244, 244, 0.44) 64%, rgba(234, 234, 234, 0.14) 100%);
+  transition: opacity 0.45s ease;
 }
 
 /* ==========================================================================
-   HERO INTERACTIVE AIRDROP STAGE
+   HERO INTERACTIVE AIRDROP STAGE (Proportional Inside 82.6% x 75.6% Card)
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -178,33 +190,31 @@ body {
 }
 
 .hand-wrap:active,
-.hand-wrap.is-dragging {
-  cursor: grabbing;
-}
+.hand-wrap.is-dragging { cursor: grabbing; }
 
 .hand-img {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.13));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.13));
   transition: filter 0.35s ease;
 }
 
 .hand-wrap:hover .hand-img {
-  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.18));
 }
 
 .hand-left {
   left: -2.2%;
-  top: 15%;
+  top: 12.5%;
   width: 39.2%;
   transform-origin: 0% 50%;
 }
 
 .hand-right {
   right: -2.2%;
-  top: 20%;
+  top: 17.5%;
   width: 38.4%;
   transform-origin: 100% 50%;
 }
@@ -222,7 +232,7 @@ body {
 
 .phone-glow {
   position: absolute;
-  inset: -28px;
+  inset: -26px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(130, 198, 255, 0.56) 0%, rgba(185, 224, 255, 0.18) 46%, transparent 72%);
   opacity: 0;
@@ -234,7 +244,7 @@ body {
 .hand-wrap.is-receiving .phone-glow,
 .hand-wrap.is-near .phone-glow {
   opacity: 1;
-  transform: scale(1.28);
+  transform: scale(1.26);
 }
 
 .radar-ring {
@@ -283,12 +293,12 @@ body {
   height: 100%;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.18));
   transition: filter 0.28s ease;
 }
 
 .orb:hover img {
-  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.26)) brightness(1.05);
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.26)) brightness(1.05);
 }
 
 /* Center Hero Typography & Start Button */
@@ -296,17 +306,17 @@ body {
   position: relative;
   z-index: 15;
   text-align: center;
-  max-width: 880px;
-  padding: 0 24px;
-  margin-top: clamp(140px, 22vh, 230px);
+  max-width: 780px;
+  padding: 0 20px;
+  margin-top: clamp(96px, 16.5vh, 178px);
   pointer-events: none;
-  transition: opacity 0.48s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+  transition: opacity 0.42s var(--ease-out-expo), transform 0.52s var(--ease-out-expo);
 }
 
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(32px, 4.1vw, 64px);
+  font-size: clamp(26px, 3.35vw, 54px);
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: #080808;
@@ -320,16 +330,16 @@ body {
 }
 
 .hero-subtitle {
-  margin-top: clamp(14px, 1.9vh, 22px);
+  margin-top: clamp(10px, 1.5vh, 18px);
   font-family: var(--font-sans);
-  font-size: clamp(12px, 0.98vw, 15px);
+  font-size: clamp(10.5px, 0.85vw, 13.5px);
   font-weight: 400;
   color: #3a3a3a;
   letter-spacing: -0.005em;
 }
 
 .hero-cta-row {
-  margin-top: clamp(26px, 4.4vh, 48px);
+  margin-top: clamp(18px, 3.2vh, 38px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -341,49 +351,47 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 148px;
-  height: 48px;
-  padding: 0 46px;
+  min-width: 136px;
+  height: 42px;
+  padding: 0 40px;
   border-radius: 999px;
   border: none;
   background: #060606;
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, background-color 0.24s ease;
   overflow: hidden;
 }
 
 .btn-start:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px) scale(1.03);
   background: #141414;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
 }
 
-.btn-start:active {
-  transform: translateY(0) scale(0.97);
-}
+.btn-start:active { transform: translateY(0) scale(0.97); }
 
-/* Footer Monochrome Brand Wall (13 Brands) */
+/* Footer Monochrome Brand Wall */
 .brand-wall {
   position: relative;
   z-index: 20;
   flex-shrink: 0;
-  padding: 6px 0 clamp(24px, 3.6vh, 40px);
+  padding: 4px 0 clamp(16px, 2.5vh, 30px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(12px, 1.8vh, 18px);
-  transition: opacity 0.45s ease, transform 0.5s var(--ease-out-expo);
+  gap: clamp(10px, 1.4vh, 15px);
+  transition: opacity 0.38s ease, transform 0.48s var(--ease-out-expo);
 }
 
 .powered-by {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
   color: #b0b0b0;
@@ -410,24 +418,23 @@ body {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: clamp(38px, 4vw, 58px);
-  padding-right: clamp(38px, 4vw, 58px);
+  gap: clamp(32px, 3.4vw, 52px);
+  padding-right: clamp(32px, 3.4vw, 52px);
 }
 
 .brand-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: 24px;
   color: var(--brand-gray);
   opacity: 0.78;
   flex-shrink: 0;
-  transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo);
+  transition: opacity 0.25s ease, color 0.25s ease;
 }
 
-.brand-item:hover { opacity: 1; color: #4a4a4a; transform: translateY(-1px); }
-
-.brand-svg { display: block; width: auto; height: clamp(21px, 1.75vw, 26px); }
+.brand-item:hover { opacity: 1; color: #4a4a4a; }
+.brand-svg { display: block; width: auto; height: clamp(18px, 1.55vw, 23px); }
 
 @keyframes brandMarquee {
   0% { transform: translate3d(0, 0, 0); }
@@ -435,100 +442,71 @@ body {
 }
 
 /* ==========================================================================
-   THEATRICAL DEEP-CRIMSON VELVET CURTAIN TRANSITION
+   SEAMLESS LUXURY GALLERY PORTAL VEIL (Pure Light & Architectural Elegance)
    ========================================================================== */
-.curtain-transition {
+.portal-veil {
   position: fixed;
   inset: 0;
   z-index: 80;
-  pointer-events: none;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
   visibility: hidden;
-  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease-portal), visibility 0.42s ease;
 }
 
-.curtain-transition.is-active {
+.portal-veil.is-active {
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.tr-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 55vw;
-  background-color: #36040a;
-  background-image:
-    linear-gradient(90deg,
-      rgba(22, 2, 5, 0.78) 0%,
-      rgba(116, 18, 28, 0.34) 16%,
-      rgba(30, 3, 7, 0.68) 32%,
-      rgba(136, 22, 34, 0.36) 48%,
-      rgba(28, 3, 6, 0.72) 64%,
-      rgba(122, 20, 30, 0.34) 80%,
-      rgba(16, 2, 4, 0.88) 100%),
-    url('./assets/curtain-satin.png');
-  background-size: 100% 100%, 126% 100%;
-  background-position: center center, left center;
-  background-repeat: no-repeat, no-repeat;
-  box-shadow: 0 0 90px rgba(0, 0, 0, 0.75);
-  will-change: transform;
-  transition: transform 0.6s var(--ease-curtain);
-}
-
-.tr-panel-left { left: 0; transform: translateX(-106%); }
-.tr-panel-right { right: 0; transform: translateX(106%) scaleX(-1); }
-
-.curtain-transition.phase-close .tr-panel-left { transform: translateX(0%); }
-.curtain-transition.phase-close .tr-panel-right { transform: translateX(0%) scaleX(-1); }
-
-.curtain-transition.phase-open .tr-panel-left {
-  transform: translateX(-108%);
-  transition-duration: 0.82s;
-}
-.curtain-transition.phase-open .tr-panel-right {
-  transform: translateX(108%) scaleX(-1);
-  transition-duration: 0.82s;
-}
-
-.tr-crest {
+.portal-sheen {
   position: absolute;
   inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, rgba(252, 249, 246, 0.92) 55%, rgba(122, 18, 30, 0.06) 100%);
+}
+
+.portal-wordmark {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  z-index: 2;
+  gap: 8px;
   opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.32s ease, transform 0.42s var(--ease-out-expo);
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.34s ease, transform 0.48s var(--ease-out-expo);
 }
 
-.curtain-transition.phase-crest .tr-crest {
+.portal-veil.show-wordmark .portal-wordmark {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0) scale(1);
 }
 
-.tr-crest-eyebrow {
+.pw-eyebrow {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.34em;
-  color: rgba(238, 212, 176, 0.85);
-  margin-bottom: 10px;
+  color: #8c202e;
 }
 
-.tr-crest-title {
+.pw-title {
   font-family: var(--font-serif);
-  font-size: clamp(32px, 4.2vw, 56px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #fbf5ec;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+  font-style: italic;
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 400;
+  color: #161311;
+  letter-spacing: -0.01em;
 }
 
 /* ==========================================================================
-   VIEW 2: PURE-WHITE (#FFFFFF) DENSE BAROQUE SALON WALL + TIED-BACK VELVET CURTAINS
+   VIEW 2: PURE-WHITE (#FFFFFF) FULL-WIDTH 4-COL SALON + NATIVE VELVET CURTAINS
    ========================================================================== */
 .gallery-view {
   position: fixed;
@@ -539,7 +517,7 @@ body {
   visibility: hidden;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
 .gallery-view.is-open {
@@ -548,42 +526,49 @@ body {
   pointer-events: auto;
 }
 
-/* Photorealistic Tied-Back Dark-Crimson Velvet Opera Curtains with Gold Tassels (Ref 1) */
+/* Native Unstretched Photorealistic Tied-Back Velvet Opera Curtains (Ref 1)
+   Preserves 100% natural velvet texture & golden tassel aspect ratio with ZERO stretching! */
 .velvet-curtain {
   position: fixed;
   top: -1vh;
   height: 102vh;
-  width: clamp(135px, 16.5vw, 260px);
+  width: auto;
   pointer-events: none;
   z-index: 30;
-  will-change: transform;
+  will-change: transform, opacity;
   opacity: 0;
-  transition: opacity 0.7s ease;
+  transition: opacity 0.72s ease, transform 0.95s var(--ease-portal);
 }
 
 .velvet-curtain img {
   display: block;
-  width: 100%;
   height: 100%;
-  object-fit: fill;
-  filter: drop-shadow(0 18px 26px rgba(45, 6, 12, 0.24));
+  width: auto;
+  max-width: 24vw;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(42, 6, 12, 0.22)) contrast(1.04) saturate(1.06);
 }
 
+/* Tuck outermost ~6.4vw off-edge so upper diagonal sweep stays sleek & mid/lower drape stays razor-slim beside the 4-col wall! */
 .velvet-curtain-left {
-  left: -4px;
+  left: clamp(-118px, -6.4vw, -44px);
   transform-origin: 0% 0%;
+  transform: translateX(-55%);
 }
 
 .velvet-curtain-right {
-  right: -4px;
+  right: clamp(-118px, -6.4vw, -44px);
   transform-origin: 100% 0%;
+  transform: translateX(55%);
 }
 
-.gallery-view.is-open .velvet-curtain {
+.gallery-view.is-open .velvet-curtain-left,
+.gallery-view.is-open .velvet-curtain-right {
   opacity: 1;
+  transform: translateX(0);
 }
 
-/* Scrollable Pure-White Salon Wall — Sized Safely Between the Velvet Curtains (ZERO Clipping!) */
+/* Full-Width Scrollable Pure-White Salon Wall — Minimal Side Whitespace, Zero Cropping! */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -592,7 +577,8 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   background-color: #ffffff;
-  padding: 18px clamp(148px, 17.5vw, 276px) 52px;
+  /* Tight horizontal padding right beside the slim velvet drape & gold tassel! */
+  padding: 16px clamp(74px, 7.6vw, 134px) 52px;
   scroll-behavior: smooth;
 }
 
@@ -604,8 +590,10 @@ body {
 }
 
 .gallery-topbar {
-  max-width: 1080px;
-  margin: 0 auto 14px;
+  max-width: 1620px;
+  margin: 0 auto 12px;
+  /* Center header cleanly inside the open upper arch between the diagonal velvet curves */
+  padding: 0 clamp(148px, 14.5vw, 230px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -650,10 +638,7 @@ body {
   color: #221d1a;
 }
 
-.mini-sep {
-  color: #8b1e2b;
-  font-weight: 700;
-}
+.mini-sep { color: #8b1e2b; font-weight: 700; }
 
 .mini-sub {
   font-family: var(--font-serif);
@@ -663,32 +648,29 @@ body {
 }
 
 /* ==========================================================================
-   DENSE 3-COLUMN INTERLOCKING SALON WALL (REF 3 RHYTHM, 100% UNCROPPED FRAMES!)
+   FULL-WIDTH 4-COLUMN INTERLOCKING BAROQUE SALON WALL (REF 3 DENSE PACKING!)
    ========================================================================== */
 .salon-wall {
-  max-width: 1080px;
+  max-width: 1620px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.02fr 0.96fr 1.02fr;
-  gap: clamp(14px, 1.5vw, 22px);
+  grid-template-columns: 0.98fr 1.04fr 1.04fr 0.98fr;
+  gap: clamp(12px, 1.2vw, 18px);
   align-items: start;
 }
 
 .salon-col {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 1.5vw, 22px);
-}
-
-/* Compact twin-frame sub-row inside column (mirrors Ref 3 dense small-frame pairing!) */
-.salon-pair-row {
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
   gap: clamp(12px, 1.25vw, 18px);
-  align-items: center;
 }
 
-/* Each complete, uncropped ornate museum frame piece */
+/* Outer left & outer right columns tuck cleanly below the upper sweeping velvet arch — ZERO corner overlap, ZERO side wasteland! */
+.salon-col-outer {
+  padding-top: clamp(148px, 19.5vh, 205px);
+}
+
 .salon-piece {
   position: relative;
   width: 100%;
@@ -696,23 +678,17 @@ body {
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+  transform: translateY(26px) scale(0.965);
+  transition: opacity 0.68s var(--ease-out-expo), transform 0.78s var(--ease-out-expo);
 }
 
 .gallery-view.is-open .salon-piece.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-/* Miniature jewel frame centered cleanly between grand frames (Ref 3 signature punctuation!) */
-.salon-piece.is-jewel .ornate-frame-btn {
-  width: 74%;
-}
-
-.salon-piece.is-compact .ornate-frame-btn {
-  width: 90%;
-}
+.salon-piece.is-jewel .ornate-frame-btn { width: 78%; }
+.salon-piece.is-compact .ornate-frame-btn { width: 92%; }
 
 .ornate-frame-btn {
   position: relative;
@@ -724,16 +700,15 @@ body {
   display: block;
   outline: none;
   transition: transform 0.42s var(--ease-out-expo), filter 0.42s ease;
-  filter: drop-shadow(0 12px 22px rgba(32, 22, 12, 0.18));
+  filter: drop-shadow(0 10px 20px rgba(32, 22, 12, 0.18));
 }
 
 .ornate-frame-btn:hover {
-  transform: translateY(-5px) scale(1.015);
+  transform: translateY(-5px) scale(1.018);
   filter: drop-shadow(0 20px 34px rgba(32, 22, 12, 0.26));
   z-index: 8;
 }
 
-/* Artwork seated precisely inside the carved frame's transparent aperture */
 .art-aperture {
   position: absolute;
   overflow: hidden;
@@ -749,11 +724,8 @@ body {
   transition: transform 0.68s var(--ease-out-expo);
 }
 
-.ornate-frame-btn:hover .art-aperture img {
-  transform: scale(1.045);
-}
+.ornate-frame-btn:hover .art-aperture img { transform: scale(1.045); }
 
-/* Real carved transparent Baroque / Rococo / Antique Frame PNG layered cleanly on top */
 .frame-png {
   position: relative;
   z-index: 2;
@@ -764,7 +736,6 @@ body {
   pointer-events: none;
 }
 
-/* Subtle Hover Museum Label Pill tucked neatly at bottom of frame (keeps Salon densely packed!) */
 .frame-hover-label {
   position: absolute;
   left: 50%;
@@ -794,7 +765,7 @@ body {
 }
 
 /* ==========================================================================
-   MUSEUM LIGHTBOX VIEWER (Displays the Real Ornate Frame Around the Artwork!)
+   MUSEUM LIGHTBOX VIEWER
    ========================================================================== */
 .lightbox {
   position: fixed;
@@ -872,12 +843,7 @@ body {
   z-index: 1;
 }
 
-.lb-art-aperture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.lb-art-aperture img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .lb-frame-overlay {
   position: relative;
@@ -934,21 +900,20 @@ body {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1024px) {
-  .velvet-curtain {
-    width: clamp(90px, 13.5vw, 156px);
-  }
-
-  .gallery-scroll {
-    padding: 18px clamp(98px, 14.5vw, 168px) 48px;
-  }
-
+@media (max-width: 1080px) {
   .salon-wall {
     grid-template-columns: 1fr 1fr;
+  }
+  .salon-col-outer {
+    padding-top: 0;
+  }
+  .gallery-scroll {
+    padding: 16px clamp(72px, 11vw, 130px) 48px;
   }
 }
 
 @media (max-width: 780px) {
+  .fresco-shell { padding: 6vh 4.5vw; }
   .lb-stage {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -958,16 +923,17 @@ body {
 }
 
 @media (max-width: 640px) {
-  .fresco-shell { padding: 6px; }
-  .stage-card { border-radius: 10px; }
+  .fresco-shell { padding: 4vh 3vw; }
+  .stage-card { border-radius: 14px; }
 
-  .hand-left { width: 48%; left: -5%; top: 17%; }
-  .hand-right { width: 47%; right: -5%; top: 21%; }
-  .hero-copy { margin-top: 165px; padding: 0 16px; }
-  .hero-title { font-size: 30px; }
+  .hand-left { width: 48%; left: -5%; top: 15%; }
+  .hand-right { width: 47%; right: -5%; top: 19%; }
+  .hero-copy { margin-top: 135px; padding: 0 14px; }
+  .hero-title { font-size: 26px; }
 
-  .velvet-curtain { width: 58px; }
-  .gallery-scroll { padding: 14px 62px 44px; }
+  .velvet-curtain img { max-width: 22vw; }
+  .gallery-scroll { padding: 14px 54px 44px; }
+  .gallery-topbar { padding: 0; }
   .salon-wall { grid-template-columns: 1fr; }
 }
 

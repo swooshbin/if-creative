@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IF Creative — Dynamic Fresco Hero + Real Velvet Curtains & Ornate Salon Wall
+   IF Creative — Exact Reference Hero + Portal Push-In + 4-Column Salon Wall
    ========================================================================== */
 (() => {
   'use strict';
@@ -24,8 +24,8 @@
     document.getElementById('orb3')
   ];
 
-  // Transition & Gallery DOM
-  const curtainTransition = document.getElementById('curtainTransition');
+  // Portal & Gallery DOM
+  const portalVeil = document.getElementById('portalVeil');
   const galleryView = document.getElementById('galleryView');
   const galleryScroll = document.getElementById('galleryScroll');
   const velvetLeftEl = document.getElementById('velvetLeft');
@@ -47,128 +47,129 @@
   const lbPrev = document.getElementById('lbPrev');
   const lbNext = document.getElementById('lbNext');
 
-  // Exact normalized arc coordinates & size ratios for the 4 AirDrop orbs
   const ORB_SPECS = [
-    { id: 0, arcX: 0.398, arcY: 0.256, sizeRatio: 0.054, minPx: 46, maxPx: 84,  phase: 0.0, amp: 4.8 },
-    { id: 1, arcX: 0.464, arcY: 0.180, sizeRatio: 0.069, minPx: 56, maxPx: 106, phase: 1.5, amp: 5.5 },
-    { id: 2, arcX: 0.556, arcY: 0.174, sizeRatio: 0.089, minPx: 72, maxPx: 138, phase: 2.8, amp: 6.0 },
-    { id: 3, arcX: 0.622, arcY: 0.256, sizeRatio: 0.063, minPx: 52, maxPx: 98,  phase: 4.2, amp: 4.8 }
+    { id: 0, arcX: 0.398, arcY: 0.256, sizeRatio: 0.054, minPx: 42, maxPx: 80,  phase: 0.0, amp: 4.5 },
+    { id: 1, arcX: 0.464, arcY: 0.178, sizeRatio: 0.069, minPx: 52, maxPx: 102, phase: 1.5, amp: 5.2 },
+    { id: 2, arcX: 0.556, arcY: 0.172, sizeRatio: 0.089, minPx: 68, maxPx: 132, phase: 2.8, amp: 5.8 },
+    { id: 3, arcX: 0.622, arcY: 0.256, sizeRatio: 0.063, minPx: 48, maxPx: 94,  phase: 4.2, amp: 4.5 }
   ];
 
   // =========================================================================
   // 11 DISTINCT REAL CARVED BAROQUE / ROCOCO / ANTIQUE MUSEUM FRAMES
-  // Exact pixel-measured dimensions & transparent inner painting aperture insets!
   // =========================================================================
   const FRAMES = {
-    antGoldLand:    { src: './assets/frames/frame-ant-1.png',        w: 355, h: 266, l: 11.2, r: 11.2, t: 14.6, b: 14.6 },
-    antBrassTall:   { src: './assets/frames/frame-ant-2.png',        w: 386, h: 524, l: 11.6, r: 11.6, t: 8.1,  b: 8.9  },
-    antBronzeSq:    { src: './assets/frames/frame-ant-3.png',        w: 358, h: 352, l: 14.2, r: 14.8, t: 14.4, b: 14.4 },
-    antMiniJewel:   { src: './assets/frames/frame-ant-4.png',        w: 224, h: 160, l: 10.4, r: 10.4, t: 13.4, b: 14.6 },
-    antRosetteSq:   { src: './assets/frames/frame-ant-5.png',        w: 246, h: 224, l: 19.0, r: 19.0, t: 21.8, b: 18.4 },
-    antFiligree:    { src: './assets/frames/frame-ant-6.png',        w: 386, h: 506, l: 19.3, r: 19.3, t: 15.0, b: 14.6 },
-    antScrollWide:  { src: './assets/frames/frame-ant-7.png',        w: 556, h: 480, l: 13.0, r: 13.0, t: 16.3, b: 16.7 },
-    rococoWhite:    { src: './assets/frames/frame-rococo-white.png', w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoGold:     { src: './assets/frames/frame-rococo-gold.png',  w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoObsidian: { src: './assets/frames/frame-rococo-obsidian.png', w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
-    rococoBronze:   { src: './assets/frames/frame-rococo-bronze.png',w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 }
+    antGoldLand:    { src: './assets/frames/frame-ant-1.png',          w: 355, h: 266, l: 11.2, r: 11.2, t: 14.6, b: 14.6 },
+    antBrassTall:   { src: './assets/frames/frame-ant-2.png',          w: 386, h: 524, l: 11.6, r: 11.6, t: 8.1,  b: 8.9  },
+    antBronzeSq:    { src: './assets/frames/frame-ant-3.png',          w: 358, h: 352, l: 14.2, r: 14.8, t: 14.4, b: 14.4 },
+    antMiniJewel:   { src: './assets/frames/frame-ant-4.png',          w: 224, h: 160, l: 10.4, r: 10.4, t: 13.4, b: 14.6 },
+    antRosetteSq:   { src: './assets/frames/frame-ant-5.png',          w: 246, h: 224, l: 19.0, r: 19.0, t: 21.8, b: 18.4 },
+    antFiligree:    { src: './assets/frames/frame-ant-6.png',          w: 386, h: 506, l: 19.3, r: 19.3, t: 15.0, b: 14.6 },
+    antScrollWide:  { src: './assets/frames/frame-ant-7.png',          w: 556, h: 480, l: 13.0, r: 13.0, t: 16.3, b: 16.7 },
+    rococoWhite:    { src: './assets/frames/frame-rococo-white.png',   w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
+    rococoGold:     { src: './assets/frames/frame-rococo-gold.png',    w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
+    rococoObsidian: { src: './assets/frames/frame-rococo-obsidian.png',w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 },
+    rococoBronze:   { src: './assets/frames/frame-rococo-bronze.png',  w: 640, h: 741, l: 18.5, r: 18.8, t: 15.2, b: 16.0 }
   };
 
   // =========================================================================
-  // 13 BRAND EXHIBITS ARRANGED IN DENSE 3-COLUMN INTERLOCKING SALON WALL (REF 3)
-  // Every single frame is unique, complete, uncropped, and tightly composed!
+  // 13 BRAND EXHIBITS SPREAD ACROSS FULL-WIDTH 4-COLUMN SALON WALL
+  // Outer columns (Col 0 & Col 3) tuck organically beneath the upper velvet curve!
+  // Balanced heights across all 4 columns; ZERO clipped frames!
   // =========================================================================
   const EXHIBITS = [
-    // --- COLUMN 1 (5 Exhibits: Landscape + Tall Filigree + Grand Scroll + Twin Mini Row) ---
+    // --- COL 0 (Outer Left — hugs left velvet curtain!) ---
     {
-      id: 0, col: 0, frameKey: 'antGoldLand', sizeClass: '',
+      id: 0, col: 0, order: 2, frameKey: 'antGoldLand', sizeClass: '',
       brand: '奥迪 Audi', title: 'Monolith of Light', year: '2026',
       cover: './assets/gallery/cover-audi.jpg',
       tags: ['Automotive Visual', 'AIGC Concept', 'Light Architecture'],
       desc: '粗野主义光影建筑与拉丝钛金属流线雕塑对话，在镜面黑曜水池之上呈现未来德系工业美学。'
     },
     {
-      id: 1, col: 0, frameKey: 'antFiligree', sizeClass: '',
+      id: 1, col: 0, order: 4, frameKey: 'antFiligree', sizeClass: '',
       brand: '一汽红旗', title: 'Crimson Ascension', year: '2026',
       cover: './assets/gallery/cover-hongqi.jpg',
       tags: ['Brand Sculpture', 'Oriental Modernism', 'Spatial Key Visual'],
       desc: '以东方朱漆与香槟金锻造的垂直雕塑视觉，将红旗经典中轴意象凝练为当代美术馆级的空间语言。'
     },
     {
-      id: 2, col: 0, frameKey: 'antScrollWide', sizeClass: '',
-      brand: '美团青山计划', title: 'Glass Terraces', year: '2026',
-      cover: './assets/gallery/cover-meituan.jpg',
-      tags: ['Eco Installation', 'Spatial Art', 'Sustainability'],
-      desc: '层叠翡翠玻璃筑起微雾青山，在自然天光与石灰岩静水之间演绎环保与未来生态的东方诗学。'
-    },
-    {
-      id: 3, col: 0, pairGroup: 'leftBottom', frameKey: 'rococoWhite', sizeClass: '',
+      id: 2, col: 0, order: 7, frameKey: 'rococoWhite', sizeClass: 'is-compact',
       brand: '微信派', title: 'Luminous Dialogue', year: '2026',
       cover: './assets/gallery/cover-wechat.jpg',
       tags: ['Editorial Photography', 'Glass Craft', 'Brand Story'],
       desc: '两枚吹制玉青与乳白玻璃球体在午后斜阳中投射交织的焦散光斑，以诗意材质隐喻人与人的温和连接。'
     },
-    {
-      id: 4, col: 0, pairGroup: 'leftBottom', frameKey: 'antRosetteSq', sizeClass: '',
-      brand: '豆包', title: 'Playful Intelligence', year: '2026',
-      cover: './assets/gallery/cover-doubao.jpg',
-      tags: ['Character Craft', 'Soft 3D', 'AIGC Campaign'],
-      desc: '柔和日光拱门与蔚蓝通透光晕相映，让亲和灵动的 AI 角色符号呈现出当代艺术藏品般的质感。'
-    },
 
-    // --- COLUMN 2 (4 Exhibits: Tall Brass + Stepped Bronze Sq + Miniature Jewel + Carved Obsidian) ---
+    // --- COL 1 (Inner Left — rises right to top!) ---
     {
-      id: 5, col: 1, frameKey: 'antBrassTall', sizeClass: '',
+      id: 3, col: 1, order: 0, frameKey: 'antBrassTall', sizeClass: '',
       brand: 'ima.copilot', title: 'Atrium of Light', year: '2026',
       cover: './assets/gallery/cover-ima.jpg',
       tags: ['AI Spatial Visual', 'Knowledge Architecture', 'AIGC'],
       desc: '悬浮于纯白中庭的透明玻璃知识切片与微光星图，将个人知识库的思考脉络具象为静谧建筑装置。'
     },
     {
-      id: 6, col: 1, frameKey: 'antBronzeSq', sizeClass: 'is-compact',
+      id: 4, col: 1, order: 3, frameKey: 'antBronzeSq', sizeClass: 'is-compact',
       brand: 'OPPO', title: 'Optics in Silence', year: '2026',
       cover: './assets/gallery/cover-oppo.jpg',
       tags: ['Optical Craft', 'Minimalist Print', 'Hardware Aesthetic'],
       desc: '精密光学镜环与温和翡翠色散光晕，致敬极简工业设计在光影折射中的克制之美。'
     },
     {
-      id: 7, col: 1, frameKey: 'antMiniJewel', sizeClass: 'is-jewel',
-      brand: '字节跳动', title: 'Prism Rhythm', year: '2026',
-      cover: './assets/gallery/cover-bytedance.jpg',
-      tags: ['Architectural Prism', 'Brand System', 'Spectral Light'],
-      desc: '四根斜切二向色玻璃棱柱在日光中庭依次跃升，将品牌律动基因转化为通透的光谱空间装置。'
-    },
-    {
-      id: 8, col: 1, frameKey: 'rococoObsidian', sizeClass: '',
+      id: 5, col: 1, order: 6, frameKey: 'rococoObsidian', sizeClass: '',
       brand: 'CapCut', title: 'Kinetic Cut · Vol. IV', year: '2026',
       cover: './assets/gallery/cover-capcut.jpg',
       tags: ['Motion Identity', '3D Art Direction', 'Global Campaign'],
       desc: '围绕剪辑节奏与立体黑曜石符号重构的 CapCut 视觉实验，探索动态影像在极简画廊中的静止张力。'
     },
 
-    // --- COLUMN 3 (4 Exhibits: Florentine Gold Rococo + Horizontal Baroque + Bronze Rococo + White Rococo) ---
+    // --- COL 2 (Inner Right — rises right to top!) ---
     {
-      id: 9, col: 2, frameKey: 'rococoGold', sizeClass: '',
+      id: 6, col: 2, order: 1, frameKey: 'rococoGold', sizeClass: '',
       brand: '追觅科技', title: 'Aero Vortex', year: '2026',
       cover: './assets/gallery/cover-dreame.jpg',
       tags: ['Industrial Art', 'CGI Simulation', 'High-Speed Aesthetics'],
       desc: '以高速数字马达涡轮为灵感打造的悬浮镜面钛合金流体雕塑，让不可见的气流轨迹化作精密艺术品。'
     },
     {
-      id: 10, col: 2, frameKey: 'antGoldLand', sizeClass: '',
+      id: 7, col: 2, order: 3, frameKey: 'antMiniJewel', sizeClass: 'is-jewel',
+      brand: '字节跳动', title: 'Prism Rhythm', year: '2026',
+      cover: './assets/gallery/cover-bytedance.jpg',
+      tags: ['Architectural Prism', 'Brand System', 'Spectral Light'],
+      desc: '四根斜切二向色玻璃棱柱在日光中庭依次跃升，将品牌律动基因转化为通透的光谱空间装置。'
+    },
+    {
+      id: 8, col: 2, order: 5, frameKey: 'antScrollWide', sizeClass: '',
+      brand: '美团青山计划', title: 'Glass Terraces', year: '2026',
+      cover: './assets/gallery/cover-meituan.jpg',
+      tags: ['Eco Installation', 'Spatial Art', 'Sustainability'],
+      desc: '层叠翡翠玻璃筑起微雾青山，在自然天光与石灰岩静水之间演绎环保与未来生态的东方诗学。'
+    },
+    {
+      id: 9, col: 2, order: 8, frameKey: 'antRosetteSq', sizeClass: 'is-jewel',
+      brand: '豆包', title: 'Playful Intelligence', year: '2026',
+      cover: './assets/gallery/cover-doubao.jpg',
+      tags: ['Character Craft', 'Soft 3D', 'AIGC Campaign'],
+      desc: '柔和日光拱门与蔚蓝通透光晕相映，让亲和灵动的 AI 角色符号呈现出当代艺术藏品般的质感。'
+    },
+
+    // --- COL 3 (Outer Right — hugs right velvet curtain!) ---
+    {
+      id: 10, col: 3, order: 2, frameKey: 'antGoldLand', sizeClass: '',
       brand: '美的集团', title: 'Porcelain Breeze', year: '2026',
       cover: './assets/gallery/cover-midea.jpg',
       tags: ['Spatial Climate', 'Sculptural Ribbon', 'Home Aesthetics'],
       desc: '流动的哑光白瓷飘带横贯日光美术馆，以雕塑化的柔和曲率诠释空气、温度与家的静谧律动。'
     },
     {
-      id: 11, col: 2, frameKey: 'rococoBronze', sizeClass: '',
+      id: 11, col: 3, order: 5, frameKey: 'rococoBronze', sizeClass: '',
       brand: 'NIKE', title: 'Form of Velocity', year: '2026',
       cover: './assets/gallery/cover-nike.jpg',
       tags: ['Kinetic Poster', 'Sports Innovation', 'Visual System'],
       desc: '暗红建筑光晕与银丝速度弧线共同托起立体黑曜石 Swoosh，在静态画框内封存爆发前的速度势能。'
     },
     {
-      id: 12, col: 2, frameKey: 'rococoWhite', sizeClass: 'is-compact',
+      id: 12, col: 3, order: 7, frameKey: 'rococoWhite', sizeClass: 'is-compact',
       brand: '腾讯元宝', title: 'Harmony · AI', year: '2026',
       cover: './assets/gallery/cover-yuanbao.jpg',
       tags: ['AI Brand Visual', 'Eastern Futurism', '3D Emblem'],
@@ -189,7 +190,7 @@
     return audioCtx;
   }
 
-  function playTone(freq, duration = 0.22, gainPeak = 0.036, type = 'sine', delay = 0) {
+  function playTone(freq, duration = 0.22, gainPeak = 0.034, type = 'sine', delay = 0) {
     try {
       const ctx = getAudio();
       if (!ctx) return;
@@ -209,26 +210,19 @@
     } catch (_) {}
   }
 
-  function playAirDropStartSound() {
-    playTone(587.33, 0.24, 0.032, 'sine', 0);
-    playTone(880.0, 0.30, 0.028, 'sine', 0.07);
-  }
-  function playOrbPopSound(i) {
-    playTone([659.25, 783.99, 987.77, 1174.66][i % 4], 0.20, 0.028, 'sine', 0);
-  }
-  function playOrbReceiveSound(i) {
-    playTone([880.0, 1046.5, 1174.66, 1318.51][i % 4], 0.24, 0.034, 'triangle', 0);
-  }
-  function playCurtainWhooshSound() {
-    playTone(220, 0.45, 0.026, 'sine', 0);
-    playTone(329.63, 0.55, 0.024, 'sine', 0.14);
-    playTone(523.25, 0.70, 0.022, 'sine', 0.32);
+  function playAirDropStartSound() { playTone(587.33, 0.24, 0.032, 'sine', 0); playTone(880, 0.30, 0.028, 'sine', 0.07); }
+  function playOrbPopSound(i) { playTone([659.25, 783.99, 987.77, 1174.66][i % 4], 0.20, 0.028, 'sine', 0); }
+  function playOrbReceiveSound(i) { playTone([880, 1046.5, 1174.66, 1318.51][i % 4], 0.24, 0.034, 'triangle', 0); }
+  function playPortalChord() {
+    playTone(392.0, 0.52, 0.024, 'sine', 0);
+    playTone(587.33, 0.62, 0.022, 'sine', 0.12);
+    playTone(783.99, 0.78, 0.020, 'sine', 0.26);
   }
 
   // =========================================================================
-  // Dynamic Outer Renaissance Fresco Golden Motes & Ambient Watermark
+  // Dynamic Outer Renaissance Fresco Motes & Watermark
   // =========================================================================
-  const frescoMotes = Array.from({ length: 42 }, (_, i) => ({
+  const frescoMotes = Array.from({ length: 48 }, (_, i) => ({
     x: (i * 0.073 + 0.11) % 1,
     y: (i * 0.137 + 0.05) % 1,
     vx: ((i % 7) - 3) * 0.000045 + 0.00003,
@@ -238,21 +232,17 @@
   }));
 
   function renderFrescoMotes(now) {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = window.innerWidth, h = window.innerHeight;
     if (frescoMotesCanvas.width !== w || frescoMotesCanvas.height !== h) {
-      frescoMotesCanvas.width = w;
-      frescoMotesCanvas.height = h;
+      frescoMotesCanvas.width = w; frescoMotesCanvas.height = h;
     }
     const ctx = frescoMotesCanvas.getContext('2d');
     ctx.clearRect(0, 0, w, h);
-
     for (const m of frescoMotes) {
       m.x = (m.x + m.vx + 1) % 1;
       m.y = (m.y + m.vy + 1) % 1;
       const pulse = 0.45 + 0.55 * Math.sin(now * 0.002 + m.phase);
-      const px = m.x * w;
-      const py = m.y * h;
+      const px = m.x * w, py = m.y * h;
       const grad = ctx.createRadialGradient(px, py, 0, px, py, m.r * 3.2);
       grad.addColorStop(0, `rgba(255, 224, 152, ${(0.82 * pulse).toFixed(3)})`);
       grad.addColorStop(1, 'rgba(255, 210, 120, 0)');
@@ -285,11 +275,10 @@
 
     ctx.font = '500 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     ctx.textBaseline = 'middle';
-    const cx = rect.width * 0.5;
-    const cy = rect.height * 0.46;
+    const cx = rect.width * 0.5, cy = rect.height * 0.46;
 
-    for (let y = 26; y < rect.height - 92; y += 22) {
-      for (let x = 24; x < rect.width - 60; x += 94) {
+    for (let y = 24; y < rect.height - 82; y += 22) {
+      for (let x = 22; x < rect.width - 54; x += 92) {
         if (rand() < 0.42) continue;
         const dx = (x - cx) / (rect.width * 0.42);
         const dy = (y - cy) / (rect.height * 0.42);
@@ -375,14 +364,14 @@
 
     state.leftTargetX = 8; state.leftTargetScaleX = 1.02; state.leftTargetRot = -1.0;
     handLeftEl.classList.add('is-sending');
-    spawnWave(startPt.x, startPt.y, 'rgba(30, 41, 59, 0.24)', 98, 880);
+    spawnWave(startPt.x, startPt.y, 'rgba(30, 41, 59, 0.24)', 94, 860);
 
     state.orbTasks = ORB_SPECS.map((_, i) => {
       const slot = getOrbArcSlot(i);
       return {
         orbIdx: i, kind: 'intro', startTime: now + 240 + i * 240, duration: 780,
         fromX: startPt.x, fromY: startPt.y,
-        ctrlX: lerp(startPt.x, slot.x, 0.45), ctrlY: Math.min(startPt.y, slot.y) - 48,
+        ctrlX: lerp(startPt.x, slot.x, 0.45), ctrlY: Math.min(startPt.y, slot.y) - 46,
         popped: false, done: false
       };
     });
@@ -419,11 +408,11 @@
     if (state.isInteractiveAudio) playAirDropStartSound();
 
     const p0 = getAnchorPoint(fromSide);
-    spawnWave(p0.x, p0.y, 'rgba(30, 64, 175, 0.34)', 132, 920);
+    spawnWave(p0.x, p0.y, 'rgba(30, 64, 175, 0.34)', 128, 900);
     setTimeout(() => {
       if (state.view !== 'hero') return;
       const p1 = getAnchorPoint(fromSide);
-      spawnWave(p1.x, p1.y, 'rgba(56, 189, 248, 0.28)', 158, 940);
+      spawnWave(p1.x, p1.y, 'rgba(56, 189, 248, 0.28)', 152, 920);
     }, 180);
 
     orbState.forEach((o) => { o.scale = 0; o.opacity = 0; });
@@ -438,8 +427,7 @@
   }
 
   function bindHandInteraction(handEl, side) {
-    let pointerId = null;
-    let moved = false;
+    let pointerId = null, moved = false;
 
     handEl.addEventListener('pointerdown', (e) => {
       if (state.view !== 'hero' || state.mode === 'dropping') return;
@@ -529,140 +517,126 @@
   });
 
   // =========================================================================
-  // ENTER SALON GALLERY TRANSITION (Dark-Crimson Velvet Curtain Reveal)
+  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> REAL VELVET OPERA CURTAINS UNVEIL
+  // Zero clunky fake striped transition curtain! Pure gallery luxury!
   // =========================================================================
   function enterGallery() {
     if (state.view !== 'hero') return;
     state.view = 'transitioning';
     state.isInteractiveAudio = true;
-    playCurtainWhooshSound();
+    playPortalChord();
 
-    state.leftTargetX = -220; state.leftTargetRot = 5;
-    state.rightTargetX = 220; state.rightTargetRot = -5;
-    heroView.classList.add('is-leaving');
+    // 1. Part Renaissance hands gracefully outward & smoothly expand white card to 100vw x 100vh pure white!
+    state.leftTargetX = -260; state.leftTargetRot = 4;
+    state.rightTargetX = 260; state.rightTargetRot = -4;
+    heroView.classList.add('is-portal-open');
 
-    curtainTransition.classList.add('is-active');
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => curtainTransition.classList.add('phase-close'));
-    });
+    // 2. Soft luminous architectural portal sheen + crisp quiet wordmark breath
+    setTimeout(() => {
+      portalVeil.classList.add('is-active');
+      requestAnimationFrame(() => portalVeil.classList.add('show-wordmark'));
+    }, 260);
 
-    setTimeout(() => curtainTransition.classList.add('phase-crest'), 320);
-
+    // 3. Reveal pure-white 4-column Salon Wall & unfurl REAL tied-back dark-crimson velvet curtains!
     setTimeout(() => {
       heroView.classList.add('is-hidden');
-      heroView.classList.remove('is-leaving');
+      heroView.classList.remove('is-portal-open');
       galleryView.classList.add('is-open');
       galleryView.setAttribute('aria-hidden', 'false');
       galleryScroll.scrollTop = 0;
-
-      curtainTransition.classList.remove('phase-crest', 'phase-close');
-      curtainTransition.classList.add('phase-open');
       staggerRevealSalonPieces();
-    }, 780);
+
+      portalVeil.classList.remove('show-wordmark');
+      setTimeout(() => portalVeil.classList.remove('is-active'), 180);
+    }, 740);
 
     setTimeout(() => {
-      curtainTransition.classList.remove('is-active', 'phase-open');
       state.view = 'gallery';
-    }, 1620);
+    }, 1360);
   }
 
   function returnToHero() {
     if (state.view !== 'gallery') return;
     state.view = 'transitioning';
     closeLightbox();
-    playCurtainWhooshSound();
+    playPortalChord();
 
-    curtainTransition.classList.add('is-active');
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => curtainTransition.classList.add('phase-close'));
-    });
+    portalVeil.classList.add('is-active');
 
     setTimeout(() => {
       galleryView.classList.remove('is-open');
       galleryView.setAttribute('aria-hidden', 'true');
       document.querySelectorAll('.salon-piece').forEach((el) => el.classList.remove('is-revealed'));
 
-      state.leftX = -120; state.leftTargetX = 0; state.leftTargetScaleX = 1; state.leftTargetRot = 0;
-      state.rightX = 120; state.rightTargetX = 0; state.rightTargetScaleX = 1; state.rightTargetRot = 0;
+      // Reset hands & contract white portal back into exact 82.6% x 75.6% Hero card
+      state.leftX = -140; state.leftTargetX = 0; state.leftTargetScaleX = 1; state.leftTargetRot = 0;
+      state.rightX = 140; state.rightTargetX = 0; state.rightTargetScaleX = 1; state.rightTargetRot = 0;
+      heroView.classList.add('is-portal-open');
       heroView.classList.remove('is-hidden');
-      resizeHeroCanvases();
 
-      curtainTransition.classList.remove('phase-close');
-      curtainTransition.classList.add('phase-open');
-    }, 620);
+      requestAnimationFrame(() => {
+        portalVeil.classList.remove('is-active');
+        heroView.classList.remove('is-portal-open');
+      });
+    }, 340);
 
     setTimeout(() => {
-      curtainTransition.classList.remove('is-active', 'phase-open');
+      resizeHeroCanvases();
       state.view = 'hero';
       runIntroReveal();
-    }, 1400);
+    }, 960);
   }
 
   btnStart.addEventListener('click', enterGallery);
   btnBackHero.addEventListener('click', returnToHero);
 
   // =========================================================================
-  // BUILD DENSE 3-COLUMN BAROQUE/ROCOCO SALON WALL (ZERO CROPPED FRAMES!)
+  // BUILD FULL-WIDTH 4-COLUMN INTERLOCKING BAROQUE SALON WALL
   // =========================================================================
-  function createSalonPieceEl(item, revealIdx) {
-    const f = FRAMES[item.frameKey];
-    const fig = document.createElement('figure');
-    fig.className = `salon-piece ${item.sizeClass || ''}`.trim();
-    fig.style.transitionDelay = `${Math.min(revealIdx * 45, 520)}ms`;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ornate-frame-btn';
-    btn.style.aspectRatio = `${f.w} / ${f.h}`;
-    btn.setAttribute('aria-label', `${item.brand} — ${item.title}`);
-
-    btn.innerHTML = `
-      <div class="art-aperture" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
-        <img src="${item.cover}" alt="${item.brand} — ${item.title}" loading="eager" decoding="async" />
-      </div>
-      <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
-      <span class="frame-hover-label">${item.brand} · ${item.title}</span>
-    `;
-
-    btn.addEventListener('click', () => openLightbox(item.id));
-    fig.appendChild(btn);
-    return fig;
-  }
-
   function buildSalonWall() {
     salonWall.innerHTML = '';
-    const cols = [0, 1, 2].map(() => {
+    const cols = [0, 1, 2, 3].map((ci) => {
       const c = document.createElement('div');
-      c.className = 'salon-col';
+      c.className = (ci === 0 || ci === 3) ? 'salon-col salon-col-outer' : 'salon-col';
       salonWall.appendChild(c);
       return c;
     });
 
-    const pairContainers = {};
-    EXHIBITS.forEach((item, idx) => {
-      const piece = createSalonPieceEl(item, idx);
-      if (item.pairGroup) {
-        if (!pairContainers[item.pairGroup]) {
-          const row = document.createElement('div');
-          row.className = 'salon-pair-row';
-          cols[item.col].appendChild(row);
-          pairContainers[item.pairGroup] = row;
-        }
-        pairContainers[item.pairGroup].appendChild(piece);
-      } else {
-        cols[item.col].appendChild(piece);
-      }
+    EXHIBITS.forEach((item) => {
+      const f = FRAMES[item.frameKey];
+      const fig = document.createElement('figure');
+      fig.className = `salon-piece ${item.sizeClass || ''}`.trim();
+      fig.dataset.order = String(item.order);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ornate-frame-btn';
+      btn.style.aspectRatio = `${f.w} / ${f.h}`;
+      btn.setAttribute('aria-label', `${item.brand} — ${item.title}`);
+
+      btn.innerHTML = `
+        <div class="art-aperture" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
+          <img src="${item.cover}" alt="${item.brand} — ${item.title}" loading="eager" decoding="async" />
+        </div>
+        <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
+        <span class="frame-hover-label">${item.brand} · ${item.title}</span>
+      `;
+
+      btn.addEventListener('click', () => openLightbox(item.id));
+      fig.appendChild(btn);
+      cols[item.col].appendChild(fig);
     });
   }
 
   function staggerRevealSalonPieces() {
     const pieces = salonWall.querySelectorAll('.salon-piece');
-    pieces.forEach((el, idx) => {
-      setTimeout(() => el.classList.add('is-revealed'), 110 + idx * 45);
+    pieces.forEach((el) => {
+      const ord = Number(el.dataset.order || 0);
+      setTimeout(() => el.classList.add('is-revealed'), 140 + ord * 65);
     });
   }
 
-  // Lightbox showing the real ornate carved frame around the full artwork
+  // Lightbox showing the real carved frame
   let activeLightboxIdx = 0;
 
   function populateLightbox(idx) {
@@ -671,15 +645,10 @@
     const f = FRAMES[item.frameKey];
     const ratio = f.w / f.h;
 
-    // Fit cleanly inside viewport while preserving exact frame aspect ratio
     const maxH = Math.min(window.innerHeight * 0.74, 620);
     const maxW = Math.min(window.innerWidth * 0.48, 540);
-    let boxW = maxW;
-    let boxH = boxW / ratio;
-    if (boxH > maxH) {
-      boxH = maxH;
-      boxW = boxH * ratio;
-    }
+    let boxW = maxW, boxH = boxW / ratio;
+    if (boxH > maxH) { boxH = maxH; boxW = boxH * ratio; }
 
     lbFrameBox.style.width = `${Math.round(boxW)}px`;
     lbFrameBox.style.height = `${Math.round(boxH)}px`;
@@ -742,8 +711,7 @@
 
     state.beamAlpha = lerp(state.beamAlpha, state.beamTargetAlpha, 0.08);
     if (state.beamAlpha > 0.01) {
-      const pL = getAnchorPoint('left');
-      const pR = getAnchorPoint('right');
+      const pL = getAnchorPoint('left'), pR = getAnchorPoint('right');
       const midX = (pL.x + pR.x) * 0.5;
       const midY = Math.min(pL.y, pR.y) - r.height * 0.18;
       const grad = ctx.createLinearGradient(pL.x, pL.y, pR.x, pR.y);
@@ -763,11 +731,9 @@
     }
 
     for (let i = state.waves.length - 1; i >= 0; i--) {
-      const w = state.waves[i];
-      const p = (now - w.start) / w.duration;
+      const w = state.waves[i], p = (now - w.start) / w.duration;
       if (p >= 1) { state.waves.splice(i, 1); continue; }
-      const ep = easeOutCubic(p);
-      const radius = 10 + ep * w.maxR;
+      const radius = 10 + easeOutCubic(p) * w.maxR;
       const alpha = (1 - p) * (1 - p);
       ctx.save();
       ctx.beginPath();
@@ -795,25 +761,24 @@
   }
 
   function tick(now) {
-    // A. HERO STAGE (Dynamic Moving Fresco Backdrop + Living HD Hands + 4 Original Orbs)
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Dynamic living Renaissance fresco motion (slow orbital drift + warm breathing zoom + cursor parallax!)
-      const bgPanX = Math.sin(now * 0.00028) * 28 - state.mouseNX * 16;
-      const bgPanY = Math.cos(now * 0.00022) * 18 - state.mouseNY * 12;
-      const bgScale = 1.09 + Math.sin(now * 0.00036) * 0.035;
+      // 1. Dynamic living Renaissance fresco motion
+      const bgPanX = Math.sin(now * 0.0003) * 32 - state.mouseNX * 18;
+      const bgPanY = Math.cos(now * 0.00024) * 22 - state.mouseNY * 14;
+      const bgScale = 1.09 + Math.sin(now * 0.00038) * 0.036;
       const bgWarmth = 0.96 + Math.sin(now * 0.00052) * 0.08;
       frescoMotionBg.style.transform = `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
       frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.06)`;
       renderFrescoMotes(now);
 
       // 2. Living HD Hands organic micro-motion
-      const breatheY_L = Math.sin(now * 0.00145) * 4.4 + Math.sin(now * 0.00072) * 1.8;
-      const swayX_L    = Math.cos(now * 0.00095) * 2.4;
-      const tiltR_L    = Math.sin(now * 0.00115 + 0.6) * 0.85;
+      const breatheY_L = Math.sin(now * 0.00145) * 4.2 + Math.sin(now * 0.00072) * 1.6;
+      const swayX_L    = Math.cos(now * 0.00095) * 2.2;
+      const tiltR_L    = Math.sin(now * 0.00115 + 0.6) * 0.8;
 
-      const breatheY_R = Math.sin(now * 0.00138 + 2.1) * 4.2 + Math.cos(now * 0.00068) * 1.8;
-      const swayX_R    = Math.cos(now * 0.00092 + 1.8) * 2.4;
-      const tiltR_R    = Math.sin(now * 0.00108 + 2.6) * 0.85;
+      const breatheY_R = Math.sin(now * 0.00138 + 2.1) * 4.0 + Math.cos(now * 0.00068) * 1.6;
+      const swayX_R    = Math.cos(now * 0.00092 + 1.8) * 2.2;
+      const tiltR_R    = Math.sin(now * 0.00108 + 2.6) * 0.8;
 
       state.leftRecoilX = lerp(state.leftRecoilX, 0, 0.14);
       state.rightRecoilX = lerp(state.rightRecoilX, 0, 0.14);
@@ -824,8 +789,7 @@
       state.rightScaleX = lerp(state.rightScaleX, state.rightTargetScaleX, 0.105);
       state.rightRot = lerp(state.rightRot, state.rightTargetRot, 0.105);
 
-      const pX = state.mouseNX * 3.8;
-      const pY = state.mouseNY * 2.8;
+      const pX = state.mouseNX * 3.5, pY = state.mouseNY * 2.6;
       handLeftEl.style.transform =
         `translate3d(${(state.leftX + state.leftRecoilX + swayX_L + pX * 0.4).toFixed(2)}px, ${(breatheY_L + pY * 0.4).toFixed(2)}px, 0) scaleX(${state.leftScaleX.toFixed(4)}) rotate(${(state.leftRot + tiltR_L).toFixed(2)}deg)`;
       handRightEl.style.transform =
@@ -834,21 +798,20 @@
       // 3. Orbs AirDrop & Floating Physics
       if (state.view === 'transitioning') {
         for (let i = 0; i < orbState.length; i++) {
-          orbState[i].y -= 2.2;
+          orbState[i].y -= 2.4;
           orbState[i].opacity = lerp(orbState[i].opacity, 0, 0.16);
           orbState[i].scale = lerp(orbState[i].scale, 0.72, 0.12);
         }
       } else if (state.mode === 'intro') {
         let allDone = true;
         for (const task of state.orbTasks) {
-          const slot = getOrbArcSlot(task.orbIdx);
-          const o = orbState[task.orbIdx];
+          const slot = getOrbArcSlot(task.orbIdx), o = orbState[task.orbIdx];
           o.size = slot.size;
           if (now < task.startTime) { allDone = false; o.opacity = 0; o.scale = 0.08; o.x = task.fromX; o.y = task.fromY; continue; }
           if (!task.popped) {
             task.popped = true;
             const pt = getAnchorPoint('left');
-            spawnWave(pt.x, pt.y, 'rgba(30, 41, 59, 0.22)', 66, 560);
+            spawnWave(pt.x, pt.y, 'rgba(30, 41, 59, 0.22)', 62, 540);
             spawnParticles(pt.x, pt.y, 7, 1, 'silver');
           }
           const rawT = clamp((now - task.startTime) / task.duration, 0, 1);
@@ -868,8 +831,8 @@
           const floatX = Math.cos(now * 0.0013 + spec.phase) * (spec.amp * 0.36);
           const depth = 0.7 + i * 0.26;
           o.size = slot.size;
-          o.x = slot.x + floatX + state.mouseNX * 7 * depth;
-          o.y = slot.y + floatY + state.mouseNY * 5 * depth;
+          o.x = slot.x + floatX + state.mouseNX * 6.5 * depth;
+          o.y = slot.y + floatY + state.mouseNY * 4.5 * depth;
           o.scale = lerp(o.scale, 1, 0.14);
           o.opacity = lerp(o.opacity, 1, 0.14);
           o.rot = Math.sin(now * 0.0013 + spec.phase) * 3.0;
@@ -877,8 +840,7 @@
       } else if (state.mode === 'dropping') {
         const fromSide = state.direction === 'L2R' ? 'left' : 'right';
         const toSide = fromSide === 'left' ? 'right' : 'left';
-        const startPt = getAnchorPoint(fromSide);
-        const endPt = getAnchorPoint(toSide);
+        const startPt = getAnchorPoint(fromSide), endPt = getAnchorPoint(toSide);
         const dirSign = fromSide === 'left' ? 1 : -1;
         const stageRect = heroStage.getBoundingClientRect();
 
@@ -890,7 +852,7 @@
           if (!task.popped) {
             task.popped = true;
             if (fromSide === 'left') state.leftRecoilX = -6; else state.rightRecoilX = 6;
-            spawnWave(startPt.x, startPt.y, 'rgba(30, 64, 175, 0.34)', 88, 620);
+            spawnWave(startPt.x, startPt.y, 'rgba(30, 64, 175, 0.34)', 84, 600);
             spawnParticles(startPt.x, startPt.y, 11, dirSign, 'silver');
             if (state.isInteractiveAudio) playOrbPopSound(task.seqIndex);
           }
@@ -901,12 +863,12 @@
           let bx, by;
           if (t <= 0.52) {
             const st = t / 0.52, u = 1 - st;
-            const cX = lerp(startPt.x, peakX, 0.4), cY = Math.min(startPt.y, peakY) - stageRect.height * 0.036;
+            const cX = lerp(startPt.x, peakX, 0.4), cY = Math.min(startPt.y, peakY) - stageRect.height * 0.034;
             bx = u * u * startPt.x + 2 * u * st * cX + st * st * peakX;
             by = u * u * startPt.y + 2 * u * st * cY + st * st * peakY;
           } else {
             const st = (t - 0.52) / 0.48, u = 1 - st;
-            const cX = lerp(peakX, endPt.x, 0.6), cY = Math.min(endPt.y, peakY) - stageRect.height * 0.036;
+            const cX = lerp(peakX, endPt.x, 0.6), cY = Math.min(endPt.y, peakY) - stageRect.height * 0.034;
             bx = u * u * peakX + 2 * u * st * cX + st * st * endPt.x;
             by = u * u * peakY + 2 * u * st * cY + st * st * endPt.y;
           }
@@ -926,7 +888,7 @@
           if (rawT >= 1 && !task.landed) {
             task.landed = true; task.done = true;
             if (toSide === 'right') state.rightRecoilX = 8; else state.leftRecoilX = -8;
-            spawnWave(endPt.x, endPt.y, 'rgba(30, 64, 175, 0.36)', 104, 700);
+            spawnWave(endPt.x, endPt.y, 'rgba(30, 64, 175, 0.36)', 100, 680);
             spawnParticles(endPt.x, endPt.y, 13, -dirSign, 'warm');
             if (state.isInteractiveAudio) playOrbReceiveSound(task.seqIndex);
           }
@@ -939,7 +901,7 @@
           handLeftEl.classList.remove('is-sending', 'is-receiving');
           handRightEl.classList.remove('is-sending', 'is-receiving');
           const finalEnd = getAnchorPoint(toSide);
-          spawnWave(finalEnd.x, finalEnd.y, 'rgba(30, 41, 59, 0.3)', 142, 920);
+          spawnWave(finalEnd.x, finalEnd.y, 'rgba(30, 41, 59, 0.3)', 138, 900);
           updateSenderCue();
         }
       } else if (state.mode === 'docked') {
@@ -962,21 +924,16 @@
       renderFx(now);
     }
 
-    // B. GALLERY VIEW: Natural Gentle Velvet Drape Sway (Pinned at Top Corners — ZERO Slicing!)
-    if (state.view === 'gallery' || galleryView.classList.contains('is-open')) {
+    // GALLERY VIEW: Ultra-Delicate Natural Velvet Breathing Sway (Zero Skew Distortion!)
+    if (state.view === 'gallery') {
       const t = now * 0.001;
-      const rotL   = Math.sin(t * 0.72) * 0.65 + Math.sin(t * 1.28 + 0.8) * 0.25;
-      const scaleL = 1 + Math.sin(t * 0.64 + 0.5) * 0.016;
-      const skewL  = Math.sin(t * 0.86) * 0.55;
+      const rotL   = Math.sin(t * 0.65) * 0.42 + Math.sin(t * 1.18 + 0.6) * 0.16;
+      const scaleL = 1 + Math.sin(t * 0.56 + 0.5) * 0.011;
+      const rotR   = -(Math.sin(t * 0.61 + 1.9) * 0.42 + Math.sin(t * 1.12 + 2.3) * 0.16);
+      const scaleR = 1 + Math.sin(t * 0.52 + 2.2) * 0.011;
 
-      const rotR   = -(Math.sin(t * 0.68 + 1.9) * 0.65 + Math.sin(t * 1.22 + 2.4) * 0.25);
-      const scaleR = 1 + Math.sin(t * 0.60 + 2.3) * 0.016;
-      const skewR  = -(Math.sin(t * 0.82 + 1.7) * 0.55);
-
-      velvetLeftEl.style.transform =
-        `rotate(${rotL.toFixed(3)}deg) skewX(${skewL.toFixed(3)}deg) scaleX(${scaleL.toFixed(4)})`;
-      velvetRightEl.style.transform =
-        `rotate(${rotR.toFixed(3)}deg) skewX(${skewR.toFixed(3)}deg) scaleX(${scaleR.toFixed(4)})`;
+      velvetLeftEl.style.transform  = `rotate(${rotL.toFixed(3)}deg) scaleX(${scaleL.toFixed(4)})`;
+      velvetRightEl.style.transform = `rotate(${rotR.toFixed(3)}deg) scaleX(${scaleR.toFixed(4)})`;
     }
 
     requestAnimationFrame(tick);
