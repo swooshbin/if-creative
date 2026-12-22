@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   IF Creative — Interactive AirDrop Hero & Monochrome Partner Brand Wall
+   ========================================================================== */
+
+:root {
+  --card-bg: #f3f3f3;
+  --card-bg-center: #f7f7f7;
+  --ink-primary: #0a0a0a;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #8a8a8a;
+  --brand-gray: #9a9a9a;
+  --font-serif: 'Playfair Display', 'Georgia', 'Songti SC', 'STSong', 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background-color: #19130f;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Outer Renaissance Fresco Frame
+   ========================================================================== */
+.fresco-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3.2vh, 40px) clamp(14px, 3.4vw, 52px);
+  background-image: url('./assets/fresco-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.fresco-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(16, 10, 6, 0.08) 40%, rgba(12, 8, 5, 0.42) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Main Rounded Gallery Card (Exact 1568:1005 proportions of reference)
+   ========================================================================== */
+.stage-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1480px);
+  height: min(calc(100vh - clamp(28px, 6.4vh, 80px)), 940px);
+  min-height: 640px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.52),
+    0 4px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.watermark-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+/* Soft bright center spotlight matching the clean paper-gallery feel behind text & orbs */
+.card-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 48% 46% at 50% 44%, rgba(247, 247, 247, 0.88) 0%, rgba(244, 244, 244, 0.42) 62%, rgba(235, 235, 235, 0.14) 100%);
+}
+
+/* ==========================================================================
+   Top Navigation Bar
+   ========================================================================== */
+.navbar {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: clamp(20px, 2.6vh, 30px) clamp(24px, 3.6vw, 54px) 10px;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  justify-self: start;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(14px, 1.15vw, 17px);
+  letter-spacing: -0.045em;
+  color: #080808;
+  text-decoration: none;
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.brand-wordmark:hover {
+  opacity: 0.72;
+}
+
+.nav-links {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 500;
+  color: #7c7c7c;
+  cursor: pointer;
+  padding: 4px 2px;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #111111;
+}
+
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-login,
+.btn-contact {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-login {
+  background: #555555;
+  color: #ffffff;
+  border: 1px solid #555555;
+  padding: 9px 22px;
+}
+
+.btn-login:hover {
+  background: #2b2b2b;
+  border-color: #2b2b2b;
+  transform: translateY(-1px);
+}
+
+.btn-contact {
+  background: rgba(255, 255, 255, 0.35);
+  color: #2c2c2c;
+  border: 1px solid #454545;
+  padding: 9px 20px;
+}
+
+.btn-contact:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Hero Interactive AirDrop Stage
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 14;
+}
+
+/* Frosted AirDrop Dynamic Pill */
+.airdrop-pill {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px) scale(0.94);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #161616;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease-out-expo), transform 0.4s var(--ease-out-expo), border-color 0.3s ease;
+}
+
+.airdrop-pill.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.airdrop-pill.is-done {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.airdrop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #007aff;
+}
+
+.airdrop-pill.is-done .airdrop-icon {
+  color: #10b981;
+}
+
+.airdrop-progress-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+}
+
+.airdrop-ring {
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.1);
+  stroke-width: 2.2;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: #007aff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 47.12;
+  stroke-dashoffset: 47.12;
+  transition: stroke-dashoffset 0.32s var(--ease-out-expo), stroke 0.25s ease;
+}
+
+.airdrop-pill.is-done .ring-fill {
+  stroke: #10b981;
+}
+
+/* ==========================================================================
+   Renaissance Hands Holding Smartphones
+   ========================================================================== */
+.hand-wrap {
+  position: absolute;
+  z-index: 16;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  outline: none;
+}
+
+.hand-wrap:active,
+.hand-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.hand-wrap:focus-visible .hand-img {
+  filter: drop-shadow(0 0 12px rgba(0, 122, 255, 0.45));
+}
+
+.hand-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.1));
+  transition: filter 0.3s ease;
+}
+
+.hand-wrap:hover .hand-img {
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+}
+
+/*
+  Authentic painted Renaissance hands (hand-left: 565x465, hand-right: 522x435).
+  Anchored slightly inside outer edges (-2.6%) with shoulder transform-origin so
+  inward AirDrop reach & drag stay 100% seamless with zero detached edges or mirror seams.
+*/
+.hand-left {
+  left: -2.6%;
+  top: 13.5%;
+  width: 38.6%;
+  transform-origin: 0% 48%;
+}
+
+.hand-right {
+  right: -2.6%;
+  top: 17.5%;
+  width: 35.8%;
+  transform-origin: 100% 48%;
+}
+
+/* Phone tip emitter/receiver anchors aligned precisely to the silver iPhone tips */
+.phone-anchor {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.hand-left .phone-anchor {
+  left: 95.4%;
+  top: 29.0%;
+}
+
+.hand-right .phone-anchor {
+  left: 6.2%;
+  top: 32.8%;
+}
+
+.phone-glow {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 200, 255, 0.65) 0%, rgba(165, 220, 255, 0.22) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.hand-wrap.is-sending .phone-glow,
+.hand-wrap.is-receiving .phone-glow,
+.hand-wrap.is-near .phone-glow {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Subtle ambient radar cue on active sender phone */
+.radar-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 122, 255, 0.34);
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.hand-wrap.is-ready-sender .radar-1 {
+  animation: airRadar 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.hand-wrap.is-ready-sender .radar-2 {
+  animation: airRadar 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) 1.4s infinite;
+}
+
+@keyframes airRadar {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.65);
+  }
+}
+
+/* Minimal hover label near phone tip */
+.hand-hint {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.82);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.24s ease, transform 0.28s var(--ease-out-expo);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.hand-hint .hint-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.hand-hint-left {
+  left: 84%;
+  top: 14%;
+}
+
+.hand-hint-right {
+  right: 84%;
+  top: 17%;
+}
+
+.hand-wrap:hover .hand-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hand-wrap.is-sending .hand-hint,
+.hand-wrap.is-dragging .hand-hint {
+  opacity: 0;
+}
+
+/* Received Miniature Dock Pill (appears gently near receiving phone after all 4 orbs land) */
+.received-dock {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.42s var(--ease-out-expo), transform 0.48s var(--ease-spring);
+  z-index: 22;
+}
+
+.received-dock.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.received-dock-left {
+  left: 74%;
+  top: 10%;
+}
+
+.received-dock-right {
+  right: 74%;
+  top: 13%;
+}
+
+.dock-thumbs {
+  display: flex;
+  align-items: center;
+}
+
+.dock-thumbs img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+  margin-left: -6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.dock-thumbs img:first-child {
+  margin-left: 0;
+}
+
+.dock-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1b1b1b;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   The 4 Creative Orbs Layer
+   ========================================================================== */
+.orbs-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  outline: none;
+  transform-origin: center center;
+}
+
+.orb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.14));
+  transition: filter 0.25s ease;
+}
+
+.orb:hover img {
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.22)) brightness(1.04);
+}
+
+.orb-sheen {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Center Hero Typography & Start Button
+   ========================================================================== */
+.hero-copy {
+  position: relative;
+  z-index: 15;
+  text-align: center;
+  max-width: 820px;
+  padding: 0 24px;
+  margin-top: clamp(118px, 21vh, 212px);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.65vw, 54px);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: #080808;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .hero-title span {
+    white-space: nowrap;
+  }
+}
+
+.hero-subtitle {
+  margin-top: clamp(12px, 1.8vh, 20px);
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 0.92vw, 14px);
+  font-weight: 400;
+  color: #3a3a3a;
+  letter-spacing: -0.005em;
+}
+
+.hero-cta-row {
+  margin-top: clamp(22px, 4vh, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.btn-start {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 136px;
+  height: 44px;
+  padding: 0 38px;
+  border-radius: 999px;
+  border: none;
+  background: #060606;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease, background-color 0.2s ease;
+  overflow: hidden;
+}
+
+.btn-start::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  background: #141414;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.btn-start:hover::after {
+  opacity: 1;
+}
+
+.btn-start:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-start.is-dropping {
+  background: #1a1a1a;
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15), 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.hero-micro-hint {
+  font-size: 11px;
+  color: #939393;
+  letter-spacing: 0.01em;
+  opacity: 0.82;
+  transition: opacity 0.25s ease;
+}
+
+/* ==========================================================================
+   Footer Monochrome Partner Brand Wall (Exact Reference Position & Rhythm)
+   ========================================================================== */
+.brand-wall {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  padding: 6px 0 clamp(24px, 3.8vh, 42px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.8vh, 18px);
+}
+
+.powered-by {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #b0b0b0;
+  text-transform: uppercase;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 4%,
+    #000000 11%,
+    #000000 89%,
+    rgba(0, 0, 0, 0.25) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 4%,
+    #000000 11%,
+    #000000 89%,
+    rgba(0, 0, 0, 0.25) 96%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: brandMarquee 42s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 3.8vw, 56px);
+  padding-right: clamp(36px, 3.8vw, 56px);
+}
+
+.brand-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  color: var(--brand-gray);
+  opacity: 0.78;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo);
+  cursor: default;
+}
+
+.brand-item:hover {
+  opacity: 1;
+  color: #4a4a4a;
+  transform: translateY(-1px);
+}
+
+.brand-svg {
+  display: block;
+  width: auto;
+  height: clamp(20px, 1.7vw, 25px);
+}
+
+@keyframes brandMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   Clean Glass Modal for Header Actions
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 10, 8, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 440px);
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 32px 30px 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  color: #333333;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.modal-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #888888;
+  text-transform: uppercase;
+}
+
+.modal-title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: #0d0d0d;
+}
+
+.modal-desc {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.modal-body {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.modal-input:focus {
+  border-color: #111111;
+}
+
+.modal-submit {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.modal-submit:hover {
+  opacity: 0.86;
+}
+
+.modal-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eeeeee;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b2b2b;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .navbar {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .stage-card {
+    height: min(calc(100vh - 28px), 840px);
+    min-height: 580px;
+  }
+
+  .hand-left {
+    width: 42%;
+    left: -3.5%;
+    top: 15%;
+  }
+
+  .hand-right {
+    width: 39%;
+    right: -3.5%;
+    top: 19%;
+  }
+
+  .hero-copy {
+    margin-top: clamp(135px, 23vh, 195px);
+  }
+}
+
+@media (max-width: 620px) {
+  .fresco-shell {
+    padding: 10px;
+  }
+
+  .stage-card {
+    border-radius: 12px;
+    min-height: 600px;
+  }
+
+  .navbar {
+    padding: 16px 18px 8px;
+  }
+
+  .btn-login,
+  .btn-contact {
+    padding: 7px 13px;
+    font-size: 8.5px;
+  }
+
+  .hand-left {
+    width: 47%;
+    left: -5%;
+    top: 16%;
+  }
+
+  .hand-right {
+    width: 44%;
+    right: -5%;
+    top: 19%;
+  }
+
+  .hero-copy {
+    margin-top: 155px;
+    padding: 0 16px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-subtitle {
+    font-size: 11.5px;
+  }
+
+  .received-dock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-duration: 90s;
+  }
+  .radar-ring {
+    animation: none !important;
+  }
+}
