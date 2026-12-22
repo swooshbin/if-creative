@@ -1,18 +1,20 @@
 /* ==========================================================================
-   IF Creative — Interactive AirDrop Hero & Monochrome Partner Brand Wall
+   IF Creative — Renaissance AirDrop Stage & White Textured Museum Exhibition
    ========================================================================== */
 
 :root {
   --card-bg: #f3f3f3;
-  --card-bg-center: #f7f7f7;
   --ink-primary: #0a0a0a;
   --ink-secondary: #4a4a4a;
-  --ink-muted: #8a8a8a;
   --brand-gray: #9a9a9a;
+  --gallery-wall: #faf9f6;
+  --crimson-deep: #3d060e;
+  --crimson-mid: #610d19;
+  --crimson-sheen: #8d1f2d;
   --font-serif: 'Playfair Display', 'Georgia', 'Songti SC', 'STSong', 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 *,
@@ -33,15 +35,17 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 /* ==========================================================================
-   Outer Renaissance Fresco Frame
+   VIEW 1: RENAISSANCE FRESCO SHELL & PURE GALLERY CARD (NO TOP NAVBAR)
    ========================================================================== */
 .fresco-shell {
-  min-height: 100vh;
+  position: fixed;
+  inset: 0;
   width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,27 +54,51 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  position: relative;
+  z-index: 10;
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
 }
 
 .fresco-shell::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(16, 10, 6, 0.08) 40%, rgba(12, 8, 5, 0.42) 100%);
+  background: radial-gradient(circle at center, rgba(16, 10, 6, 0.06) 42%, rgba(12, 8, 5, 0.42) 100%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* ==========================================================================
-   Main Rounded Gallery Card (Exact 1568:1005 proportions of reference)
-   ========================================================================== */
+.fresco-shell.is-leaving {
+  pointer-events: none;
+}
+
+.fresco-shell.is-leaving .stage-card {
+  transform: scale(1.045);
+  border-radius: 0;
+  opacity: 0.92;
+}
+
+.fresco-shell.is-leaving .hero-copy {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.97);
+}
+
+.fresco-shell.is-leaving .brand-wall {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.fresco-shell.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .stage-card {
   position: relative;
   z-index: 1;
   width: min(100%, 1480px);
   height: min(calc(100vh - clamp(28px, 6.4vh, 80px)), 940px);
-  min-height: 640px;
+  min-height: 600px;
   background: var(--card-bg);
   border-radius: 14px;
   box-shadow:
@@ -83,6 +111,7 @@ body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  transition: transform 0.7s var(--ease-out-expo), border-radius 0.6s ease, opacity 0.5s ease;
 }
 
 .watermark-canvas {
@@ -92,119 +121,19 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
-/* Soft bright center spotlight matching the clean paper-gallery feel behind text & orbs */
 .card-halo {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background:
-    radial-gradient(ellipse 48% 46% at 50% 44%, rgba(247, 247, 247, 0.88) 0%, rgba(244, 244, 244, 0.42) 62%, rgba(235, 235, 235, 0.14) 100%);
+  background: radial-gradient(ellipse 48% 46% at 50% 45%, rgba(248, 248, 248, 0.9) 0%, rgba(244, 244, 244, 0.42) 64%, rgba(234, 234, 234, 0.14) 100%);
 }
 
 /* ==========================================================================
-   Top Navigation Bar
-   ========================================================================== */
-.navbar {
-  position: relative;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: clamp(20px, 2.6vh, 30px) clamp(24px, 3.6vw, 54px) 10px;
-  flex-shrink: 0;
-}
-
-.brand-wordmark {
-  justify-self: start;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: clamp(14px, 1.15vw, 17px);
-  letter-spacing: -0.045em;
-  color: #080808;
-  text-decoration: none;
-  line-height: 1;
-  transition: opacity 0.2s ease;
-}
-
-.brand-wordmark:hover {
-  opacity: 0.72;
-}
-
-.nav-links {
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 2.4vw, 36px);
-}
-
-.nav-link {
-  background: none;
-  border: none;
-  font-family: var(--font-sans);
-  font-size: clamp(11.5px, 0.85vw, 13px);
-  font-weight: 500;
-  color: #7c7c7c;
-  cursor: pointer;
-  padding: 4px 2px;
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-  color: #111111;
-}
-
-.nav-actions {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-login,
-.btn-contact {
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-login {
-  background: #555555;
-  color: #ffffff;
-  border: 1px solid #555555;
-  padding: 9px 22px;
-}
-
-.btn-login:hover {
-  background: #2b2b2b;
-  border-color: #2b2b2b;
-  transform: translateY(-1px);
-}
-
-.btn-contact {
-  background: rgba(255, 255, 255, 0.35);
-  color: #2c2c2c;
-  border: 1px solid #454545;
-  padding: 9px 20px;
-}
-
-.btn-contact:hover {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
-  transform: translateY(-1px);
-}
-
-/* ==========================================================================
-   Hero Interactive AirDrop Stage
+   HERO INTERACTIVE AIRDROP STAGE
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -226,87 +155,7 @@ body {
   z-index: 14;
 }
 
-/* Frosted AirDrop Dynamic Pill */
-.airdrop-pill {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-10px) scale(0.94);
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.05);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #161616;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s var(--ease-out-expo), transform 0.4s var(--ease-out-expo), border-color 0.3s ease;
-}
-
-.airdrop-pill.is-visible {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0) scale(1);
-}
-
-.airdrop-pill.is-done {
-  border-color: rgba(16, 185, 129, 0.35);
-}
-
-.airdrop-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #007aff;
-}
-
-.airdrop-pill.is-done .airdrop-icon {
-  color: #10b981;
-}
-
-.airdrop-progress-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 2px;
-}
-
-.airdrop-ring {
-  transform: rotate(-90deg);
-}
-
-.ring-track {
-  fill: none;
-  stroke: rgba(0, 0, 0, 0.1);
-  stroke-width: 2.2;
-}
-
-.ring-fill {
-  fill: none;
-  stroke: #007aff;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-dasharray: 47.12;
-  stroke-dashoffset: 47.12;
-  transition: stroke-dashoffset 0.32s var(--ease-out-expo), stroke 0.25s ease;
-}
-
-.airdrop-pill.is-done .ring-fill {
-  stroke: #10b981;
-}
-
-/* ==========================================================================
-   Renaissance Hands Holding Smartphones
-   ========================================================================== */
+/* HD Renaissance Hands Holding Smartphones (with organic ambient micro-motion) */
 .hand-wrap {
   position: absolute;
   z-index: 16;
@@ -321,43 +170,35 @@ body {
   cursor: grabbing;
 }
 
-.hand-wrap:focus-visible .hand-img {
-  filter: drop-shadow(0 0 12px rgba(0, 122, 255, 0.45));
-}
-
 .hand-img {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.1));
-  transition: filter 0.3s ease;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.13));
+  transition: filter 0.35s ease;
 }
 
 .hand-wrap:hover .hand-img {
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.18));
 }
 
-/*
-  Authentic painted Renaissance hands (hand-left: 565x465, hand-right: 522x435).
-  Anchored slightly inside outer edges (-2.6%) with shoulder transform-origin so
-  inward AirDrop reach & drag stay 100% seamless with zero detached edges or mirror seams.
-*/
+/* Positioned cleanly flush to outer edges with subtle shoulder tuck for organic reach & sway */
 .hand-left {
-  left: -2.6%;
-  top: 13.5%;
-  width: 38.6%;
-  transform-origin: 0% 48%;
+  left: -2.2%;
+  top: 15.5%;
+  width: 39.2%;
+  transform-origin: 0% 50%;
 }
 
 .hand-right {
-  right: -2.6%;
-  top: 17.5%;
-  width: 35.8%;
-  transform-origin: 100% 48%;
+  right: -2.2%;
+  top: 20.5%;
+  width: 38.4%;
+  transform-origin: 100% 50%;
 }
 
-/* Phone tip emitter/receiver anchors aligned precisely to the silver iPhone tips */
+/* Exact Titanium iPhone Tip Anchors on HD Hands */
 .phone-anchor {
   position: absolute;
   width: 24px;
@@ -367,176 +208,65 @@ body {
 }
 
 .hand-left .phone-anchor {
-  left: 95.4%;
-  top: 29.0%;
+  left: 96.4%;
+  top: 28.4%;
 }
 
 .hand-right .phone-anchor {
-  left: 6.2%;
-  top: 32.8%;
+  left: 3.6%;
+  top: 29.2%;
 }
 
 .phone-glow {
   position: absolute;
-  inset: -26px;
+  inset: -28px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(125, 200, 255, 0.65) 0%, rgba(165, 220, 255, 0.22) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(130, 198, 255, 0.56) 0%, rgba(185, 224, 255, 0.18) 46%, transparent 72%);
   opacity: 0;
   transform: scale(0.5);
-  transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
+  transition: opacity 0.38s ease, transform 0.42s var(--ease-out-expo);
 }
 
 .hand-wrap.is-sending .phone-glow,
 .hand-wrap.is-receiving .phone-glow,
 .hand-wrap.is-near .phone-glow {
   opacity: 1;
-  transform: scale(1.25);
+  transform: scale(1.28);
 }
 
-/* Subtle ambient radar cue on active sender phone */
 .radar-ring {
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  border: 1.5px solid rgba(0, 122, 255, 0.34);
+  border: 1.2px solid rgba(15, 23, 42, 0.18);
   opacity: 0;
-  transform: scale(0.55);
+  transform: scale(0.5);
 }
 
 .hand-wrap.is-ready-sender .radar-1 {
-  animation: airRadar 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
 }
 
 .hand-wrap.is-ready-sender .radar-2 {
-  animation: airRadar 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) 1.4s infinite;
+  animation: airRadar 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) 1.6s infinite;
 }
 
 @keyframes airRadar {
   0% {
     opacity: 0;
-    transform: scale(0.45);
+    transform: scale(0.42);
   }
-  20% {
-    opacity: 0.65;
+  22% {
+    opacity: 0.48;
   }
   100% {
     opacity: 0;
-    transform: scale(2.65);
+    transform: scale(2.55);
   }
 }
 
-/* Minimal hover label near phone tip */
-.hand-hint {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(15, 15, 15, 0.82);
-  color: #ffffff;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
-  transition: opacity 0.24s ease, transform 0.28s var(--ease-out-expo);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-}
-
-.hand-hint .hint-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #38bdf8;
-}
-
-.hand-hint-left {
-  left: 84%;
-  top: 14%;
-}
-
-.hand-hint-right {
-  right: 84%;
-  top: 17%;
-}
-
-.hand-wrap:hover .hand-hint {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hand-wrap.is-sending .hand-hint,
-.hand-wrap.is-dragging .hand-hint {
-  opacity: 0;
-}
-
-/* Received Miniature Dock Pill (appears gently near receiving phone after all 4 orbs land) */
-.received-dock {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 11px 5px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px) scale(0.9);
-  transition: opacity 0.42s var(--ease-out-expo), transform 0.48s var(--ease-spring);
-  z-index: 22;
-}
-
-.received-dock.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-}
-
-.received-dock-left {
-  left: 74%;
-  top: 10%;
-}
-
-.received-dock-right {
-  right: 74%;
-  top: 13%;
-}
-
-.dock-thumbs {
-  display: flex;
-  align-items: center;
-}
-
-.dock-thumbs img {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid #ffffff;
-  margin-left: -6px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-}
-
-.dock-thumbs img:first-child {
-  margin-left: 0;
-}
-
-.dock-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #1b1b1b;
-  white-space: nowrap;
-}
-
 /* ==========================================================================
-   The 4 Creative Orbs Layer
+   3D GLOSSY BLACK BRAND LOGO SPHERES
    ========================================================================== */
 .orbs-layer {
   position: absolute;
@@ -566,25 +296,16 @@ body {
   height: 100%;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.14));
-  transition: filter 0.25s ease;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.22));
+  transition: filter 0.28s ease;
 }
 
 .orb:hover img {
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.22)) brightness(1.04);
-}
-
-.orb-sheen {
-  position: absolute;
-  inset: 5%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%);
-  pointer-events: none;
-  opacity: 0.6;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.3)) brightness(1.06);
 }
 
 /* ==========================================================================
-   Center Hero Typography & Start Button
+   CENTER HERO TYPOGRAPHY & ENTER GALLERY BUTTON
    ========================================================================== */
 .hero-copy {
   position: relative;
@@ -592,15 +313,16 @@ body {
   text-align: center;
   max-width: 820px;
   padding: 0 24px;
-  margin-top: clamp(118px, 21vh, 212px);
+  margin-top: clamp(128px, 21vh, 216px);
   pointer-events: none;
+  transition: opacity 0.48s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
 }
 
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(28px, 3.65vw, 54px);
-  line-height: 1.13;
+  font-size: clamp(30px, 3.85vw, 58px);
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: #080808;
   display: flex;
@@ -624,11 +346,10 @@ body {
 }
 
 .hero-cta-row {
-  margin-top: clamp(22px, 4vh, 44px);
+  margin-top: clamp(24px, 4.2vh, 46px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
   pointer-events: auto;
 }
 
@@ -637,9 +358,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 136px;
-  height: 44px;
-  padding: 0 38px;
+  min-width: 142px;
+  height: 46px;
+  padding: 0 42px;
   border-radius: 999px;
   border: none;
   background: #060606;
@@ -647,10 +368,10 @@ body {
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease, background-color 0.2s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, background-color 0.24s ease;
   overflow: hidden;
 }
 
@@ -658,15 +379,15 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 68%);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.24), transparent 68%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.28s ease;
 }
 
 .btn-start:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.02);
   background: #141414;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
 }
 
 .btn-start:hover::after {
@@ -677,21 +398,8 @@ body {
   transform: translateY(0) scale(0.97);
 }
 
-.btn-start.is-dropping {
-  background: #1a1a1a;
-  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15), 0 10px 24px rgba(0, 0, 0, 0.18);
-}
-
-.hero-micro-hint {
-  font-size: 11px;
-  color: #939393;
-  letter-spacing: 0.01em;
-  opacity: 0.82;
-  transition: opacity 0.25s ease;
-}
-
 /* ==========================================================================
-   Footer Monochrome Partner Brand Wall (Exact Reference Position & Rhythm)
+   FOOTER MONOCHROME BRAND WALL (13 BRANDS)
    ========================================================================== */
 .brand-wall {
   position: relative;
@@ -702,6 +410,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: clamp(12px, 1.8vh, 18px);
+  transition: opacity 0.45s ease, transform 0.5s var(--ease-out-expo);
 }
 
 .powered-by {
@@ -717,24 +426,8 @@ body {
   width: 100%;
   overflow: hidden;
   position: relative;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 4%,
-    #000000 11%,
-    #000000 89%,
-    rgba(0, 0, 0, 0.25) 96%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 4%,
-    #000000 11%,
-    #000000 89%,
-    rgba(0, 0, 0, 0.25) 96%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 4%, #000 11%, #000 89%, rgba(0,0,0,0.25) 96%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 4%, #000 11%, #000 89%, rgba(0,0,0,0.25) 96%, transparent 100%);
 }
 
 .marquee-track {
@@ -764,7 +457,6 @@ body {
   opacity: 0.78;
   flex-shrink: 0;
   transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo);
-  cursor: default;
 }
 
 .brand-item:hover {
@@ -780,222 +472,666 @@ body {
 }
 
 @keyframes brandMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 /* ==========================================================================
-   Clean Glass Modal for Header Actions
+   THEATRICAL CRIMSON SATIN CURTAIN TRANSITION VEIL
    ========================================================================== */
-.modal-backdrop {
+.curtain-transition {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: rgba(12, 10, 8, 0.48);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
+  z-index: 80;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  visibility: hidden;
+  overflow: hidden;
 }
 
-.modal-backdrop.is-open {
-  opacity: 1;
+.curtain-transition.is-active {
+  visibility: visible;
   pointer-events: auto;
 }
 
-.modal-card {
-  position: relative;
-  width: min(100%, 440px);
-  background: #fafafa;
-  border-radius: 16px;
-  padding: 32px 30px 28px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-  transform: translateY(14px) scale(0.97);
-  transition: transform 0.3s var(--ease-out-expo);
-}
-
-.modal-backdrop.is-open .modal-card {
-  transform: translateY(0) scale(1);
-}
-
-.modal-close {
+.tr-panel {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(0, 0, 0, 0.06);
-  color: #333333;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  top: 0;
+  bottom: 0;
+  width: 55vw;
+  background-color: var(--crimson-deep);
+  background-image:
+    linear-gradient(90deg,
+      rgba(22, 3, 6, 0.72) 0%,
+      rgba(112, 20, 34, 0.28) 14%,
+      rgba(34, 5, 10, 0.62) 28%,
+      rgba(132, 26, 42, 0.30) 44%,
+      rgba(28, 4, 8, 0.66) 58%,
+      rgba(126, 24, 38, 0.32) 74%,
+      rgba(26, 3, 7, 0.62) 88%,
+      rgba(18, 2, 5, 0.85) 100%),
+    url('./assets/curtain-satin.png');
+  background-size: 100% 100%, 126% 100%;
+  background-position: center center, left center;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.72);
+  will-change: transform;
+  transition: transform 0.62s var(--ease-curtain);
 }
 
-.modal-close:hover {
-  background: rgba(0, 0, 0, 0.12);
+.tr-panel-left {
+  left: 0;
+  transform: translateX(-106%);
 }
 
-.modal-eyebrow {
+.tr-panel-right {
+  right: 0;
+  transform: translateX(106%) scaleX(-1);
+}
+
+.curtain-transition.phase-close .tr-panel-left {
+  transform: translateX(0%);
+}
+
+.curtain-transition.phase-close .tr-panel-right {
+  transform: translateX(0%) scaleX(-1);
+}
+
+.curtain-transition.phase-open .tr-panel-left {
+  transform: translateX(-108%);
+  transition-duration: 0.82s;
+}
+
+.curtain-transition.phase-open .tr-panel-right {
+  transform: translateX(108%) scaleX(-1);
+  transition-duration: 0.82s;
+}
+
+.tr-crest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.34s ease, transform 0.45s var(--ease-out-expo);
+}
+
+.curtain-transition.phase-crest .tr-crest {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tr-crest-eyebrow {
+  font-family: var(--font-sans);
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #888888;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: rgba(242, 224, 214, 0.72);
+  margin-bottom: 10px;
+}
+
+.tr-crest-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4.2vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f9f3ee;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   VIEW 2: PURE-WHITE TEXTURED PLASTER MUSEUM EXHIBITION WALL
+   ========================================================================== */
+.gallery-view {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: var(--gallery-wall);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.gallery-view.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.plaster-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Architectural ceiling museum spotlights softly grazing the white plaster wall */
+.gallery-spotlights {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 36% 42% at 28% 0%, rgba(255, 253, 248, 0.92) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 46% at 50% 0%, rgba(255, 254, 250, 0.95) 0%, transparent 75%),
+    radial-gradient(ellipse 36% 42% at 72% 0%, rgba(255, 253, 248, 0.92) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(226, 221, 214, 0.16) 0%, rgba(250, 249, 246, 0) 14%, rgba(250, 249, 246, 0) 84%, rgba(215, 208, 198, 0.22) 100%);
+}
+
+/* Left & Right Vintage Dark-Crimson Satin Curtains (Real-time Canvas Silk Billow) */
+.satin-curtain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  height: 100vh;
+  width: clamp(86px, 11.5vw, 184px);
+  pointer-events: none;
+  z-index: 30;
+  will-change: transform;
+  transition: transform 0.9s var(--ease-out-expo), opacity 0.6s ease;
+}
+
+.satin-curtain-left {
+  left: 0;
+  transform: translateX(-30%);
+  opacity: 0;
+}
+
+.satin-curtain-right {
+  right: 0;
+  transform: translateX(30%);
+  opacity: 0;
+}
+
+.gallery-view.is-open .satin-curtain-left,
+.gallery-view.is-open .satin-curtain-right {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Quiet Gallery Return Plaque (flows naturally above masonry wall — never overlaps frames) */
+.gallery-topbar {
+  max-width: 1180px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.gallery-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 22, 18, 0.13);
+  background: rgba(252, 251, 248, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #2b2723;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.gallery-back-btn:hover {
+  background: #141210;
+  color: #faf8f5;
+  border-color: #141210;
+  transform: translateX(-2px);
+}
+
+/* Scrollable Exhibition Wall Content */
+.gallery-scroll {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(26px, 3.6vh, 42px) clamp(92px, 12.8vw, 210px) 104px;
+  scroll-behavior: smooth;
+}
+
+/* Custom ultra-subtle gallery scrollbar */
+.gallery-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gallery-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb {
+  background: rgba(90, 20, 28, 0.22);
+  border-radius: 999px;
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: clamp(38px, 6vh, 66px);
+}
+
+.gallery-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #8b7f76;
   text-transform: uppercase;
 }
 
-.modal-title {
-  margin-top: 8px;
-  font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 500;
-  color: #0d0d0d;
-}
-
-.modal-desc {
+.gallery-heading {
   margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #555555;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 44px);
+  letter-spacing: -0.02em;
+  color: #161412;
 }
 
-.modal-body {
-  margin-top: 20px;
+/* ==========================================================================
+   ASYMMETRIC WATERFALL MASONRY ART EXHIBITION (VARIED MUSEUM FRAMES)
+   ========================================================================== */
+.masonry-wall {
+  max-width: 1180px;
+  margin: 0 auto;
+  column-count: 3;
+  column-gap: clamp(24px, 3vw, 44px);
+}
+
+.exhibit-piece {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: clamp(32px, 4.4vw, 56px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s var(--ease-out-expo), transform 0.82s var(--ease-out-expo);
 }
 
-.modal-input {
-  width: 100%;
-  padding: 11px 14px;
-  border-radius: 10px;
-  border: 1px solid #dddddd;
-  background: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: #111111;
-  outline: none;
-  transition: border-color 0.2s ease;
+.gallery-view.is-open .exhibit-piece.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.modal-input:focus {
-  border-color: #111111;
-}
+/* Varied optical frame widths so EVERY frame has distinct size & salon rhythm */
+.exhibit-piece.scale-xl .frame-outer { width: 100%; }
+.exhibit-piece.scale-lg .frame-outer { width: 93%; }
+.exhibit-piece.scale-md .frame-outer { width: 82%; }
+.exhibit-piece.scale-sm .frame-outer { width: 70%; }
 
-.modal-submit {
-  width: 100%;
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: none;
-  background: #0a0a0a;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
+/* Subtle organic horizontal salon alignment variation */
+.exhibit-piece.align-left  { align-items: flex-start; }
+.exhibit-piece.align-right { align-items: flex-end; }
+.exhibit-piece.align-center { align-items: center; }
+
+.frame-outer {
+  position: relative;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  outline: none;
 }
 
-.modal-submit:hover {
-  opacity: 0.86;
+.frame-outer:hover {
+  transform: translateY(-6px);
 }
 
-.modal-pill-list {
+/* Frame Style 1: Matte Obsidian Gallery Wood + Warm Archival Passe-Partout Mat */
+.frame-obsidian-mat {
+  padding: 10px;
+  background: linear-gradient(145deg, #252322 0%, #111010 52%, #1d1b1a 100%);
+  box-shadow:
+    0 22px 44px -12px rgba(24, 18, 12, 0.24),
+    0 8px 18px -6px rgba(24, 18, 12, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.frame-obsidian-mat .frame-mat {
+  padding: clamp(14px, 1.8vw, 24px);
+  background: linear-gradient(160deg, #faf8f3 0%, #f1ede5 100%);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Frame Style 2: Antique Brushed-Gold Classical Museum Moulding */
+.frame-gilt {
+  padding: 9px;
+  background: linear-gradient(135deg, #c9ad76 0%, #9b7d48 38%, #dec58e 68%, #7b5f31 100%);
+  box-shadow:
+    0 24px 48px -12px rgba(32, 22, 10, 0.26),
+    0 8px 16px -6px rgba(32, 22, 10, 0.14),
+    inset 0 1px 1px rgba(255, 246, 220, 0.65);
+}
+
+.frame-gilt .frame-mat {
+  padding: clamp(10px, 1.3vw, 18px);
+  background: #f6f2ea;
+  box-shadow: inset 0 0 0 1px rgba(125, 96, 48, 0.22), inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Frame Style 3: Smoked Walnut Timber + Wide Cream Archival Mat */
+.frame-walnut {
+  padding: 12px;
+  background: linear-gradient(145deg, #563e2d 0%, #37251a 55%, #4b3424 100%);
+  box-shadow:
+    0 22px 42px -12px rgba(28, 18, 10, 0.25),
+    0 7px 14px -5px rgba(28, 18, 10, 0.14),
+    inset 0 1px 0 rgba(255, 225, 195, 0.18);
+}
+
+.frame-walnut .frame-mat {
+  padding: clamp(16px, 2vw, 28px);
+  background: #f8f5ef;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Frame Style 4: Contemporary Frameless Museum Shadow-Box Mount */
+.frame-float {
+  padding: 5px;
+  background: #141414;
+  box-shadow:
+    0 26px 50px -10px rgba(18, 14, 10, 0.28),
+    0 10px 20px -6px rgba(18, 14, 10, 0.16);
+}
+
+.frame-float .frame-mat {
+  padding: 0;
+  background: #141414;
+}
+
+/* Frame Style 5: Champagne Brass Thin Gallery Frame + Generous White Mat */
+.frame-brass-wide {
+  padding: 5px;
+  background: linear-gradient(145deg, #d7c39c 0%, #a58d63 50%, #c8b288 100%);
+  box-shadow:
+    0 20px 40px -12px rgba(28, 22, 12, 0.22),
+    0 6px 14px -5px rgba(28, 22, 12, 0.12);
+}
+
+.frame-brass-wide .frame-mat {
+  padding: clamp(18px, 2.3vw, 32px);
+  background: #fbfaf7;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.frame-window {
+  position: relative;
+  overflow: hidden;
+  background: #1a1918;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.frame-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.72s var(--ease-out-expo), filter 0.45s ease;
+}
+
+.frame-outer:hover .frame-window img {
+  transform: scale(1.035);
+}
+
+/* Subtle museum glass reflection across the framed art */
+.frame-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* Minimal Museum Wall Placard Under Each Frame */
+.wall-placard {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.placard-brand {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #201d1a;
+}
+
+.placard-sep {
+  font-size: 10px;
+  color: #bfb5aa;
+}
+
+.placard-work {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11.5px;
+  color: #7c7268;
+}
+
+.gallery-colophon {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #9b9085;
+}
+
+.colophon-dot {
+  color: #82202b;
+}
+
+/* ==========================================================================
+   MUSEUM LIGHTBOX VIEWER
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(16, 13, 12, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 56px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lb-close,
+.lb-nav {
+  position: fixed;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6f3ee;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lb-close { top: 24px; right: 26px; }
+.lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+.lb-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  max-width: 1060px;
+  width: 100%;
+  transform: scale(0.96);
+  transition: transform 0.42s var(--ease-out-expo);
+}
+
+.lightbox.is-open .lb-stage {
+  transform: scale(1);
+}
+
+.lb-frame-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: #f7f4ee;
+  border: 10px solid #181615;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.lb-frame-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lb-meta {
+  color: #f4efe8;
+}
+
+.lb-brand {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #d7979f;
+  text-transform: uppercase;
+}
+
+.lb-title {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.lb-desc {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: rgba(244, 239, 232, 0.78);
+}
+
+.lb-tags {
+  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.modal-chip {
-  padding: 6px 12px;
+.lb-tag {
+  padding: 5px 11px;
   border-radius: 999px;
-  background: #eeeeee;
-  font-size: 12px;
-  font-weight: 500;
-  color: #2b2b2b;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  color: rgba(248, 244, 240, 0.86);
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Tablet & Mobile)
+   RESPONSIVE ADJUSTMENTS
    ========================================================================== */
-@media (max-width: 960px) {
-  .navbar {
-    grid-template-columns: auto 1fr;
-    gap: 12px;
+@media (max-width: 1080px) {
+  .masonry-wall {
+    column-count: 2;
   }
 
-  .nav-links {
-    display: none;
+  .satin-curtain {
+    width: clamp(58px, 9.5vw, 118px);
   }
 
-  .stage-card {
-    height: min(calc(100vh - 28px), 840px);
-    min-height: 580px;
-  }
-
-  .hand-left {
-    width: 42%;
-    left: -3.5%;
-    top: 15%;
-  }
-
-  .hand-right {
-    width: 39%;
-    right: -3.5%;
-    top: 19%;
-  }
-
-  .hero-copy {
-    margin-top: clamp(135px, 23vh, 195px);
+  .gallery-scroll {
+    padding: 28px clamp(68px, 11vw, 134px) 84px;
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 780px) {
+  .lb-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .lb-frame-wrap img {
+    max-height: 48vh;
+  }
+}
+
+@media (max-width: 640px) {
   .fresco-shell {
     padding: 10px;
   }
 
   .stage-card {
     border-radius: 12px;
-    min-height: 600px;
-  }
-
-  .navbar {
-    padding: 16px 18px 8px;
-  }
-
-  .btn-login,
-  .btn-contact {
-    padding: 7px 13px;
-    font-size: 8.5px;
+    min-height: 580px;
   }
 
   .hand-left {
-    width: 47%;
+    width: 48%;
     left: -5%;
-    top: 16%;
+    top: 17%;
   }
 
   .hand-right {
-    width: 44%;
+    width: 47%;
     right: -5%;
-    top: 19%;
+    top: 21%;
   }
 
   .hero-copy {
-    margin-top: 155px;
+    margin-top: 165px;
     padding: 0 16px;
   }
 
@@ -1003,20 +1139,30 @@ body {
     font-size: 30px;
   }
 
-  .hero-subtitle {
-    font-size: 11.5px;
+  .masonry-wall {
+    column-count: 1;
   }
 
-  .received-dock {
-    display: none;
+  .satin-curtain {
+    width: 44px;
+  }
+
+  .gallery-scroll {
+    padding: 24px 54px 72px;
+  }
+
+  .gallery-back-btn {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .exhibit-piece.scale-sm .frame-outer,
+  .exhibit-piece.scale-md .frame-outer {
+    width: 88%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation-duration: 90s;
-  }
-  .radar-ring {
-    animation: none !important;
-  }
+  .marquee-track { animation-duration: 90s; }
+  .radar-ring { animation: none !important; }
 }

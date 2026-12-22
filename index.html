@@ -4,73 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IF Creative — The Creative begins here.</title>
-  <meta name="description" content="IF Creative is a platform focused on creativity, visual, AIGC, and tech. Experience interactive AirDrop creation transfer." />
+  <meta name="description" content="IF Creative is a platform focused on creativity, visual, AIGC, and tech." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Renaissance Classical Fresco Outer Backdrop -->
-  <div class="fresco-shell">
-    <!-- Main Rounded Gallery Card -->
+  <!-- ======================================================================
+       VIEW 1: HERO AIRDROP STAGE (No Top Header / No Login / No Contact Us)
+       ====================================================================== -->
+  <div class="fresco-shell" id="heroView">
     <main class="stage-card" id="stageCard">
-      <!-- Subtle Hex/Data Watermark Layer (matches reference ambient backdrop) -->
+      <!-- Subtle Hex/Data Watermark Layer -->
       <canvas class="watermark-canvas" id="watermarkCanvas" aria-hidden="true"></canvas>
-      <!-- Ambient Radial Vignette / Soft Center Halo -->
+      <!-- Ambient Radial Spotlight -->
       <div class="card-halo" aria-hidden="true"></div>
 
-      <!-- Top Navigation Bar -->
-      <header class="navbar">
-        <a href="#top" class="brand-wordmark" id="brandHome" aria-label="IF CREATIVE Home">
-          IF CREATIVE
-        </a>
-
-        <nav class="nav-links" aria-label="Main navigation">
-          <button type="button" class="nav-link" data-nav="platform">Platform</button>
-          <button type="button" class="nav-link" data-nav="solutions">Solutions</button>
-          <button type="button" class="nav-link" data-nav="developers">Developers</button>
-          <button type="button" class="nav-link" data-nav="company">Company</button>
-        </nav>
-
-        <div class="nav-actions">
-          <button type="button" class="btn-login" id="btnLogin">LOG IN</button>
-          <button type="button" class="btn-contact" id="btnContact">CONTACT US</button>
-        </div>
-      </header>
-
-      <!-- Interactive AirDrop Hero Stage -->
+      <!-- Pure Hero Interactive Stage -->
       <section class="hero-stage" id="heroStage" aria-label="IF Creative Interactive AirDrop Stage">
-        <!-- AirDrop Effects Canvas (waves, connecting arc beam, spark particles) -->
+        <!-- AirDrop Waves & Particles Canvas -->
         <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
-        <!-- Minimal Frosted AirDrop Dynamic Pill (visible during transfer / reception) -->
-        <div class="airdrop-pill" id="airdropPill" role="status" aria-live="polite">
-          <span class="airdrop-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M4.9 16.1a9 9 0 1 1 14.2 0" />
-              <path d="M7.8 14.2a5.6 5.6 0 1 1 8.4 0" />
-              <path d="M10.6 12.2a2.2 2.2 0 1 1 2.8 0" />
-              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
-          <span class="airdrop-pill-text" id="airdropPillText">AirDrop · Ready</span>
-          <span class="airdrop-progress-wrap" id="airdropProgressWrap" aria-hidden="true">
-            <svg class="airdrop-ring" viewBox="0 0 20 20" width="16" height="16">
-              <circle class="ring-track" cx="10" cy="10" r="7.5" />
-              <circle class="ring-fill" id="airdropRingFill" cx="10" cy="10" r="7.5" />
-            </svg>
-          </span>
-        </div>
-
-        <!-- Left Renaissance Hand Holding Smartphone -->
+        <!-- Left HD Renaissance Hand Holding Smartphone -->
         <div
           class="hand-wrap hand-left"
           id="handLeft"
           role="button"
           tabindex="0"
-          aria-label="Left hand holding smartphone — click or drag right to AirDrop orbs to the right hand"
-          title="点击或向右拖动，将小球 AirDrop 给右侧手机"
+          aria-label="Left hand holding smartphone — click or drag inward to AirDrop 3D brand spheres to the right phone"
         >
           <img src="./assets/hand-left.png" alt="Left Renaissance hand holding smartphone" class="hand-img" draggable="false" />
           <div class="phone-anchor" id="anchorLeft" aria-hidden="true">
@@ -78,29 +40,15 @@
             <span class="radar-ring radar-2"></span>
             <span class="phone-glow"></span>
           </div>
-          <div class="hand-hint hand-hint-left" id="hintLeft">
-            <span class="hint-dot"></span>
-            <span>AirDrop →</span>
-          </div>
-          <div class="received-dock received-dock-left" id="dockLeft" aria-hidden="true">
-            <div class="dock-thumbs">
-              <img src="./assets/orb-1.png" alt="" />
-              <img src="./assets/orb-2.png" alt="" />
-              <img src="./assets/orb-3.png" alt="" />
-              <img src="./assets/orb-4.png" alt="" />
-            </div>
-            <span class="dock-label">已接收 4 · 点击回传</span>
-          </div>
         </div>
 
-        <!-- Right Renaissance Hand Holding Smartphone -->
+        <!-- Right HD Renaissance Hand Holding Smartphone -->
         <div
           class="hand-wrap hand-right"
           id="handRight"
           role="button"
           tabindex="0"
-          aria-label="Right hand holding smartphone — click or drag left to AirDrop orbs to the left hand"
-          title="点击或向左拖动，将小球 AirDrop 给左侧手机"
+          aria-label="Right hand holding smartphone — click or drag inward to AirDrop 3D brand spheres to the left phone"
         >
           <img src="./assets/hand-right.png" alt="Right Renaissance hand holding smartphone" class="hand-img" draggable="false" />
           <div class="phone-anchor" id="anchorRight" aria-hidden="true">
@@ -108,43 +56,26 @@
             <span class="radar-ring radar-2"></span>
             <span class="phone-glow"></span>
           </div>
-          <div class="hand-hint hand-hint-right" id="hintRight">
-            <span>← AirDrop</span>
-            <span class="hint-dot"></span>
-          </div>
-          <div class="received-dock received-dock-right" id="dockRight" aria-hidden="true">
-            <div class="dock-thumbs">
-              <img src="./assets/orb-1.png" alt="" />
-              <img src="./assets/orb-2.png" alt="" />
-              <img src="./assets/orb-3.png" alt="" />
-              <img src="./assets/orb-4.png" alt="" />
-            </div>
-            <span class="dock-label">已接收 4 · 点击回传</span>
-          </div>
         </div>
 
-        <!-- The 4 Floating / AirDrop-Transferable Creative Orbs -->
+        <!-- 4 Glossy 3D Black Brand Logo Spheres -->
         <div class="orbs-layer" id="orbsLayer">
-          <button type="button" class="orb" id="orb0" data-orb="0" aria-label="CapCut Emblem Orb">
-            <img src="./assets/orb-1.png" alt="CapCut Orb" draggable="false" />
-            <span class="orb-sheen" aria-hidden="true"></span>
+          <button type="button" class="orb" id="orb0" data-orb="0" aria-label="Brand Sphere 1">
+            <img src="./assets/orbs/orb-capcut.png" alt="CapCut 3D Sphere" draggable="false" />
           </button>
-          <button type="button" class="orb" id="orb1" data-orb="1" aria-label="Creator Portrait Orb">
-            <img src="./assets/orb-2.png" alt="Creator Portrait Orb" draggable="false" />
-            <span class="orb-sheen" aria-hidden="true"></span>
+          <button type="button" class="orb" id="orb1" data-orb="1" aria-label="Brand Sphere 2">
+            <img src="./assets/orbs/orb-nike.png" alt="NIKE 3D Sphere" draggable="false" />
           </button>
-          <button type="button" class="orb" id="orb2" data-orb="2" aria-label="CapCut World Orb">
-            <img src="./assets/orb-3.png" alt="CapCut World Orb" draggable="false" />
-            <span class="orb-sheen" aria-hidden="true"></span>
+          <button type="button" class="orb" id="orb2" data-orb="2" aria-label="Brand Sphere 3">
+            <img src="./assets/orbs/orb-audi.png" alt="Audi 3D Sphere" draggable="false" />
           </button>
-          <button type="button" class="orb" id="orb3" data-orb="3" aria-label="3D Visual AIGC Orb">
-            <img src="./assets/orb-4.png" alt="3D Visual AIGC Orb" draggable="false" />
-            <span class="orb-sheen" aria-hidden="true"></span>
+          <button type="button" class="orb" id="orb3" data-orb="3" aria-label="Brand Sphere 4">
+            <img src="./assets/orbs/orb-oppo.png" alt="OPPO 3D Sphere" draggable="false" />
           </button>
         </div>
 
-        <!-- Center Editorial Headline, Subtitle & Start CTA -->
-        <div class="hero-copy">
+        <!-- Center Editorial Headline, Subtitle & Enter Gallery Button -->
+        <div class="hero-copy" id="heroCopy">
           <h1 class="hero-title">
             <span>IF Creative.</span>
             <span>The Creative begins here.</span>
@@ -154,16 +85,13 @@
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn-start" id="btnStart">
-              <span class="btn-start-label" id="btnStartLabel">Start</span>
+              <span>Start</span>
             </button>
-            <p class="hero-micro-hint" id="heroMicroHint">
-              点击 Start、轻触任一手机或将双手拖近，即可触发 AirDrop 逐个传球
-            </p>
           </div>
         </div>
       </section>
 
-      <!-- Footer Brand Wall (13 Requested Brands — Same Size, Position, Monochrome Marquee Layout) -->
+      <!-- Footer Brand Wall (13 Requested Brands — Exact Size, Position & Monochrome Marquee) -->
       <footer class="brand-wall" aria-label="Powered by partner brands">
         <div class="powered-by">POWERED BY</div>
         <div class="marquee-viewport">
@@ -177,15 +105,16 @@
                   <text x="34" y="19.5" font-family="'Inter', sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.03em">CapCut</text>
                 </svg>
               </div>
-
-              <!-- 2. 腾讯元宝 -->
+              <!-- 2. 腾讯元宝 (Updated to authentic Taiji-arc with twin eyes) -->
               <div class="brand-item" title="腾讯元宝">
-                <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor" aria-label="腾讯元宝">
-                  <path d="M16 5.2c4.8 0 8.5 2.7 9.6 6.2 1.2.6 2 1.8 2 3.2 0 3.7-4.5 6.8-11.6 6.8S4.4 18.3 4.4 14.6c0-1.4.8-2.6 2-3.2C7.5 7.9 11.2 5.2 16 5.2zm0 2.6c-3.1 0-5.6 1.6-6.4 3.8 1.9.9 4.1 1.3 6.4 1.3s4.5-.4 6.4-1.3c-.8-2.2-3.3-3.8-6.4-3.8zm-3.2 7.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm6.4 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>
-                  <text x="33" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text>
+                <svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor" aria-label="腾讯元宝">
+                  <circle cx="14.5" cy="14" r="8.8" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M14.5 5.2a8.8 8.8 0 0 1 0 17.6 4.4 4.4 0 0 1 0-8.8 4.4 4.4 0 0 0 0-8.8z"/>
+                  <ellipse cx="17.1" cy="10.4" rx="1.15" ry="1.8" fill="#f3f3f3"/>
+                  <ellipse cx="11.9" cy="17.6" rx="1.15" ry="1.8" fill="currentColor"/>
+                  <text x="30" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text>
                 </svg>
               </div>
-
               <!-- 3. ima.copilot -->
               <div class="brand-item" title="ima.copilot">
                 <svg class="brand-svg" viewBox="0 0 124 28" height="24" fill="currentColor" aria-label="ima.copilot">
@@ -196,7 +125,6 @@
                   <text x="29" y="19.2" font-family="'Inter', sans-serif" font-weight="600" font-size="14.8" letter-spacing="-0.02em">ima.copilot</text>
                 </svg>
               </div>
-
               <!-- 4. 美团青山计划 -->
               <div class="brand-item" title="美团青山计划">
                 <svg class="brand-svg" viewBox="0 0 132 28" height="24" fill="currentColor" aria-label="美团青山计划">
@@ -205,27 +133,22 @@
                   <text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="13.8" letter-spacing="0.02em">美团青山计划</text>
                 </svg>
               </div>
-
               <!-- 5. 追觅科技 -->
               <div class="brand-item" title="追觅科技">
-                <svg class="brand-svg" viewBox="0 0 112 28" height="24" fill="currentColor" aria-label="追觅科技">
-                  <path d="M14.5 5.5c5 0 8.5 3.4 8.5 8.5s-3.5 8.5-8.5 8.5H6.5V19h7.6c3.1 0 5.1-2 5.1-5s-2-5-5.1-5H9.8v5.5l-3.3 2V5.5h8z"/>
-                  <circle cx="13.2" cy="14" r="1.9"/>
-                  <text x="29" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">追觅科技</text>
+                <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor" aria-label="追觅科技">
+                  <text x="4" y="18.8" font-family="'Inter', sans-serif" font-weight="700" font-size="12.5" letter-spacing="-0.03em">dreame</text>
+                  <text x="53" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14" letter-spacing="0.03em">追觅科技</text>
                 </svg>
               </div>
-
               <!-- 6. OPPO -->
               <div class="brand-item" title="OPPO">
                 <svg class="brand-svg" viewBox="0 0 92 28" height="23" fill="currentColor" aria-label="OPPO">
-                  <!-- Signature wide pill-shaped OPPO geometric wordmark -->
                   <path d="M13.5 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S3.3 17.9 3.3 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/>
                   <path d="M26.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5h6.1c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/>
                   <path d="M46.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5H56c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/>
                   <path d="M77.2 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S67 17.9 67 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/>
                 </svg>
               </div>
-
               <!-- 7. 豆包 -->
               <div class="brand-item" title="豆包">
                 <svg class="brand-svg" viewBox="0 0 80 28" height="24" fill="currentColor" aria-label="豆包">
@@ -237,7 +160,6 @@
                   <text x="29" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="15" letter-spacing="0.06em">豆包</text>
                 </svg>
               </div>
-
               <!-- 8. 微信派 -->
               <div class="brand-item" title="微信派">
                 <svg class="brand-svg" viewBox="0 0 100 28" height="24" fill="currentColor" aria-label="微信派">
@@ -246,8 +168,7 @@
                   <text x="33" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">微信派</text>
                 </svg>
               </div>
-
-              <!-- 9. 奥迪 (Audi 4 Interlocking Rings + 奥迪) -->
+              <!-- 9. 奥迪 -->
               <div class="brand-item" title="奥迪">
                 <svg class="brand-svg" viewBox="0 0 104 28" height="24" fill="currentColor" aria-label="奥迪">
                   <g fill="none" stroke="currentColor" stroke-width="2">
@@ -259,16 +180,13 @@
                   <text x="54" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.8" letter-spacing="0.08em">奥迪</text>
                 </svg>
               </div>
-
               <!-- 10. 一汽红旗 -->
               <div class="brand-item" title="一汽红旗">
                 <svg class="brand-svg" viewBox="0 0 112 28" height="24" fill="currentColor" aria-label="一汽红旗">
-                  <!-- Iconic Hongqi chalice-flag emblem -->
                   <path d="M13 4.8h2v18.4h-2V4.8zm-5.6 1.6c1.9 1 3.3 2.5 4.2 4.6v9.8c-1.8-1.5-3.4-4-4.2-7.5V6.4zm13.2 0v6.9c-.8 3.5-2.4 6-4.2 7.5V11c.9-2.1 2.3-3.6 4.2-4.6z"/>
                   <text x="28" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">一汽红旗</text>
                 </svg>
               </div>
-
               <!-- 11. NIKE -->
               <div class="brand-item" title="NIKE">
                 <svg class="brand-svg" viewBox="0 0 96 28" height="24" fill="currentColor" aria-label="NIKE">
@@ -276,11 +194,9 @@
                   <text x="41" y="19.6" font-family="'Inter', sans-serif" font-weight="800" font-style="italic" font-size="16" letter-spacing="0.04em">NIKE</text>
                 </svg>
               </div>
-
               <!-- 12. 字节跳动 -->
               <div class="brand-item" title="字节跳动">
                 <svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor" aria-label="字节跳动">
-                  <!-- ByteDance 4 angled bars emblem -->
                   <polygon points="5,7.2 8.4,6 8.4,21.4 5,20.2"/>
                   <polygon points="10.4,12.2 13.8,11 13.8,20 10.4,21.2"/>
                   <polygon points="15.8,9.6 19.2,10.8 19.2,21.2 15.8,20"/>
@@ -288,11 +204,9 @@
                   <text x="31" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">字节跳动</text>
                 </svg>
               </div>
-
               <!-- 13. 美的集团 -->
               <div class="brand-item" title="美的集团">
                 <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor" aria-label="美的集团">
-                  <!-- Midea rounded wave M emblem -->
                   <path d="M5.2 19.2c0-5.4 2.4-10.2 5.4-10.2 1.8 0 3 1.4 3.4 3.4 1.1-2.2 2.7-3.4 4.6-3.4 3 0 5.2 4.6 5.2 10.2h-2.9c0-4.2-1.2-7.4-2.7-7.4-1.3 0-2.5 1.8-3 4.5l-.4 2.9h-2.7l-.4-2.9c-.4-2.7-1.2-4.5-2.2-4.5-1.3 0-2.2 3.2-2.2 7.4H5.2z"/>
                   <circle cx="24.5" cy="8.4" r="1.6"/>
                   <text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">美的集团</text>
@@ -300,107 +214,21 @@
               </div>
             </div>
 
-            <!-- Set 2 (exact duplicate for seamless infinite marquee loop) -->
+            <!-- Set 2 (Seamless Loop Duplicate) -->
             <div class="marquee-group" aria-hidden="true">
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor">
-                  <path d="M5.5 7.4c0-1 .8-1.8 1.8-1.8h12.6c1 0 1.8.8 1.8 1.8v2.3l5.3-2.9c.7-.4 1.6.1 1.6 1v1.7l-7.2 4 7.2 4v1.7c0 .9-.9 1.4-1.6 1l-5.3-2.9v2.3c0 1-.8 1.8-1.8 1.8H7.3c-1 0-1.8-.8-1.8-1.8v-2.1l4.9-2.7-4.9-2.7V7.4zm2.6 1.2v2l5.6 3.1-5.6 3.1v2h11v-2.1l-4.5-2.5 4.5-2.5V8.6H8.1z"/>
-                  <text x="34" y="19.5" font-family="'Inter', sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.03em">CapCut</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor">
-                  <path d="M16 5.2c4.8 0 8.5 2.7 9.6 6.2 1.2.6 2 1.8 2 3.2 0 3.7-4.5 6.8-11.6 6.8S4.4 18.3 4.4 14.6c0-1.4.8-2.6 2-3.2C7.5 7.9 11.2 5.2 16 5.2zm0 2.6c-3.1 0-5.6 1.6-6.4 3.8 1.9.9 4.1 1.3 6.4 1.3s4.5-.4 6.4-1.3c-.8-2.2-3.3-3.8-6.4-3.8zm-3.2 7.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm6.4 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>
-                  <text x="33" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 124 28" height="24" fill="currentColor">
-                  <circle cx="10.5" cy="9.2" r="2.2"/>
-                  <rect x="8.6" y="13.2" width="3.8" height="8.4" rx="1.9"/>
-                  <path d="M16.2 7.2c3.8 0 6.8 3 6.8 6.8s-3 6.8-6.8 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  <circle cx="18.6" cy="14" r="1.6"/>
-                  <text x="29" y="19.2" font-family="'Inter', sans-serif" font-weight="600" font-size="14.8" letter-spacing="-0.02em">ima.copilot</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 132 28" height="24" fill="currentColor">
-                  <path d="M5.5 20.5L12.2 8.2c.5-.9 1.8-.9 2.3 0l2.8 5.2 2-3.2c.5-.8 1.7-.8 2.2 0l5.2 10.3h-3.1l-3.2-6.3-1.9 3.1c-.5.8-1.7.8-2.2 0l-2.9-5.3-4.7 8.5H5.5z"/>
-                  <path d="M18.2 7.4c2.4-2.1 5.6-2.4 7.8-1.5-.3 2.3-1.8 4.8-4.5 5.4-1.2.3-2.5-.2-3.3-1.1-.6-.8-.6-2.1 0-2.8z" opacity="0.82"/>
-                  <text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="13.8" letter-spacing="0.02em">美团青山计划</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 112 28" height="24" fill="currentColor">
-                  <path d="M14.5 5.5c5 0 8.5 3.4 8.5 8.5s-3.5 8.5-8.5 8.5H6.5V19h7.6c3.1 0 5.1-2 5.1-5s-2-5-5.1-5H9.8v5.5l-3.3 2V5.5h8z"/>
-                  <circle cx="13.2" cy="14" r="1.9"/>
-                  <text x="29" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">追觅科技</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 92 28" height="23" fill="currentColor">
-                  <path d="M13.5 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S3.3 17.9 3.3 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/>
-                  <path d="M26.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5h6.1c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/>
-                  <path d="M46.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5H56c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/>
-                  <path d="M77.2 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S67 17.9 67 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 80 28" height="24" fill="currentColor">
-                  <circle cx="14.5" cy="14" r="9.2" fill="none" stroke="currentColor" stroke-width="2.1"/>
-                  <path d="M9.6 11.8c1-2.5 3.1-3.8 5.2-3.8 2.4 0 4.3 1.4 5 3.8-1.6-.9-3.2-1.2-5-1.2s-3.5.4-5.2 1.2z"/>
-                  <circle cx="11.9" cy="14.4" r="1.2"/>
-                  <circle cx="17.1" cy="14.4" r="1.2"/>
-                  <path d="M12.6 17.5c1.1.9 2.7.9 3.8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <text x="29" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="15" letter-spacing="0.06em">豆包</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 100 28" height="24" fill="currentColor">
-                  <path d="M12.2 6C7.7 6 4 9 4 12.7c0 2.1 1.2 4 3.1 5.2l-.8 2.4 2.7-1.4c1 .3 2.1.5 3.2.5.4 0 .7 0 1.1-.1-.2-.6-.3-1.3-.3-2 0-3.5 3.3-6.3 7.4-6.3.4 0 .8 0 1.2.1C20.9 8.1 17 6 12.2 6zm-2.8 5.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm5.5 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/>
-                  <path d="M20.6 12.2c-3.5 0-6.4 2.3-6.4 5.2s2.9 5.2 6.4 5.2c.8 0 1.6-.1 2.4-.4l2.1 1.1-.6-1.9c1.5-1 2.5-2.4 2.5-4 0-2.9-2.9-5.2-6.4-5.2zm-2.1 4.4a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.2 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9z"/>
-                  <text x="33" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">微信派</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 104 28" height="24" fill="currentColor">
-                  <g fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="14" r="6.4"/>
-                    <circle cx="21.5" cy="14" r="6.4"/>
-                    <circle cx="31" cy="14" r="6.4"/>
-                    <circle cx="40.5" cy="14" r="6.4"/>
-                  </g>
-                  <text x="54" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.8" letter-spacing="0.08em">奥迪</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 112 28" height="24" fill="currentColor">
-                  <path d="M13 4.8h2v18.4h-2V4.8zm-5.6 1.6c1.9 1 3.3 2.5 4.2 4.6v9.8c-1.8-1.5-3.4-4-4.2-7.5V6.4zm13.2 0v6.9c-.8 3.5-2.4 6-4.2 7.5V11c.9-2.1 2.3-3.6 4.2-4.6z"/>
-                  <text x="28" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">一汽红旗</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 96 28" height="24" fill="currentColor">
-                  <path d="M8.6 19.8c-2.5 1-4.8.4-5.2-1.4-.4-1.5.4-4.1 2.4-7.1-.7 2.5-.6 4.5.9 5.2 1.2.6 3.1.3 5.5-.4L36.5 9.4 12.1 18.6c-1.2.4-2.4.8-3.5 1.2z"/>
-                  <text x="41" y="19.6" font-family="'Inter', sans-serif" font-weight="800" font-style="italic" font-size="16" letter-spacing="0.04em">NIKE</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor">
-                  <polygon points="5,7.2 8.4,6 8.4,21.4 5,20.2"/>
-                  <polygon points="10.4,12.2 13.8,11 13.8,20 10.4,21.2"/>
-                  <polygon points="15.8,9.6 19.2,10.8 19.2,21.2 15.8,20"/>
-                  <polygon points="21.2,5.8 24.6,7 24.6,22.2 21.2,21"/>
-                  <text x="31" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">字节跳动</text>
-                </svg>
-              </div>
-              <div class="brand-item">
-                <svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor">
-                  <path d="M5.2 19.2c0-5.4 2.4-10.2 5.4-10.2 1.8 0 3 1.4 3.4 3.4 1.1-2.2 2.7-3.4 4.6-3.4 3 0 5.2 4.6 5.2 10.2h-2.9c0-4.2-1.2-7.4-2.7-7.4-1.3 0-2.5 1.8-3 4.5l-.4 2.9h-2.7l-.4-2.9c-.4-2.7-1.2-4.5-2.2-4.5-1.3 0-2.2 3.2-2.2 7.4H5.2z"/>
-                  <circle cx="24.5" cy="8.4" r="1.6"/>
-                  <text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">美的集团</text>
-                </svg>
-              </div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor"><path d="M5.5 7.4c0-1 .8-1.8 1.8-1.8h12.6c1 0 1.8.8 1.8 1.8v2.3l5.3-2.9c.7-.4 1.6.1 1.6 1v1.7l-7.2 4 7.2 4v1.7c0 .9-.9 1.4-1.6 1l-5.3-2.9v2.3c0 1-.8 1.8-1.8 1.8H7.3c-1 0-1.8-.8-1.8-1.8v-2.1l4.9-2.7-4.9-2.7V7.4zm2.6 1.2v2l5.6 3.1-5.6 3.1v2h11v-2.1l-4.5-2.5 4.5-2.5V8.6H8.1z"/><text x="34" y="19.5" font-family="'Inter', sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.03em">CapCut</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor"><circle cx="14.5" cy="14" r="8.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14.5 5.2a8.8 8.8 0 0 1 0 17.6 4.4 4.4 0 0 1 0-8.8 4.4 4.4 0 0 0 0-8.8z"/><ellipse cx="17.1" cy="10.4" rx="1.15" ry="1.8" fill="#f3f3f3"/><ellipse cx="11.9" cy="17.6" rx="1.15" ry="1.8" fill="currentColor"/><text x="30" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.03em">腾讯元宝</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 124 28" height="24" fill="currentColor"><circle cx="10.5" cy="9.2" r="2.2"/><rect x="8.6" y="13.2" width="3.8" height="8.4" rx="1.9"/><path d="M16.2 7.2c3.8 0 6.8 3 6.8 6.8s-3 6.8-6.8 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.6" cy="14" r="1.6"/><text x="29" y="19.2" font-family="'Inter', sans-serif" font-weight="600" font-size="14.8" letter-spacing="-0.02em">ima.copilot</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 132 28" height="24" fill="currentColor"><path d="M5.5 20.5L12.2 8.2c.5-.9 1.8-.9 2.3 0l2.8 5.2 2-3.2c.5-.8 1.7-.8 2.2 0l5.2 10.3h-3.1l-3.2-6.3-1.9 3.1c-.5.8-1.7.8-2.2 0l-2.9-5.3-4.7 8.5H5.5z"/><path d="M18.2 7.4c2.4-2.1 5.6-2.4 7.8-1.5-.3 2.3-1.8 4.8-4.5 5.4-1.2.3-2.5-.2-3.3-1.1-.6-.8-.6-2.1 0-2.8z" opacity="0.82"/><text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="13.8" letter-spacing="0.02em">美团青山计划</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor"><text x="4" y="18.8" font-family="'Inter', sans-serif" font-weight="700" font-size="12.5" letter-spacing="-0.03em">dreame</text><text x="53" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14" letter-spacing="0.03em">追觅科技</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 92 28" height="23" fill="currentColor"><path d="M13.5 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S3.3 17.9 3.3 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/><path d="M26.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5h6.1c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/><path d="M46.5 7.9h9.8c4.6 0 7.6 1.9 7.6 5.1s-3 5.2-7.6 5.2h-6.4v4.6h-3.4V7.9zm3.4 2.6v5H56c2.7 0 4.4-.9 4.4-2.5s-1.7-2.5-4.4-2.5h-6.1z"/><path d="M77.2 7.5c6.2 0 10.2 2.6 10.2 6.5s-4 6.5-10.2 6.5S67 17.9 67 14s4-6.5 10.2-6.5zm0 2.7c-4.1 0-6.8 1.5-6.8 3.8s2.7 3.8 6.8 3.8 6.8-1.5 6.8-3.8-2.7-3.8-6.8-3.8z"/></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 80 28" height="24" fill="currentColor"><circle cx="14.5" cy="14" r="9.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.6 11.8c1-2.5 3.1-3.8 5.2-3.8 2.4 0 4.3 1.4 5 3.8-1.6-.9-3.2-1.2-5-1.2s-3.5.4-5.2 1.2z"/><circle cx="11.9" cy="14.4" r="1.2"/><circle cx="17.1" cy="14.4" r="1.2"/><path d="M12.6 17.5c1.1.9 2.7.9 3.8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><text x="29" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="15" letter-spacing="0.06em">豆包</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 100 28" height="24" fill="currentColor"><path d="M12.2 6C7.7 6 4 9 4 12.7c0 2.1 1.2 4 3.1 5.2l-.8 2.4 2.7-1.4c1 .3 2.1.5 3.2.5.4 0 .7 0 1.1-.1-.2-.6-.3-1.3-.3-2 0-3.5 3.3-6.3 7.4-6.3.4 0 .8 0 1.2.1C20.9 8.1 17 6 12.2 6zm-2.8 5.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm5.5 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/><path d="M20.6 12.2c-3.5 0-6.4 2.3-6.4 5.2s2.9 5.2 6.4 5.2c.8 0 1.6-.1 2.4-.4l2.1 1.1-.6-1.9c1.5-1 2.5-2.4 2.5-4 0-2.9-2.9-5.2-6.4-5.2zm-2.1 4.4a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.2 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9z"/><text x="33" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">微信派</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 104 28" height="24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="6.4"/><circle cx="21.5" cy="14" r="6.4"/><circle cx="31" cy="14" r="6.4"/><circle cx="40.5" cy="14" r="6.4"/></g><text x="54" y="19.3" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.8" letter-spacing="0.08em">奥迪</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 112 28" height="24" fill="currentColor"><path d="M13 4.8h2v18.4h-2V4.8zm-5.6 1.6c1.9 1 3.3 2.5 4.2 4.6v9.8c-1.8-1.5-3.4-4-4.2-7.5V6.4zm13.2 0v6.9c-.8 3.5-2.4 6-4.2 7.5V11c.9-2.1 2.3-3.6 4.2-4.6z"/><text x="28" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">一汽红旗</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 96 28" height="24" fill="currentColor"><path d="M8.6 19.8c-2.5 1-4.8.4-5.2-1.4-.4-1.5.4-4.1 2.4-7.1-.7 2.5-.6 4.5.9 5.2 1.2.6 3.1.3 5.5-.4L36.5 9.4 12.1 18.6c-1.2.4-2.4.8-3.5 1.2z"/><text x="41" y="19.6" font-family="'Inter', sans-serif" font-weight="800" font-style="italic" font-size="16" letter-spacing="0.04em">NIKE</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 114 28" height="24" fill="currentColor"><polygon points="5,7.2 8.4,6 8.4,21.4 5,20.2"/><polygon points="10.4,12.2 13.8,11 13.8,20 10.4,21.2"/><polygon points="15.8,9.6 19.2,10.8 19.2,21.2 15.8,20"/><polygon points="21.2,5.8 24.6,7 24.6,22.2 21.2,21"/><text x="31" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">字节跳动</text></svg></div>
+              <div class="brand-item"><svg class="brand-svg" viewBox="0 0 116 28" height="24" fill="currentColor"><path d="M5.2 19.2c0-5.4 2.4-10.2 5.4-10.2 1.8 0 3 1.4 3.4 3.4 1.1-2.2 2.7-3.4 4.6-3.4 3 0 5.2 4.6 5.2 10.2h-2.9c0-4.2-1.2-7.4-2.7-7.4-1.3 0-2.5 1.8-3 4.5l-.4 2.9h-2.7l-.4-2.9c-.4-2.7-1.2-4.5-2.2-4.5-1.3 0-2.2 3.2-2.2 7.4H5.2z"/><circle cx="24.5" cy="8.4" r="1.6"/><text x="32" y="19.2" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.04em">美的集团</text></svg></div>
             </div>
           </div>
         </div>
@@ -408,16 +236,69 @@
     </main>
   </div>
 
-  <!-- Subtle Modal Sheet for Nav / Login / Contact Interactions -->
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <div class="modal-eyebrow" id="modalEyebrow">IF CREATIVE</div>
-      <h2 class="modal-title" id="modalTitle">Welcome to IF Creative</h2>
-      <p class="modal-desc" id="modalDesc">
-        IF Creative connects visual artistry, AIGC workflows, and creative technology for leading global brands.
-      </p>
-      <div class="modal-body" id="modalBody"></div>
+  <!-- ======================================================================
+       THEATRICAL CRIMSON SILK CURTAIN TRANSITION VEIL
+       ====================================================================== -->
+  <div class="curtain-transition" id="curtainTransition" aria-hidden="true">
+    <div class="tr-panel tr-panel-left" id="trPanelLeft"></div>
+    <div class="tr-panel tr-panel-right" id="trPanelRight"></div>
+    <div class="tr-crest" id="trCrest">
+      <div class="tr-crest-eyebrow">EXHIBITION ARCHIVE</div>
+      <div class="tr-crest-title">IF Creative.</div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 2: PURE-WHITE TEXTURED PLASTER MUSEUM EXHIBITION GALLERY WALL
+       ====================================================================== -->
+  <section class="gallery-view" id="galleryView" aria-label="IF Creative Brand Exhibition Gallery" aria-hidden="true">
+    <!-- Procedural Venetian Lime-Plaster Wall Texture + Soft Gallery Track Spotlights -->
+    <canvas class="plaster-canvas" id="plasterCanvas" aria-hidden="true"></canvas>
+    <div class="gallery-spotlights" aria-hidden="true"></div>
+
+    <!-- Left & Right Vintage Dark-Crimson Satin Curtains (Real-time Billowing Silk Canvas) -->
+    <canvas class="satin-curtain satin-curtain-left" id="curtainLeftCanvas" aria-hidden="true"></canvas>
+    <canvas class="satin-curtain satin-curtain-right" id="curtainRightCanvas" aria-hidden="true"></canvas>
+
+    <!-- Scrollable Curated Exhibition Stage -->
+    <div class="gallery-scroll" id="galleryScroll">
+      <div class="gallery-topbar">
+        <button type="button" class="gallery-back-btn" id="btnBackHero" aria-label="Return to IF Creative AirDrop Hero">
+          <span class="back-arrow">←</span>
+          <span>Return</span>
+        </button>
+      </div>
+      <header class="gallery-intro">
+        <span class="gallery-eyebrow">IF CREATIVE · ARCHIVAL EXHIBITION</span>
+        <h2 class="gallery-heading">Selected Brand Works</h2>
+      </header>
+
+      <!-- Asymmetric Waterfall Masonry Gallery of Varied Museum Frames -->
+      <div class="masonry-wall" id="masonryWall"></div>
+
+      <footer class="gallery-colophon">
+        <span>IF CREATIVE GALLERY</span>
+        <span class="colophon-dot">·</span>
+        <span>13 CURATED EXHIBITS</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Museum Artwork Inspection Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close artwork view">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous artwork">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next artwork">›</button>
+    <div class="lb-stage">
+      <div class="lb-frame-wrap" id="lbFrameWrap">
+        <img id="lbImage" src="" alt="" />
+      </div>
+      <div class="lb-meta">
+        <div class="lb-brand" id="lbBrand"></div>
+        <h3 class="lb-title" id="lbTitle"></h3>
+        <p class="lb-desc" id="lbDesc"></p>
+        <div class="lb-tags" id="lbTags"></div>
+      </div>
     </div>
   </div>
 
