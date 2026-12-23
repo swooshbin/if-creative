@@ -55,6 +55,11 @@
   const spPrev = document.getElementById('spPrev');
   const spNext = document.getElementById('spNext');
   const galleryCountLabel = document.getElementById('galleryCountLabel');
+  const gallerySearchInput = document.getElementById('gallerySearchInput');
+  const gallerySearchClear = document.getElementById('gallerySearchClear');
+  const galleryEmptyState = document.getElementById('galleryEmptyState');
+  const galleryEmptyText = document.getElementById('galleryEmptyText');
+  const galleryEmptyReset = document.getElementById('galleryEmptyReset');
 
   // Blank Frame Editor & Cover Uploader Modal DOM
   const editorModal = document.getElementById('editorModal');
@@ -465,13 +470,41 @@
     toastTimer = setTimeout(() => galleryToast.classList.remove('is-visible'), 2800);
   }
 
-  function updateGalleryCounter() {
+  let searchQuery = '';
+
+  function matchesSearch(item, q) {
+    if (!q) return true;
+    const f = FRAMES[item.frameKey] || FRAMES.obsidianMat;
+    const filled = isExhibitFilled(item);
+    const slotNum = String(item.slotNumber || (item.id + 1)).padStart(2, '0');
+    const haystack = [
+      item.title,
+      item.subtitle,
+      item.category,
+      item.date,
+      item.desc,
+      (item.tags || []).join(' '),
+      f.craft,
+      `slot ${slotNum}`,
+      `#${slotNum}`,
+      filled ? '' : '空白 可编辑 上传 封面 empty blank'
+    ].join(' ').toLowerCase();
+    return q.split(/\s+/).every((tok) => haystack.includes(tok));
+  }
+
+  function updateGalleryCounter(matchCount = null) {
     if (!galleryCountLabel) return;
+    const q = searchQuery.trim();
+    if (q) {
+      const n = matchCount !== null ? matchCount : EXHIBITS.filter((e) => matchesSearch(e, q.toLowerCase())).length;
+      galleryCountLabel.textContent = `匹配 ${n} 个画框`;
+      return;
+    }
     const filledCount = EXHIBITS.filter(isExhibitFilled).length;
     const blankCount = EXHIBITS.length - filledCount;
     galleryCountLabel.textContent = blankCount > 0
-      ? `Curated Archive · ${filledCount} Works + ${blankCount} Editable Frames`
-      : `Curated Archive · ${filledCount} Works`;
+      ? `${filledCount} Works + ${blankCount} Editable`
+      : `${filledCount} Works`;
   }
 
   // =========================================================================
@@ -726,16 +759,48 @@
   }
 
   // =========================================================================
-  // Dynamic Outer Renaissance Fresco Motes
+  // Playful Cyclic Motion for "School of Athens × IF Creative" Fresco Border:
+  // - Sweeping golden cathedral sunlight shafts
+  // - Top-left cherub's smartphone playful signal ripples & twinkling stars
+  // - Bottom-right philosopher's laptop screen glow & rising golden sparks
+  // - Bottom-left carved "IF CREATIVE" stone plaque periodic golden glint
+  // - Drifting warm Renaissance dust motes & tiny 4-point star sparkles
   // =========================================================================
-  const frescoMotes = Array.from({ length: 48 }, (_, i) => ({
-    x: (i * 0.073 + 0.11) % 1,
-    y: (i * 0.137 + 0.05) % 1,
-    vx: ((i % 7) - 3) * 0.000045 + 0.00003,
-    vy: -0.00004 - (i % 5) * 0.000018,
-    r: 1.0 + (i % 4) * 0.65,
-    phase: i * 1.13
+  const frescoMotes = Array.from({ length: 46 }, (_, i) => ({
+    x: (i * 0.073 + 0.09) % 1,
+    y: (i * 0.137 + 0.04) % 1,
+    vx: ((i % 7) - 3) * 0.000042 + 0.000028,
+    vy: -0.000045 - (i % 5) * 0.000018,
+    r: 1.1 + (i % 4) * 0.65,
+    phase: i * 1.13,
+    isStar: i % 6 === 0
   }));
+
+  const laptopSparks = Array.from({ length: 9 }, (_, i) => ({
+    phase: i / 9,
+    driftX: ((i % 5) - 2) * 14,
+    speed: 0.24 + (i % 3) * 0.06,
+    size: 1.5 + (i % 3) * 0.75
+  }));
+
+  function drawFourPointStar(ctx, x, y, r, rot, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rad = i % 2 === 0 ? r : r * 0.28;
+      const a = (i * Math.PI) / 4;
+      const px = Math.cos(a) * rad;
+      const py = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 
   function renderFrescoMotes(now) {
     const w = window.innerWidth, h = window.innerHeight;
@@ -744,18 +809,117 @@
     }
     const ctx = frescoMotesCanvas.getContext('2d');
     ctx.clearRect(0, 0, w, h);
+    const t = now * 0.001;
+
+    // 1. Two slow sweeping golden Renaissance cathedral light shafts
+    ctx.save();
+    for (let b = 0; b < 2; b++) {
+      const cycle = ((t * (b === 0 ? 0.075 : 0.055) + b * 0.48) % 1.4) - 0.2;
+      const bx = cycle * w;
+      const bw = w * (b === 0 ? 0.24 : 0.18);
+      const grad = ctx.createLinearGradient(bx - bw, 0, bx + bw, h * 0.9);
+      grad.addColorStop(0, 'rgba(255, 232, 178, 0)');
+      grad.addColorStop(0.5, `rgba(255, 234, 182, ${b === 0 ? 0.13 : 0.09})`);
+      grad.addColorStop(1, 'rgba(255, 232, 178, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(bx - bw * 0.5, 0);
+      ctx.lineTo(bx + bw * 0.5, 0);
+      ctx.lineTo(bx + bw * 0.15, h);
+      ctx.lineTo(bx - bw * 0.85, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Top-Left Cherub's Smartphone Playful AirDrop Signal Ripples & Twinkle
+    const cherubX = w * 0.064;
+    const cherubY = h * 0.105;
+    const cherubGlow = 0.45 + 0.55 * Math.sin(t * 2.4);
+    const cg = ctx.createRadialGradient(cherubX, cherubY, 0, cherubX, cherubY, 34);
+    cg.addColorStop(0, `rgba(255, 248, 224, ${(0.52 * cherubGlow).toFixed(3)})`);
+    cg.addColorStop(0.5, `rgba(255, 220, 145, ${(0.22 * cherubGlow).toFixed(3)})`);
+    cg.addColorStop(1, 'rgba(255, 220, 145, 0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(cherubX, cherubY, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let ring = 0; ring < 2; ring++) {
+      const rp = (t * 0.42 + ring * 0.5) % 1;
+      const rad = 10 + rp * 54;
+      const alpha = Math.sin(rp * Math.PI) * 0.55;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 240, 198, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.8, 2.0 * (1 - rp));
+      ctx.beginPath();
+      ctx.arc(cherubX, cherubY, rad, -Math.PI * 0.72, Math.PI * 0.25);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawFourPointStar(
+      ctx,
+      cherubX + 18 + Math.sin(t * 1.9) * 4,
+      cherubY - 14 + Math.cos(t * 2.1) * 3,
+      5.5 * (0.65 + 0.35 * Math.sin(t * 3.6)),
+      t * 0.9,
+      `rgba(255, 246, 212, ${(0.78 * cherubGlow).toFixed(3)})`
+    );
+
+    // 3. Bottom-Right Philosopher's Glowing Laptop Aura & Rising Creative Sparks
+    const lapX = w * 0.946;
+    const lapY = h * 0.725;
+    const lapPulse = 0.55 + 0.45 * Math.sin(t * 2.1 + 1.2);
+    const lg = ctx.createRadialGradient(lapX, lapY, 0, lapX, lapY, 46);
+    lg.addColorStop(0, `rgba(218, 240, 255, ${(0.44 * lapPulse).toFixed(3)})`);
+    lg.addColorStop(0.45, `rgba(255, 224, 154, ${(0.22 * lapPulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(255, 224, 154, 0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.arc(lapX, lapY, 46, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (const sp of laptopSparks) {
+      const p = (t * sp.speed + sp.phase) % 1;
+      const sx = lapX + Math.sin(p * Math.PI * 2 + sp.phase * 8) * 14 + sp.driftX * p;
+      const sy = lapY - p * h * 0.22;
+      const a = Math.sin(p * Math.PI) * 0.82;
+      drawFourPointStar(ctx, sx, sy, sp.size * (1.2 - p * 0.4), t * 1.1 + sp.phase * 6, `rgba(255, 238, 186, ${a.toFixed(3)})`);
+    }
+
+    // 4. Bottom-Left Carved "IF CREATIVE" Stone Plaque Periodic Sunlight Shimmer
+    const plaqueCycle = (t * 0.24) % 1;
+    if (plaqueCycle < 0.42) {
+      const pp = plaqueCycle / 0.42;
+      const px = w * (0.005 + pp * 0.14);
+      const py = h * 0.935;
+      const pa = Math.sin(pp * Math.PI) * 0.36;
+      const pg = ctx.createRadialGradient(px, py, 0, px, py, 48);
+      pg.addColorStop(0, `rgba(255, 240, 192, ${pa.toFixed(3)})`);
+      pg.addColorStop(1, 'rgba(255, 240, 192, 0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(px, py, 48, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 5. Floating Warm Renaissance Dust Motes & Occasional Twinkling 4-Point Stars
     for (const m of frescoMotes) {
       m.x = (m.x + m.vx + 1) % 1;
       m.y = (m.y + m.vy + 1) % 1;
-      const pulse = 0.45 + 0.55 * Math.sin(now * 0.002 + m.phase);
+      const pulse = 0.42 + 0.58 * Math.sin(now * 0.0022 + m.phase);
       const px = m.x * w, py = m.y * h;
-      const grad = ctx.createRadialGradient(px, py, 0, px, py, m.r * 3.2);
-      grad.addColorStop(0, `rgba(255, 224, 152, ${(0.82 * pulse).toFixed(3)})`);
-      grad.addColorStop(1, 'rgba(255, 210, 120, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(px, py, m.r * 3.2, 0, Math.PI * 2);
-      ctx.fill();
+      if (m.isStar) {
+        drawFourPointStar(ctx, px, py, m.r * 2.5, t * 0.5 + m.phase, `rgba(255, 238, 186, ${(0.76 * pulse).toFixed(3)})`);
+      } else {
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, m.r * 3.1);
+        grad.addColorStop(0, `rgba(255, 230, 165, ${(0.80 * pulse).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 215, 130, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, py, m.r * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 
@@ -1034,6 +1198,12 @@
     state.view = 'transitioning';
     closeEditorModal();
     closeSpotlight(true);
+    if (searchQuery) {
+      searchQuery = '';
+      if (gallerySearchInput) gallerySearchInput.value = '';
+      if (gallerySearchClear) gallerySearchClear.hidden = true;
+      buildSalonWall(false);
+    }
     playPortalChord();
 
     portalVeil.classList.add('is-active');
@@ -1110,7 +1280,7 @@
     renderExhibitButtonContent(entry.btn, item);
   }
 
-  function buildSalonWall() {
+  function buildSalonWall(instantReveal = false) {
     salonWall.innerHTML = '';
     pieceElsById.clear();
 
@@ -1121,10 +1291,24 @@
       return c;
     });
 
-    EXHIBITS.forEach((item) => {
+    const q = searchQuery.trim().toLowerCase();
+    const list = q ? EXHIBITS.filter((item) => matchesSearch(item, q)) : EXHIBITS;
+
+    if (galleryEmptyState) {
+      const isEmpty = list.length === 0;
+      galleryEmptyState.hidden = !isEmpty;
+      if (isEmpty && galleryEmptyText) {
+        galleryEmptyText.textContent = `未找到与「${searchQuery.trim()}」匹配的画框作品`;
+      }
+    }
+
+    // When filtering down to a few matches, center them cleanly inside the inner arch columns (1 & 2) first!
+    const colOrderForFilter = list.length <= 2 ? [1, 2] : [1, 2, 0, 3];
+
+    list.forEach((item, idx) => {
       const fig = document.createElement('figure');
-      fig.className = `salon-piece ${item.sizeClass || ''}`.trim();
-      fig.dataset.order = String(item.order);
+      fig.className = `salon-piece ${item.sizeClass || ''}${instantReveal ? ' is-revealed' : ''}`.trim();
+      fig.dataset.order = String(q ? idx : item.order);
       fig.dataset.id = String(item.id);
 
       const btn = document.createElement('button');
@@ -1146,11 +1330,50 @@
       });
 
       fig.appendChild(btn);
-      cols[item.col].appendChild(fig);
+      const targetCol = q ? colOrderForFilter[idx % colOrderForFilter.length] : item.col;
+      cols[targetCol].appendChild(fig);
       pieceElsById.set(item.id, { fig, btn });
     });
 
-    updateGalleryCounter();
+    updateGalleryCounter(list.length);
+  }
+
+  function applyGallerySearch(val) {
+    searchQuery = val || '';
+    if (gallerySearchClear) gallerySearchClear.hidden = searchQuery.trim().length === 0;
+    buildSalonWall(true);
+    galleryScroll.scrollTop = 0;
+  }
+
+  if (gallerySearchInput) {
+    gallerySearchInput.addEventListener('input', (e) => applyGallerySearch(e.target.value));
+    gallerySearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        if (searchQuery) {
+          gallerySearchInput.value = '';
+          applyGallerySearch('');
+        } else {
+          gallerySearchInput.blur();
+        }
+      }
+    });
+  }
+
+  if (gallerySearchClear) {
+    gallerySearchClear.addEventListener('click', () => {
+      gallerySearchInput.value = '';
+      applyGallerySearch('');
+      gallerySearchInput.focus();
+    });
+  }
+
+  if (galleryEmptyReset) {
+    galleryEmptyReset.addEventListener('click', () => {
+      gallerySearchInput.value = '';
+      applyGallerySearch('');
+      gallerySearchInput.focus();
+    });
   }
 
   function staggerRevealSalonPieces() {
@@ -1171,7 +1394,8 @@
   };
 
   function getFilledExhibits() {
-    return EXHIBITS.filter(isExhibitFilled);
+    const q = searchQuery.trim().toLowerCase();
+    return EXHIBITS.filter((item) => isExhibitFilled(item) && (!q || matchesSearch(item, q)));
   }
 
   function populateSpotlight(id, animateFlip = false, sourceBtn = null) {
@@ -1560,8 +1784,21 @@
       if (e.key === 'Escape') closeSpotlight(false);
       else if (e.key === 'ArrowLeft') stepSpotlight(-1);
       else if (e.key === 'ArrowRight') stepSpotlight(1);
-    } else if (e.key === 'Escape' && state.view === 'gallery') {
-      returnToHero();
+      return;
+    }
+    if (state.view === 'gallery') {
+      const isTyping = document.activeElement === gallerySearchInput;
+      if (e.key === '/' && !isTyping) {
+        e.preventDefault();
+        if (gallerySearchInput) gallerySearchInput.focus();
+      } else if (e.key === 'Escape' && !isTyping) {
+        if (searchQuery) {
+          if (gallerySearchInput) gallerySearchInput.value = '';
+          applyGallerySearch('');
+        } else {
+          returnToHero();
+        }
+      }
     }
   });
 
@@ -1636,13 +1873,15 @@
 
   function tick(now) {
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Dynamic living Renaissance fresco motion
-      const bgPanX = Math.sin(now * 0.0003) * 32 - state.mouseNX * 18;
-      const bgPanY = Math.cos(now * 0.00024) * 22 - state.mouseNY * 14;
-      const bgScale = 1.09 + Math.sin(now * 0.00038) * 0.036;
-      const bgWarmth = 0.96 + Math.sin(now * 0.00052) * 0.08;
-      frescoMotionBg.style.transform = `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
-      frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.06)`;
+      // 1. Playful buoyant cyclic figure-8 fresco float (keeps cherub, full IF CREATIVE plaque & laptop visible!)
+      const ft = now * 0.001;
+      const bgPanX = Math.sin(ft * 0.44) * 8.5 - state.mouseNX * 6.5;
+      const bgPanY = Math.sin(ft * 0.88) * 5.0 - state.mouseNY * 5.0;
+      const bgScale = 1.016 + Math.sin(ft * 0.56) * 0.012;
+      const bgRot = Math.sin(ft * 0.36) * 0.32;
+      const bgWarmth = 0.99 + Math.sin(ft * 0.72) * 0.055;
+      frescoMotionBg.style.transform = `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
+      frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.04)`;
       renderFrescoMotes(now);
 
       // 2. Micro-scale "IF CREATIVE" mouse decode trail inside white card

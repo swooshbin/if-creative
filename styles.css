@@ -56,7 +56,7 @@ body {
 
 .fresco-motion-bg {
   position: absolute;
-  inset: -10%;
+  inset: -1.6%;
   background-image: url('./assets/fresco-bg.jpg');
   background-size: cover;
   background-position: center;
@@ -70,7 +70,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(18, 10, 6, 0.05) 35%, rgba(14, 7, 4, 0.34) 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(18, 12, 6, 0.02) 45%, rgba(18, 10, 4, 0.22) 100%);
 }
 
 .fresco-motes-canvas {
@@ -593,10 +593,136 @@ body {
   max-width: 1580px;
   margin: 0 auto 24px;
   padding: 0 clamp(148px, 14.5vw, 230px);
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(180px, 310px) auto;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+/* Minimalist Apple-Style Gallery Search Capsule */
+.gallery-search {
+  position: relative;
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #f6f5f3;
+  border: 1px solid rgba(25, 22, 18, 0.11);
+  padding: 0 12px;
+  gap: 8px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.gallery-search:hover {
+  background: #f1efec;
+  border-color: rgba(25, 22, 18, 0.20);
+}
+
+.gallery-search:focus-within {
+  background: #ffffff;
+  border-color: rgba(25, 22, 18, 0.42);
+  box-shadow: 0 4px 16px rgba(18, 15, 12, 0.07), 0 0 0 3px rgba(25, 22, 18, 0.06);
+}
+
+.gallery-search-icon {
+  flex-shrink: 0;
+  color: #86868b;
+  transition: color 0.2s ease;
+}
+
+.gallery-search:focus-within .gallery-search-icon {
+  color: #1d1d1f;
+}
+
+.gallery-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-apple);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #1d1d1f;
+  letter-spacing: -0.005em;
+}
+
+.gallery-search-input::placeholder {
+  color: #9a948c;
+}
+
+.gallery-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gallery-search-clear {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(25, 22, 18, 0.12);
+  color: #2c2825;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.gallery-search-clear[hidden] {
+  display: none;
+}
+
+.gallery-search-clear:hover {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+/* Understated Museum Search Empty State */
+.gallery-empty-state {
+  max-width: 440px;
+  margin: 12vh auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.gallery-empty-state[hidden] {
+  display: none;
+}
+
+.gallery-empty-title {
+  font-family: var(--font-apple);
+  font-size: 15px;
+  color: #6e6e73;
+}
+
+.gallery-empty-reset {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 22, 18, 0.16);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: var(--font-apple);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-empty-reset:hover {
+  background: #1d1d1f;
+  color: #ffffff;
+  border-color: #1d1d1f;
 }
 
 .gallery-back-btn {
@@ -1542,6 +1668,15 @@ body {
   }
   .salon-col-outer { padding-top: 0; }
   .gallery-scroll { padding: 18px clamp(74px, 11vw, 130px) 72px; }
+  .gallery-topbar {
+    padding: 0 clamp(32px, 5vw, 90px);
+    grid-template-columns: auto 1fr;
+    row-gap: 10px;
+  }
+  .gallery-title-mini {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 820px) {
