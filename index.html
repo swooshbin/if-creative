@@ -168,7 +168,7 @@
         <div class="gallery-title-mini">
           <span class="mini-eyebrow">IF CREATIVE</span>
           <span class="mini-sep">·</span>
-          <span class="mini-sub">Curated Visual Archive · 24 Works</span>
+          <span class="mini-sub" id="galleryCountLabel">Curated Visual Archive · 34 Frames</span>
         </div>
       </header>
 
@@ -224,10 +224,113 @@
           </dl>
 
           <div class="apple-tags" id="spTags"></div>
-          <div class="apple-hint" id="spHint">移开指针返回展墙 · 点击可固定并切换浏览</div>
+          <div class="apple-actions-row">
+            <button type="button" class="apple-edit-btn" id="spEditBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>编辑项目</span>
+            </button>
+            <div class="apple-hint" id="spHint">使用 ← / → 切换 · 点击空白处关闭</div>
+          </div>
         </aside>
       </div>
     </div>
+
+    <!-- ====================================================================
+         APPLE-STYLE BLANK FRAME EDITOR & COVER UPLOADER MODAL
+         ==================================================================== -->
+    <div class="editor-modal" id="editorModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="edHeading">
+      <div class="ed-backdrop" id="edBackdrop"></div>
+      <div class="ed-sheet" id="edSheet">
+        <header class="ed-header">
+          <div>
+            <div class="ed-eyebrow" id="edEyebrow">CURATION SLOT</div>
+            <h2 class="ed-heading" id="edHeading">编辑画框作品</h2>
+          </div>
+          <button type="button" class="ed-close" id="edClose" aria-label="关闭编辑面板">×</button>
+        </header>
+
+        <form class="ed-body" id="edForm">
+          <!-- Left Column: Live Framed Cover Upload & Drag-Drop Zone -->
+          <div class="ed-preview-col">
+            <div class="ed-dropzone" id="edDropzone" tabindex="0" role="button" aria-label="点击或拖拽上传画框封面图片">
+              <div class="ed-preview-frame" id="edPreviewFrame">
+                <div class="ed-preview-aperture" id="edPreviewAperture">
+                  <img id="edPreviewImg" src="" alt="" hidden />
+                  <div class="ed-preview-empty" id="edPreviewEmpty">
+                    <span class="ed-plus-icon">+</span>
+                    <span class="ed-upload-title">上传画框封面</span>
+                    <span class="ed-upload-sub">点击选择或拖拽 JPG / PNG / WebP</span>
+                  </div>
+                </div>
+                <img class="ed-preview-overlay" id="edPreviewOverlay" src="" alt="" aria-hidden="true" />
+              </div>
+              <input type="file" id="edFileInput" accept="image/*" hidden />
+            </div>
+
+            <div class="ed-upload-tools">
+              <button type="button" class="ed-btn-ghost" id="edPickBtn">选择本地封面</button>
+              <button type="button" class="ed-btn-ghost" id="edClearCoverBtn" hidden>移除封面</button>
+            </div>
+
+            <label class="ed-field ed-field-compact">
+              <span class="ed-label">或粘贴图片链接（可选）</span>
+              <input type="url" class="ed-input" id="edCoverUrl" placeholder="https://..." autocomplete="off" />
+            </label>
+          </div>
+
+          <!-- Right Column: Apple-Style Project Metadata Fields -->
+          <div class="ed-fields-col">
+            <label class="ed-field">
+              <span class="ed-label">项目名称 <em>*</em></span>
+              <input type="text" class="ed-input" id="edTitle" placeholder="例如：Nike 未来跑鞋视觉大片" maxlength="48" required />
+            </label>
+
+            <div class="ed-grid-2">
+              <label class="ed-field">
+                <span class="ed-label">英文副标题</span>
+                <input type="text" class="ed-input" id="edSubtitle" placeholder="例如：Future Velocity Campaign" maxlength="54" />
+              </label>
+              <label class="ed-field">
+                <span class="ed-label">项目时间</span>
+                <input type="text" class="ed-input" id="edDate" placeholder="例如：2026 年 12 月" maxlength="24" />
+              </label>
+            </div>
+
+            <div class="ed-grid-2">
+              <label class="ed-field">
+                <span class="ed-label">视觉类目</span>
+                <input type="text" class="ed-input" id="edCategory" placeholder="例如：品牌视觉 / AIGC" maxlength="24" />
+              </label>
+              <label class="ed-field">
+                <span class="ed-label">画框工艺</span>
+                <select class="ed-input ed-select" id="edFrameKey"></select>
+              </label>
+            </div>
+
+            <label class="ed-field">
+              <span class="ed-label">项目简介</span>
+              <textarea class="ed-input ed-textarea" id="edDesc" rows="3" placeholder="简述该项目的创意概念、视觉风格与制作工艺..." maxlength="240"></textarea>
+            </label>
+
+            <label class="ed-field">
+              <span class="ed-label">标签（以逗号或顿号分隔）</span>
+              <input type="text" class="ed-input" id="edTags" placeholder="例如：AIGC, 品牌全案, 3D 视觉" maxlength="80" />
+            </label>
+
+            <div class="ed-footer">
+              <button type="button" class="ed-btn-danger" id="edResetSlotBtn" hidden>清空恢复空白</button>
+              <div class="ed-footer-right">
+                <button type="button" class="ed-btn-secondary" id="edCancelBtn">取消</button>
+                <button type="submit" class="ed-btn-primary" id="edSaveBtn">保存并上墙</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Subtle Editorial Toast -->
+    <div class="gallery-toast" id="galleryToast" role="status" aria-live="polite"></div>
   </section>
 
   <script src="./app.js"></script>

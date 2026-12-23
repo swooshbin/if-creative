@@ -33,7 +33,7 @@
   const salonWall = document.getElementById('salonWall');
   const btnBackHero = document.getElementById('btnBackHero');
 
-  // Hover Close-Up Spotlight & Apple Editorial Panel DOM
+  // Click Close-Up Spotlight & Apple Editorial Panel DOM
   const hoverSpotlight = document.getElementById('hoverSpotlight');
   const spBackdrop = document.getElementById('spBackdrop');
   const spStage = document.getElementById('spStage');
@@ -50,9 +50,39 @@
   const spCraft = document.getElementById('spCraft');
   const spTags = document.getElementById('spTags');
   const spHint = document.getElementById('spHint');
+  const spEditBtn = document.getElementById('spEditBtn');
   const spClose = document.getElementById('spClose');
   const spPrev = document.getElementById('spPrev');
   const spNext = document.getElementById('spNext');
+  const galleryCountLabel = document.getElementById('galleryCountLabel');
+
+  // Blank Frame Editor & Cover Uploader Modal DOM
+  const editorModal = document.getElementById('editorModal');
+  const edBackdrop = document.getElementById('edBackdrop');
+  const edEyebrow = document.getElementById('edEyebrow');
+  const edHeading = document.getElementById('edHeading');
+  const edClose = document.getElementById('edClose');
+  const edForm = document.getElementById('edForm');
+  const edDropzone = document.getElementById('edDropzone');
+  const edPreviewFrame = document.getElementById('edPreviewFrame');
+  const edPreviewAperture = document.getElementById('edPreviewAperture');
+  const edPreviewImg = document.getElementById('edPreviewImg');
+  const edPreviewEmpty = document.getElementById('edPreviewEmpty');
+  const edPreviewOverlay = document.getElementById('edPreviewOverlay');
+  const edFileInput = document.getElementById('edFileInput');
+  const edPickBtn = document.getElementById('edPickBtn');
+  const edClearCoverBtn = document.getElementById('edClearCoverBtn');
+  const edCoverUrl = document.getElementById('edCoverUrl');
+  const edTitle = document.getElementById('edTitle');
+  const edSubtitle = document.getElementById('edSubtitle');
+  const edDate = document.getElementById('edDate');
+  const edCategory = document.getElementById('edCategory');
+  const edFrameKey = document.getElementById('edFrameKey');
+  const edDesc = document.getElementById('edDesc');
+  const edTags = document.getElementById('edTags');
+  const edResetSlotBtn = document.getElementById('edResetSlotBtn');
+  const edCancelBtn = document.getElementById('edCancelBtn');
+  const galleryToast = document.getElementById('galleryToast');
 
   const ORB_SPECS = [
     { id: 0, arcX: 0.398, arcY: 0.256, sizeRatio: 0.054, minPx: 42, maxPx: 80,  phase: 0.0, amp: 4.5 },
@@ -281,8 +311,168 @@
       cover: './assets/gallery/bin-15.jpg',
       tags: ['流体模拟', '玻璃质感', '极简白底'],
       desc: '晶莹釉面球体内封存着冰川蓝流体波纹，在极简留白画布中央释放出清冽、通透的当代数字雕塑气息。'
+    },
+
+    // --- 10 ADDITIONAL BLANK EDITABLE MUSEUM FRAMES (Slots 25 - 34) ---
+    // Distributed 2 / 3 / 3 / 2 across Cols 0..3 to balance outer column stagger cleanly!
+    {
+      id: 24, col: 0, order: 18, frameKey: 'flutedGold', sizeClass: '', isBlankDefault: true, slotNumber: 25,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 25, col: 1, order: 19, frameKey: 'obsidianMat', sizeClass: '', isBlankDefault: true, slotNumber: 26,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 26, col: 2, order: 19, frameKey: 'beadedBrass', sizeClass: '', isBlankDefault: true, slotNumber: 27,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 27, col: 3, order: 18, frameKey: 'walnutWide', sizeClass: '', isBlankDefault: true, slotNumber: 28,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 28, col: 0, order: 20, frameKey: 'oakMatSq', sizeClass: 'is-compact', isBlankDefault: true, slotNumber: 29,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 29, col: 1, order: 21, frameKey: 'brassLand', sizeClass: '', isBlankDefault: true, slotNumber: 30,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 30, col: 2, order: 21, frameKey: 'oakSlimLand', sizeClass: '', isBlankDefault: true, slotNumber: 31,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 31, col: 3, order: 20, frameKey: 'bronzeStepSq', sizeClass: 'is-compact', isBlankDefault: true, slotNumber: 32,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 32, col: 1, order: 22, frameKey: 'ivoryCove', sizeClass: '', isBlankDefault: true, slotNumber: 33,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
+    },
+    {
+      id: 33, col: 2, order: 22, frameKey: 'champagneMat', sizeClass: '', isBlankDefault: true, slotNumber: 34,
+      title: '', subtitle: '', date: '', category: '', cover: '', tags: [], desc: ''
     }
   ];
+
+  // Snapshot original defaults so any slot can be cleanly reset back to blank / original
+  const DEFAULT_EXHIBITS = EXHIBITS.map((item) => ({ ...item, tags: [...item.tags] }));
+  const customIds = new Set();
+
+  function isExhibitFilled(item) {
+    if (!item) return false;
+    return Boolean(item.cover || (item.title && item.title.trim().length > 0));
+  }
+
+  // =========================================================================
+  // INDEXEDDB PERSISTENCE FOR CUSTOM UPLOADED COVERS & PROJECT EDITS
+  // =========================================================================
+  const DB_NAME = 'if-creative-gallery-db';
+  const DB_STORE = 'exhibits';
+
+  function openExhibitDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) {
+          db.createObjectStore(DB_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function loadSavedOverrides() {
+    try {
+      const db = await openExhibitDB();
+      if (!db) return;
+      const rows = await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      for (const row of rows) {
+        const target = EXHIBITS.find((e) => e.id === row.id);
+        if (target) {
+          Object.assign(target, {
+            frameKey: FRAMES[row.frameKey] ? row.frameKey : target.frameKey,
+            title: row.title || '',
+            subtitle: row.subtitle || '',
+            date: row.date || '',
+            category: row.category || '',
+            cover: row.cover || '',
+            desc: row.desc || '',
+            tags: Array.isArray(row.tags) ? row.tags : []
+          });
+          customIds.add(target.id);
+          refreshExhibitNode(target.id);
+        }
+      }
+      updateGalleryCounter();
+    } catch (_) {}
+  }
+
+  async function saveExhibitOverride(item) {
+    customIds.add(item.id);
+    try {
+      const db = await openExhibitDB();
+      if (!db) return;
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put({
+          id: item.id,
+          frameKey: item.frameKey,
+          title: item.title,
+          subtitle: item.subtitle,
+          date: item.date,
+          category: item.category,
+          cover: item.cover,
+          desc: item.desc,
+          tags: item.tags
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  async function deleteExhibitOverride(id) {
+    customIds.delete(id);
+    try {
+      const db = await openExhibitDB();
+      if (!db) return;
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!galleryToast) return;
+    galleryToast.textContent = msg;
+    galleryToast.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => galleryToast.classList.remove('is-visible'), 2800);
+  }
+
+  function updateGalleryCounter() {
+    if (!galleryCountLabel) return;
+    const filledCount = EXHIBITS.filter(isExhibitFilled).length;
+    const blankCount = EXHIBITS.length - filledCount;
+    galleryCountLabel.textContent = blankCount > 0
+      ? `Curated Archive · ${filledCount} Works + ${blankCount} Editable Frames`
+      : `Curated Archive · ${filledCount} Works`;
+  }
 
   // =========================================================================
   // Subtle Web Audio API Harmonic Chime
@@ -842,6 +1032,7 @@
   function returnToHero() {
     if (state.view !== 'gallery') return;
     state.view = 'transitioning';
+    closeEditorModal();
     closeSpotlight(true);
     playPortalChord();
 
@@ -874,19 +1065,50 @@
   btnBackHero.addEventListener('click', returnToHero);
 
   // =========================================================================
-  // BUILD 4-COLUMN WIDE-SPACED 24-WORK SIMPLIFIED MUSEUM WATERFALL
+  // BUILD 4-COLUMN WIDE-SPACED 34-FRAME MUSEUM WATERFALL (24 Works + 10 Editable)
+  // Hover -> crisp subtle frame zoom feedback | Click -> Apple Spotlight OR Editor!
   // =========================================================================
   const pieceElsById = new Map();
-  let lastScrollAt = 0;
-  let hoverIntentTimer = null;
 
-  galleryScroll.addEventListener('scroll', () => {
-    lastScrollAt = performance.now();
-    if (hoverIntentTimer) {
-      clearTimeout(hoverIntentTimer);
-      hoverIntentTimer = null;
+  function renderExhibitButtonContent(btn, item) {
+    const f = FRAMES[item.frameKey] || FRAMES.obsidianMat;
+    const filled = isExhibitFilled(item);
+    btn.style.aspectRatio = `${f.w} / ${f.h}`;
+
+    if (filled) {
+      btn.setAttribute('aria-label', `${item.title || '未命名作品'}${item.date ? ' — ' + item.date : ''}`);
+      const safeTitle = (item.title || '未命名作品').replace(/"/g, '&quot;');
+      const coverMarkup = item.cover
+        ? `<img src="${item.cover}" alt="${safeTitle}" loading="${item.order < 8 ? 'eager' : 'lazy'}" decoding="async" />`
+        : `<div class="blank-canvas-cue"><span class="blank-slot-code">TEXT ONLY</span><span class="blank-slot-label">${safeTitle}</span></div>`;
+      btn.innerHTML = `
+        <div class="art-aperture${item.cover ? '' : ' is-empty'}" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
+          ${coverMarkup}
+        </div>
+        <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
+      `;
+    } else {
+      const slotCode = String(item.slotNumber || (item.id + 1)).padStart(2, '0');
+      btn.setAttribute('aria-label', `空白画框 #${slotCode} — 点击编辑并上传项目封面与内容`);
+      btn.innerHTML = `
+        <div class="art-aperture is-empty" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
+          <div class="blank-canvas-cue">
+            <span class="blank-plus-ring" aria-hidden="true">+</span>
+            <span class="blank-slot-code">SLOT ${slotCode}</span>
+            <span class="blank-slot-label">点击编辑 · 上传封面</span>
+          </div>
+        </div>
+        <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
+      `;
     }
-  }, { passive: true });
+  }
+
+  function refreshExhibitNode(id) {
+    const entry = pieceElsById.get(id);
+    const item = EXHIBITS.find((e) => e.id === id);
+    if (!entry || !item) return;
+    renderExhibitButtonContent(entry.btn, item);
+  }
 
   function buildSalonWall() {
     salonWall.innerHTML = '';
@@ -900,7 +1122,6 @@
     });
 
     EXHIBITS.forEach((item) => {
-      const f = FRAMES[item.frameKey];
       const fig = document.createElement('figure');
       fig.className = `salon-piece ${item.sizeClass || ''}`.trim();
       fig.dataset.order = String(item.order);
@@ -909,75 +1130,60 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ornate-frame-btn';
-      btn.style.aspectRatio = `${f.w} / ${f.h}`;
-      btn.setAttribute('aria-label', `${item.title} — ${item.date}`);
+      renderExhibitButtonContent(btn, item);
 
-      btn.innerHTML = `
-        <div class="art-aperture" style="left:${f.l}%;right:${f.r}%;top:${f.t}%;bottom:${f.b}%;">
-          <img src="${item.cover}" alt="${item.title}" loading="${item.order < 8 ? 'eager' : 'lazy'}" decoding="async" />
-        </div>
-        <img class="frame-png" src="${f.src}" alt="" aria-hidden="true" draggable="false" />
-      `;
-
-      // Hover triggers close-up magnification + dimmed backdrop + right Apple info panel!
-      btn.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'touch') return;
-        if (state.view !== 'gallery' || spState.open) return;
-        if (performance.now() - lastScrollAt < 180) return;
-        if (hoverIntentTimer) clearTimeout(hoverIntentTimer);
-        hoverIntentTimer = setTimeout(() => {
-          hoverIntentTimer = null;
-          if (state.view === 'gallery' && !spState.open && (performance.now() - lastScrollAt >= 150)) {
-            openSpotlight(item.id, btn, false, lastClientX, lastClientY);
-          }
-        }, 95);
-      });
-
-      btn.addEventListener('pointerleave', () => {
-        if (hoverIntentTimer) {
-          clearTimeout(hoverIntentTimer);
-          hoverIntentTimer = null;
-        }
-      });
-
-      // Clicking opens or pins inspection mode cleanly
+      // Click-only interaction:
+      // - Filled frame -> opens Apple Spotlight Close-Up & Project Details!
+      // - Blank frame  -> opens Project Editor & Cover Uploader Modal!
       btn.addEventListener('click', () => {
-        if (hoverIntentTimer) { clearTimeout(hoverIntentTimer); hoverIntentTimer = null; }
-        openSpotlight(item.id, btn, true, lastClientX, lastClientY);
+        if (state.view !== 'gallery') return;
+        const currentItem = EXHIBITS.find((e) => e.id === item.id);
+        if (isExhibitFilled(currentItem)) {
+          openSpotlight(currentItem.id, btn);
+        } else {
+          openEditorModal(currentItem.id);
+        }
       });
 
       fig.appendChild(btn);
       cols[item.col].appendChild(fig);
       pieceElsById.set(item.id, { fig, btn });
     });
+
+    updateGalleryCounter();
   }
 
   function staggerRevealSalonPieces() {
     const pieces = salonWall.querySelectorAll('.salon-piece');
     pieces.forEach((el) => {
       const ord = Number(el.dataset.order || 0);
-      setTimeout(() => el.classList.add('is-revealed'), 110 + Math.min(ord, 12) * 48);
+      setTimeout(() => el.classList.add('is-revealed'), 110 + Math.min(ord, 14) * 44);
     });
   }
 
   // =========================================================================
-  // APPLE-INSPIRED HOVER CLOSE-UP SPOTLIGHT ENGINE (Zero-Flicker FLIP Zoom)
+  // CLICK-ONLY APPLE SPOTLIGHT CLOSE-UP & EDITORIAL PROJECT PANEL
   // =========================================================================
   const spState = {
     open: false,
-    pinned: false,
-    activeIdx: 0,
-    sourceFig: null,
-    sourceRect: null,
-    openMouseX: 0,
-    openMouseY: 0,
-    openedAt: 0
+    activeId: 0,
+    sourceFig: null
   };
 
-  function populateSpotlight(idx, animateFlip = false, sourceBtn = null) {
-    spState.activeIdx = (idx + EXHIBITS.length) % EXHIBITS.length;
-    const item = EXHIBITS[spState.activeIdx];
-    const f = FRAMES[item.frameKey];
+  function getFilledExhibits() {
+    return EXHIBITS.filter(isExhibitFilled);
+  }
+
+  function populateSpotlight(id, animateFlip = false, sourceBtn = null) {
+    const filledList = getFilledExhibits();
+    if (!filledList.length) {
+      closeSpotlight(true);
+      return;
+    }
+    const item = filledList.find((e) => e.id === id) || filledList[0];
+    spState.activeId = item.id;
+
+    const f = FRAMES[item.frameKey] || FRAMES.obsidianMat;
     const ratio = f.w / f.h;
 
     const isNarrow = window.innerWidth <= 820;
@@ -998,32 +1204,37 @@
     spArtAperture.style.bottom = `${f.b}%`;
     spFrameOverlay.src = f.src;
 
-    spImage.src = item.cover;
-    spImage.alt = item.title;
+    if (item.cover) {
+      spImage.hidden = false;
+      spImage.src = item.cover;
+      spImage.alt = item.title || '作品封面';
+    } else {
+      spImage.hidden = true;
+      spImage.removeAttribute('src');
+    }
 
-    // Apple.com editorial metadata hierarchy
-    spEyebrow.textContent = `${item.date} · ${item.category}`;
-    spTitle.textContent = item.title;
-    spSubtitle.textContent = item.subtitle;
-    spDesc.textContent = item.desc;
-    spDate.textContent = item.date;
-    spCategory.textContent = item.category;
+    const displayDate = item.date || '2026 年 12 月';
+    const displayCat = item.category || '创意项目';
+    spEyebrow.textContent = `${displayDate} · ${displayCat}`;
+    spTitle.textContent = item.title || '未命名作品';
+    spSubtitle.textContent = item.subtitle || '';
+    spSubtitle.style.display = item.subtitle ? '' : 'none';
+    spDesc.textContent = item.desc || '暂无项目简介，可点击下方「编辑项目」补充内容。';
+    spDate.textContent = displayDate;
+    spCategory.textContent = displayCat;
     spCraft.textContent = f.craft;
-    spTags.innerHTML = item.tags.map((t) => `<span class="apple-tag">${t}</span>`).join('');
-    spHint.textContent = spState.pinned
-      ? '使用 ← / → 键或两侧按钮切换 · 点击空白处关闭'
-      : '移开指针返回展墙 · 点击画面可固定并切换浏览';
+    spTags.innerHTML = (item.tags && item.tags.length ? item.tags : ['IF Creative'])
+      .map((t) => `<span class="apple-tag">${t}</span>`)
+      .join('');
+    spHint.textContent = '使用 ← / → 切换 · 点击空白处关闭';
 
-    // Update source highlight on the wall behind the dimmed backdrop
     if (spState.sourceFig) spState.sourceFig.classList.remove('is-spotlight-source');
     const entry = pieceElsById.get(item.id);
     spState.sourceFig = entry ? entry.fig : null;
     if (spState.sourceFig) spState.sourceFig.classList.add('is-spotlight-source');
 
-    // Silky FLIP zoom straight from the exact hovered frame on the wall!
     if (animateFlip && sourceBtn) {
       const fromR = sourceBtn.getBoundingClientRect();
-      spState.sourceRect = fromR;
       const toR = spFrameBox.getBoundingClientRect();
       if (toR.width > 10 && toR.height > 10) {
         const dx = (fromR.left + fromR.width * 0.5) - (toR.left + toR.width * 0.5);
@@ -1033,7 +1244,6 @@
 
         spFrameBox.style.transition = 'none';
         spFrameBox.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
-        // Force reflow
         void spFrameBox.offsetWidth;
         spFrameBox.style.transition = 'transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)';
         spFrameBox.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
@@ -1044,25 +1254,25 @@
     }
   }
 
-  function openSpotlight(idx, sourceBtn, pinned = false, mx = lastClientX, my = lastClientY) {
+  function stepSpotlight(delta) {
+    const filledList = getFilledExhibits();
+    if (!filledList.length) return;
+    const curPos = filledList.findIndex((e) => e.id === spState.activeId);
+    const nextIdx = ((curPos < 0 ? 0 : curPos) + delta + filledList.length) % filledList.length;
+    populateSpotlight(filledList[nextIdx].id, false, null);
+  }
+
+  function openSpotlight(id, sourceBtn) {
     spState.open = true;
-    spState.pinned = pinned;
-    spState.openMouseX = mx;
-    spState.openMouseY = my;
-    spState.openedAt = performance.now();
-
     hoverSpotlight.classList.add('is-open');
-    hoverSpotlight.classList.toggle('is-pinned', pinned);
     hoverSpotlight.setAttribute('aria-hidden', 'false');
-    hoverSpotlight.setAttribute('aria-modal', pinned ? 'true' : 'false');
-
-    populateSpotlight(idx, Boolean(sourceBtn), sourceBtn);
+    hoverSpotlight.setAttribute('aria-modal', 'true');
+    populateSpotlight(id, Boolean(sourceBtn), sourceBtn);
   }
 
   function closeSpotlight(instant = false) {
     if (!spState.open) return;
     spState.open = false;
-    spState.pinned = false;
 
     if (!instant && spState.sourceFig) {
       const btn = spState.sourceFig.querySelector('.ornate-frame-btn');
@@ -1080,7 +1290,7 @@
       }
     }
 
-    hoverSpotlight.classList.remove('is-open', 'is-pinned');
+    hoverSpotlight.classList.remove('is-open');
     hoverSpotlight.setAttribute('aria-hidden', 'true');
     if (spState.sourceFig) {
       const figRef = spState.sourceFig;
@@ -1089,67 +1299,267 @@
     }
   }
 
-  function pointInRect(x, y, rect, pad = 0) {
-    if (!rect) return false;
-    return (
-      x >= rect.left - pad &&
-      x <= rect.right + pad &&
-      y >= rect.top - pad &&
-      y <= rect.bottom + pad
-    );
-  }
-
-  // Zero-flicker hover dismissal: stays open anywhere over the original frame OR the zoomed stage + Apple panel;
-  // effortlessly returns to the white wall as soon as the pointer drifts out onto the dark margin!
-  hoverSpotlight.addEventListener('pointermove', (e) => {
-    if (!spState.open || spState.pinned) return;
-    if (performance.now() - spState.openedAt < 180) return;
-
-    const moved = Math.hypot(e.clientX - spState.openMouseX, e.clientY - spState.openMouseY);
-    if (moved < 24) return;
-
-    const inOrigin = pointInRect(e.clientX, e.clientY, spState.sourceRect, 28);
-    const inStage = pointInRect(e.clientX, e.clientY, spStage.getBoundingClientRect(), 34);
-    if (!inOrigin && !inStage) {
-      closeSpotlight(false);
-    }
-  });
-
-  // Scrolling the mouse wheel while previewing smoothly dismisses & continues scrolling the waterfall!
-  hoverSpotlight.addEventListener('wheel', (e) => {
-    if (!spState.open || spState.pinned) return;
-    closeSpotlight(false);
-    galleryScroll.scrollTop += e.deltaY;
-  }, { passive: true });
-
-  // Clicking the magnified close-up pins it so user can step prev/next
-  spFrameBox.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (!spState.pinned) {
-      spState.pinned = true;
-      hoverSpotlight.classList.add('is-pinned');
-      hoverSpotlight.setAttribute('aria-modal', 'true');
-      spHint.textContent = '使用 ← / → 键或两侧按钮切换 · 点击空白处关闭';
-    }
-  });
-
   spBackdrop.addEventListener('click', () => closeSpotlight(false));
   spClose.addEventListener('click', () => closeSpotlight(false));
-  spPrev.addEventListener('click', () => populateSpotlight(spState.activeIdx - 1, false, null));
-  spNext.addEventListener('click', () => populateSpotlight(spState.activeIdx + 1, false, null));
+  spPrev.addEventListener('click', () => stepSpotlight(-1));
+  spNext.addEventListener('click', () => stepSpotlight(1));
+  spEditBtn.addEventListener('click', () => {
+    const idToEdit = spState.activeId;
+    closeSpotlight(true);
+    openEditorModal(idToEdit);
+  });
+
+  // =========================================================================
+  // BLANK FRAME PROJECT EDITOR & LOCAL COVER UPLOADER MODAL
+  // =========================================================================
+  const edState = {
+    open: false,
+    editingId: null,
+    draftCover: ''
+  };
+
+  function populateFrameSelect() {
+    if (!edFrameKey) return;
+    edFrameKey.innerHTML = Object.entries(FRAMES)
+      .map(([key, f]) => `<option value="${key}">${f.craft}</option>`)
+      .join('');
+  }
+
+  function updateEditorPreview() {
+    const f = FRAMES[edFrameKey.value] || FRAMES.obsidianMat;
+    const ratio = f.w / f.h;
+    const maxW = 248;
+    const maxH = 264;
+    let w = maxW;
+    let h = w / ratio;
+    if (h > maxH) {
+      h = maxH;
+      w = h * ratio;
+    }
+    edPreviewFrame.style.width = `${Math.round(w)}px`;
+    edPreviewFrame.style.height = `${Math.round(h)}px`;
+    edPreviewAperture.style.left = `${f.l}%`;
+    edPreviewAperture.style.right = `${f.r}%`;
+    edPreviewAperture.style.top = `${f.t}%`;
+    edPreviewAperture.style.bottom = `${f.b}%`;
+    edPreviewOverlay.src = f.src;
+
+    const hasCover = Boolean(edState.draftCover);
+    if (hasCover) {
+      edPreviewImg.src = edState.draftCover;
+      edPreviewImg.hidden = false;
+      edPreviewEmpty.hidden = true;
+      edClearCoverBtn.hidden = false;
+    } else {
+      edPreviewImg.removeAttribute('src');
+      edPreviewImg.hidden = true;
+      edPreviewEmpty.hidden = false;
+      edClearCoverBtn.hidden = true;
+    }
+  }
+
+  function readAndCompressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        reject(new Error('请选择有效的图片文件'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('读取图片失败'));
+      reader.onload = () => {
+        const rawUrl = String(reader.result || '');
+        if (file.type === 'image/gif' || file.size < 220 * 1024) {
+          resolve(rawUrl);
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve(rawUrl);
+        img.onload = () => {
+          const maxDim = 1400;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const nw = Math.max(1, Math.round(img.width * scale));
+          const nh = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = nw;
+          canvas.height = nh;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, nw, nh);
+          ctx.drawImage(img, 0, 0, nw, nh);
+          resolve(canvas.toDataURL('image/jpeg', 0.88));
+        };
+        img.src = rawUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleCoverFileSelected(file) {
+    if (!file) return;
+    try {
+      const dataUrl = await readAndCompressImageFile(file);
+      edState.draftCover = dataUrl;
+      edCoverUrl.value = '';
+      // Auto-fill clean filename as default title when empty so uploading feels instant
+      if (!edTitle.value.trim() && file.name) {
+        edTitle.value = file.name.replace(/\.[^.]+$/, '').slice(0, 48);
+      }
+      updateEditorPreview();
+      showToast('已载入封面预览');
+    } catch (err) {
+      showToast(err.message || '图片处理失败，请重试');
+    }
+  }
+
+  function openEditorModal(id) {
+    const item = EXHIBITS.find((e) => e.id === id);
+    if (!item) return;
+    edState.open = true;
+    edState.editingId = id;
+    edState.draftCover = item.cover || '';
+
+    const slotLabel = String(item.slotNumber || (item.id + 1)).padStart(2, '0');
+    const isBlank = !isExhibitFilled(item);
+    edEyebrow.textContent = item.isBlankDefault ? `EDITABLE FRAME · SLOT ${slotLabel}` : `CURATED ARCHIVE · FRAME ${slotLabel}`;
+    edHeading.textContent = isBlank ? `上传画框 #${slotLabel} 作品` : `编辑画框 #${slotLabel} 项目内容`;
+
+    edTitle.value = item.title || '';
+    edSubtitle.value = item.subtitle || '';
+    edDate.value = item.date || '2026 年 12 月';
+    edCategory.value = item.category || '';
+    edFrameKey.value = FRAMES[item.frameKey] ? item.frameKey : 'obsidianMat';
+    edDesc.value = item.desc || '';
+    edTags.value = (item.tags || []).join(', ');
+    edCoverUrl.value = (item.cover && /^https?:\/\//i.test(item.cover)) ? item.cover : '';
+    edFileInput.value = '';
+
+    // Show reset button for custom-edited frames or filled blank slots
+    const canReset = customIds.has(id) || (item.isBlankDefault && !isBlank);
+    edResetSlotBtn.hidden = !canReset;
+    edResetSlotBtn.textContent = item.isBlankDefault ? '清空恢复空白' : '恢复默认作品';
+
+    updateEditorPreview();
+    editorModal.classList.add('is-open');
+    editorModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => edTitle.focus(), 80);
+  }
+
+  function closeEditorModal() {
+    if (!edState.open) return;
+    edState.open = false;
+    edState.editingId = null;
+    editorModal.classList.remove('is-open');
+    editorModal.setAttribute('aria-hidden', 'true');
+  }
+
+  edFrameKey.addEventListener('change', updateEditorPreview);
+  edPickBtn.addEventListener('click', () => edFileInput.click());
+  edDropzone.addEventListener('click', () => edFileInput.click());
+  edDropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); edFileInput.click(); }
+  });
+  edFileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) handleCoverFileSelected(file);
+  });
+
+  ['dragenter', 'dragover'].forEach((ev) => {
+    edDropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      edDropzone.classList.add('is-dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach((ev) => {
+    edDropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      edDropzone.classList.remove('is-dragover');
+    });
+  });
+  edDropzone.addEventListener('drop', (e) => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleCoverFileSelected(file);
+  });
+
+  edClearCoverBtn.addEventListener('click', () => {
+    edState.draftCover = '';
+    edCoverUrl.value = '';
+    edFileInput.value = '';
+    updateEditorPreview();
+  });
+
+  edCoverUrl.addEventListener('change', () => {
+    const url = edCoverUrl.value.trim();
+    if (url && /^https?:\/\//i.test(url)) {
+      edState.draftCover = url;
+      updateEditorPreview();
+    }
+  });
+
+  edBackdrop.addEventListener('click', closeEditorModal);
+  edClose.addEventListener('click', closeEditorModal);
+  edCancelBtn.addEventListener('click', closeEditorModal);
+
+  edResetSlotBtn.addEventListener('click', async () => {
+    const id = edState.editingId;
+    const item = EXHIBITS.find((e) => e.id === id);
+    const orig = DEFAULT_EXHIBITS.find((e) => e.id === id);
+    if (!item || !orig) return;
+
+    Object.assign(item, { ...orig, tags: [...orig.tags] });
+    await deleteExhibitOverride(id);
+    refreshExhibitNode(id);
+    updateGalleryCounter();
+    closeEditorModal();
+    showToast(item.isBlankDefault ? '已恢复为空白画框' : '已恢复默认展品');
+  });
+
+  edForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = edState.editingId;
+    const item = EXHIBITS.find((x) => x.id === id);
+    if (!item) return;
+
+    const title = edTitle.value.trim();
+    if (!title) {
+      edTitle.focus();
+      showToast('请填写项目名称');
+      return;
+    }
+
+    const urlInput = edCoverUrl.value.trim();
+    const finalCover = edState.draftCover || (/^https?:\/\//i.test(urlInput) ? urlInput : '');
+    const parsedTags = edTags.value
+      .split(/[,，、\s]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 6);
+
+    item.title = title;
+    item.subtitle = edSubtitle.value.trim();
+    item.date = edDate.value.trim() || '2026 年 12 月';
+    item.category = edCategory.value.trim() || '视觉创意';
+    item.frameKey = FRAMES[edFrameKey.value] ? edFrameKey.value : item.frameKey;
+    item.desc = edDesc.value.trim();
+    item.tags = parsedTags.length ? parsedTags : ['IF Creative'];
+    item.cover = finalCover;
+
+    await saveExhibitOverride(item);
+    refreshExhibitNode(id);
+    updateGalleryCounter();
+    const slotNum = String(item.slotNumber || (item.id + 1)).padStart(2, '0');
+    closeEditorModal();
+    showToast(`画框 #${slotNum} 已保存上墙，点击即可查看详情`);
+  });
 
   window.addEventListener('keydown', (e) => {
+    if (edState.open) {
+      if (e.key === 'Escape') closeEditorModal();
+      return;
+    }
     if (spState.open) {
       if (e.key === 'Escape') closeSpotlight(false);
-      else if (e.key === 'ArrowLeft') {
-        spState.pinned = true;
-        hoverSpotlight.classList.add('is-pinned');
-        populateSpotlight(spState.activeIdx - 1, false, null);
-      } else if (e.key === 'ArrowRight') {
-        spState.pinned = true;
-        hoverSpotlight.classList.add('is-pinned');
-        populateSpotlight(spState.activeIdx + 1, false, null);
-      }
+      else if (e.key === 'ArrowLeft') stepSpotlight(-1);
+      else if (e.key === 'ArrowRight') stepSpotlight(1);
     } else if (e.key === 'Escape' && state.view === 'gallery') {
       returnToHero();
     }
@@ -1411,10 +1821,13 @@
   // =========================================================================
   window.addEventListener('resize', () => {
     resizeHeroCanvases();
-    if (spState.open) populateSpotlight(spState.activeIdx, false, null);
+    if (spState.open) populateSpotlight(spState.activeId, false, null);
+    if (edState.open) updateEditorPreview();
   });
 
+  populateFrameSelect();
   buildSalonWall();
+  loadSavedOverrides();
   resizeHeroCanvases();
 
   const boot = () => {
