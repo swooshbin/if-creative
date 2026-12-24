@@ -548,6 +548,11 @@
     playTone(587.33, 0.62, 0.022, 'sine', 0.12);
     playTone(783.99, 0.78, 0.020, 'sine', 0.26);
   }
+  function playTouchSparkSound() {
+    playTone(1046.5, 0.42, 0.026, 'sine', 0);
+    playTone(1318.51, 0.52, 0.020, 'triangle', 0.04);
+    playTone(1567.98, 0.64, 0.016, 'sine', 0.09);
+  }
 
   // =========================================================================
   // HERO MICRO-SCALE "IF CREATIVE" DENSE CHARACTER DECODE TRAIL ENGINE
@@ -993,24 +998,54 @@
   });
 
   // =========================================================================
-  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> GALLERY
+  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> CREATION OF ADAM TOUCH -> GALLERY
   // =========================================================================
+  let touchAssetsWarmed = false;
+  function warmTouchHandAssets() {
+    if (touchAssetsWarmed) return;
+    touchAssetsWarmed = true;
+    ['./assets/touch-hand-left.png', './assets/touch-hand-right.png'].forEach((src) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      if (typeof im.decode === 'function') im.decode().catch(() => {});
+    });
+  }
+
+  function resetPortalTouchClasses() {
+    portalVeil.classList.remove('show-touch', 'is-touching', 'is-spark', 'is-releasing', 'show-wordmark');
+  }
+
   function enterGallery() {
     if (state.view !== 'hero') return;
     state.view = 'transitioning';
     state.isInteractiveAudio = true;
     decodeField.pointerInside = false;
+    warmTouchHandAssets();
     playPortalChord();
 
     state.leftTargetX = -260; state.leftTargetRot = 4;
     state.rightTargetX = 260; state.rightTargetRot = -4;
     heroView.classList.add('is-portal-open');
 
+    // Phase 0: Reveal crisp white portal veil + separated Renaissance hands
     setTimeout(() => {
-      portalVeil.classList.add('is-active');
-      requestAnimationFrame(() => portalVeil.classList.add('show-wordmark'));
-    }, 260);
+      resetPortalTouchClasses();
+      portalVeil.classList.add('is-active', 'show-touch');
+      void portalVeil.offsetWidth;
+      // Phase 1: Both hands glide inward toward fingertip contact
+      requestAnimationFrame(() => {
+        portalVeil.classList.add('is-touching', 'show-wordmark');
+      });
+    }, 220);
 
+    // Phase 2: Exact fingertip touch + golden museum spark bloom
+    setTimeout(() => {
+      portalVeil.classList.add('is-spark');
+      if (state.isInteractiveAudio) playTouchSparkSound();
+    }, 980);
+
+    // Phase 3: Prepare Gallery underneath, gently release hands & dissolve veil
     setTimeout(() => {
       heroView.classList.add('is-hidden');
       heroView.classList.remove('is-portal-open');
@@ -1020,13 +1055,17 @@
       galleryScroll.scrollTop = 0;
       staggerRevealSalonPieces();
 
+      portalVeil.classList.add('is-releasing');
       portalVeil.classList.remove('show-wordmark');
-      setTimeout(() => portalVeil.classList.remove('is-active'), 180);
-    }, 740);
+      setTimeout(() => {
+        portalVeil.classList.remove('is-active');
+        setTimeout(resetPortalTouchClasses, 380);
+      }, 180);
+    }, 1480);
 
     setTimeout(() => {
       state.view = 'gallery';
-    }, 1360);
+    }, 1980);
   }
 
   function returnToHero() {
@@ -1042,6 +1081,7 @@
     }
     playPortalChord();
 
+    resetPortalTouchClasses();
     portalVeil.classList.add('is-active');
 
     setTimeout(() => {
@@ -1770,13 +1810,13 @@
 
   function tick(now) {
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Subtle GPU-composited floating motion on background video + poster wrapper
+      // 1. Subtle GPU-composited floating motion kept ultra-gentle so corner cherub & IF CREATIVE never clip
       if (!prefersReducedMotion) {
         const ft = now * 0.001;
-        const bgPanX = Math.sin(ft * 0.42) * 7.5 - state.mouseNX * 6.0;
-        const bgPanY = Math.sin(ft * 0.84) * 4.5 - state.mouseNY * 4.5;
-        const bgScale = 1.022 + Math.sin(ft * 0.52) * 0.009;
-        const bgRot = Math.sin(ft * 0.34) * 0.24;
+        const bgPanX = Math.sin(ft * 0.42) * 3.4 - state.mouseNX * 2.6;
+        const bgPanY = Math.sin(ft * 0.84) * 2.4 - state.mouseNY * 2.0;
+        const bgScale = 1.008 + Math.sin(ft * 0.52) * 0.004;
+        const bgRot = Math.sin(ft * 0.34) * 0.12;
         frescoMotionBg.style.transform =
           `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
       }
@@ -1973,6 +2013,8 @@
     // Start progressive video streaming right after hero paint so interactive stage is never blocked
     requestAnimationFrame(() => setTimeout(() => {
       if (state.view === 'hero') initFrescoVideo();
+      // Quietly pre-decode the Creation of Adam transition hands after hero settles
+      setTimeout(warmTouchHandAssets, 420);
     }, 60));
   };
 
