@@ -7,6 +7,7 @@
   // Hero DOM
   const heroView = document.getElementById('heroView');
   const frescoMotionBg = document.getElementById('frescoMotionBg');
+  const frescoBgVideo = document.getElementById('frescoBgVideo');
   const stageCard = document.getElementById('stageCard');
   const heroStage = document.getElementById('heroStage');
   const decodeCanvas = document.getElementById('decodeCanvas');
@@ -1013,6 +1014,7 @@
     setTimeout(() => {
       heroView.classList.add('is-hidden');
       heroView.classList.remove('is-portal-open');
+      pauseFrescoVideo();
       galleryView.classList.add('is-open');
       galleryView.setAttribute('aria-hidden', 'false');
       galleryScroll.scrollTop = 0;
@@ -1055,6 +1057,8 @@
       requestAnimationFrame(() => {
         portalVeil.classList.remove('is-active');
         heroView.classList.remove('is-portal-open');
+        if (!frescoVideoInitialized) initFrescoVideo();
+        else playFrescoVideo();
       });
     }, 340);
 
@@ -1637,6 +1641,65 @@
   });
 
   // =========================================================================
+  // PROGRESSIVE NON-BLOCKING HERO BACKGROUND VIDEO LIFECYCLE
+  // Paints instant frame-0 poster first, streams lightweight faststart MP4
+  // asynchronously, pauses automatically in gallery or hidden tabs.
+  // =========================================================================
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
+  let frescoVideoInitialized = false;
+
+  function playFrescoVideo() {
+    if (!frescoBgVideo || !frescoVideoInitialized || prefersReducedMotion || saveDataEnabled) return;
+    if (document.hidden || state.view === 'gallery') return;
+    const p = frescoBgVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function pauseFrescoVideo() {
+    if (!frescoBgVideo || frescoBgVideo.paused) return;
+    try { frescoBgVideo.pause(); } catch (_) {}
+  }
+
+  function initFrescoVideo() {
+    if (!frescoBgVideo || frescoVideoInitialized || prefersReducedMotion || saveDataEnabled) return;
+    frescoVideoInitialized = true;
+    frescoBgVideo.muted = true;
+    frescoBgVideo.defaultMuted = true;
+    frescoBgVideo.playsInline = true;
+
+    const markPlaying = () => {
+      if (frescoBgVideo.readyState >= 2) {
+        frescoBgVideo.classList.add('is-playing');
+      }
+    };
+    frescoBgVideo.addEventListener('playing', markPlaying);
+    frescoBgVideo.addEventListener('canplay', () => {
+      playFrescoVideo();
+      markPlaying();
+    });
+    frescoBgVideo.addEventListener('error', () => {
+      frescoBgVideo.classList.remove('is-playing');
+    });
+
+    // Attach source asynchronously after first interactive paint so hero assets load first
+    frescoBgVideo.preload = 'auto';
+    frescoBgVideo.src = './assets/fresco-bg.mp4';
+    frescoBgVideo.load();
+    playFrescoVideo();
+
+    // Gentle fallback unlock if a strict mobile browser defers muted autoplay until touch
+    window.addEventListener('pointerdown', () => {
+      if (state.view === 'hero' && frescoBgVideo.paused) playFrescoVideo();
+    }, { once: true, passive: true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseFrescoVideo();
+    else if (state.view === 'hero') playFrescoVideo();
+  });
+
+  // =========================================================================
   // FX CANVAS & MAIN 60FPS ANIMATION LOOP
   // =========================================================================
   function resizeHeroCanvases() {
@@ -1707,9 +1770,15 @@
 
   function tick(now) {
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Living Renaissance Fresco (every person animated in place + top Tyndall sunlight)
-      if (window.__frescoAnim) {
-        window.__frescoAnim.tick(now);
+      // 1. Subtle GPU-composited floating motion on background video + poster wrapper
+      if (!prefersReducedMotion) {
+        const ft = now * 0.001;
+        const bgPanX = Math.sin(ft * 0.42) * 7.5 - state.mouseNX * 6.0;
+        const bgPanY = Math.sin(ft * 0.84) * 4.5 - state.mouseNY * 4.5;
+        const bgScale = 1.022 + Math.sin(ft * 0.52) * 0.009;
+        const bgRot = Math.sin(ft * 0.34) * 0.24;
+        frescoMotionBg.style.transform =
+          `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
       }
 
       // 2. Micro-scale "IF CREATIVE" mouse decode trail inside white card
@@ -1901,6 +1970,10 @@
     resizeHeroCanvases();
     runIntroReveal();
     requestAnimationFrame(tick);
+    // Start progressive video streaming right after hero paint so interactive stage is never blocked
+    requestAnimationFrame(() => setTimeout(() => {
+      if (state.view === 'hero') initFrescoVideo();
+    }, 60));
   };
 
   if (document.readyState === 'complete') boot();
