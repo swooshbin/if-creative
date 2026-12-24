@@ -1707,15 +1707,10 @@
 
   function tick(now) {
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Playful buoyant cyclic figure-8 fresco float (keeps cherub, full IF CREATIVE plaque & laptop visible!)
-      const ft = now * 0.001;
-      const bgPanX = Math.sin(ft * 0.44) * 8.5 - state.mouseNX * 6.5;
-      const bgPanY = Math.sin(ft * 0.88) * 5.0 - state.mouseNY * 5.0;
-      const bgScale = 1.016 + Math.sin(ft * 0.56) * 0.012;
-      const bgRot = Math.sin(ft * 0.36) * 0.32;
-      const bgWarmth = 0.99 + Math.sin(ft * 0.72) * 0.055;
-      frescoMotionBg.style.transform = `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
-      frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.04)`;
+      // 1. Living Renaissance Fresco (every person animated in place + top Tyndall sunlight)
+      if (window.__frescoAnim) {
+        window.__frescoAnim.tick(now);
+      }
 
       // 2. Micro-scale "IF CREATIVE" mouse decode trail inside white card
       renderDecodeTrail(now);

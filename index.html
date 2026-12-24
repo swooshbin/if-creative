@@ -15,8 +15,9 @@
        VIEW 1: HERO AIRDROP STAGE (Exact 82.6% x 75.6% Card + Micro Decode Trail)
        ====================================================================== -->
   <div class="fresco-shell" id="heroView">
-    <!-- Dynamic Living Renaissance Fresco Backdrop -->
+    <!-- Dynamic Living Renaissance Fresco Backdrop (WebGL2 Character Loops + Top Tyndall Sunlight) -->
     <div class="fresco-motion-bg" id="frescoMotionBg" aria-hidden="true"></div>
+    <canvas class="fresco-live-canvas" id="frescoLiveCanvas" aria-hidden="true"></canvas>
 
     <!-- Rounded White Gallery Card -->
     <main class="stage-card" id="stageCard">
@@ -355,6 +356,7 @@
     <div class="gallery-toast" id="galleryToast" role="status" aria-live="polite"></div>
   </section>
 
+  <script src="./fresco-anim.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
