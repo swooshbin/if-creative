@@ -30,6 +30,13 @@
   const galleryScroll = document.getElementById('galleryScroll');
   const velvetLeftEl = document.getElementById('velvetLeft');
   const velvetRightEl = document.getElementById('velvetRight');
+  const curtainLeftCanvas = document.getElementById('curtainLeftCanvas');
+  const curtainRightCanvas = document.getElementById('curtainRightCanvas');
+  const crowdCanvas = document.getElementById('crowdCanvas');
+  const galleryDomeBanner = document.getElementById('galleryDomeBanner');
+  const domeSkyCanvas = document.getElementById('domeSkyCanvas');
+  const domeArchImg = document.getElementById('domeArchImg');
+  const domeLightCanvas = document.getElementById('domeLightCanvas');
   const salonWall = document.getElementById('salonWall');
   const btnBackHero = document.getElementById('btnBackHero');
 
@@ -1053,6 +1060,8 @@
       galleryView.classList.add('is-open');
       galleryView.setAttribute('aria-hidden', 'false');
       galleryScroll.scrollTop = 0;
+      galleryEnteredAt = performance.now();
+      resizeGalleryCanvases();
       staggerRevealSalonPieces();
 
       portalVeil.classList.add('is-releasing');
@@ -1364,11 +1373,18 @@
     populateSpotlight(filledList[nextIdx].id, false, null);
   }
 
+  function syncGalleryModalClass() {
+    if (galleryView) {
+      galleryView.classList.toggle('is-modal-open', Boolean(spState.open || edState.open));
+    }
+  }
+
   function openSpotlight(id, sourceBtn) {
     spState.open = true;
     hoverSpotlight.classList.add('is-open');
     hoverSpotlight.setAttribute('aria-hidden', 'false');
     hoverSpotlight.setAttribute('aria-modal', 'true');
+    syncGalleryModalClass();
     populateSpotlight(id, Boolean(sourceBtn), sourceBtn);
   }
 
@@ -1394,6 +1410,7 @@
 
     hoverSpotlight.classList.remove('is-open');
     hoverSpotlight.setAttribute('aria-hidden', 'true');
+    syncGalleryModalClass();
     if (spState.sourceFig) {
       const figRef = spState.sourceFig;
       setTimeout(() => figRef.classList.remove('is-spotlight-source'), instant ? 0 : 120);
@@ -1543,6 +1560,7 @@
     updateEditorPreview();
     editorModal.classList.add('is-open');
     editorModal.setAttribute('aria-hidden', 'false');
+    syncGalleryModalClass();
     setTimeout(() => edTitle.focus(), 80);
   }
 
@@ -1552,6 +1570,7 @@
     edState.editingId = null;
     editorModal.classList.remove('is-open');
     editorModal.setAttribute('aria-hidden', 'true');
+    syncGalleryModalClass();
   }
 
   edFrameKey.addEventListener('change', updateEditorPreview);
@@ -1738,6 +1757,837 @@
     if (document.hidden) pauseFrescoVideo();
     else if (state.view === 'hero') playFrescoVideo();
   });
+
+  // =========================================================================
+  // GALLERY CINEMA ENGINE 1: LIVING DAY-TO-NIGHT DOME SKY, SUNBEAMS & METEORS
+  // =========================================================================
+  let galleryEnteredAt = performance.now();
+  let forcedSkyPhase = null; // Optional inspection override (null = live 30s cycle)
+  const SKY_CYCLE_SEC = 30.0;
+
+  const domeStars = Array.from({ length: 130 }, (_, i) => {
+    const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
+    const s3 = Math.sin(i * 419.2 + 97.1) * 43758.5453;
+    return {
+      x: (s1 - Math.floor(s1)),
+      y: (s2 - Math.floor(s2)) * 0.92,
+      r: 0.55 + (s3 - Math.floor(s3)) * 1.15,
+      twinkleSpeed: 1.6 + (i % 7) * 0.55,
+      phase: i * 1.37
+    };
+  });
+
+  const domeClouds = Array.from({ length: 7 }, (_, i) => ({
+    x: (i * 0.17 + 0.08) % 1.25 - 0.12,
+    y: 0.12 + (i % 4) * 0.17,
+    w: 165 + (i % 3) * 75,
+    h: 46 + (i % 3) * 20,
+    speed: 0.008 + (i % 4) * 0.0032,
+    alpha: 0.24 + (i % 3) * 0.08
+  }));
+
+  const domeDustMotes = Array.from({ length: 34 }, (_, i) => ({
+    x: 0.22 + ((i * 0.071) % 0.56),
+    y: ((i * 0.137) % 0.88),
+    vx: 0.004 + (i % 5) * 0.0014,
+    vy: 0.011 + (i % 4) * 0.004,
+    r: 0.9 + (i % 4) * 0.45,
+    phase: i * 0.91
+  }));
+
+  const domeMeteors = [];
+  let nextMeteorAt = 0;
+
+  function mixRgb(a, b, t) {
+    return [
+      Math.round(lerp(a[0], b[0], t)),
+      Math.round(lerp(a[1], b[1], t)),
+      Math.round(lerp(a[2], b[2], t))
+    ];
+  }
+
+  function rgbStr(c, alpha = 1) {
+    return alpha >= 0.999 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`;
+  }
+
+  function evalSkyPalette(phase) {
+    // 0.00..0.38 Day | 0.38..0.52 Golden Sunset | 0.52..0.86 Starry Midnight | 0.86..1.00 Dawn
+    const DAY_TOP    = [44, 114, 212],  DAY_BOT    = [182, 224, 254];
+    const SUNSET_TOP = [54, 58, 128],   SUNSET_BOT = [242, 152, 108];
+    const NIGHT_TOP  = [6, 12, 34],     NIGHT_BOT  = [22, 36, 78];
+    const DAWN_TOP   = [66, 92, 158],   DAWN_BOT   = [236, 186, 166];
+
+    let top, bot, sunStrength, warmTint, nightStrength;
+    if (phase < 0.38) {
+      const k = phase / 0.38;
+      top = DAY_TOP; bot = DAY_BOT;
+      sunStrength = 0.86 + Math.sin(k * Math.PI) * 0.14;
+      warmTint = k > 0.72 ? (k - 0.72) / 0.28 * 0.35 : 0;
+      nightStrength = 0;
+    } else if (phase < 0.52) {
+      const k = (phase - 0.38) / 0.14;
+      if (k < 0.55) {
+        const u = easeInOutCubic(k / 0.55);
+        top = mixRgb(DAY_TOP, SUNSET_TOP, u);
+        bot = mixRgb(DAY_BOT, SUNSET_BOT, u);
+        sunStrength = lerp(0.86, 0.62, u);
+        warmTint = lerp(0.35, 1.0, u);
+        nightStrength = u * 0.25;
+      } else {
+        const u = easeInOutCubic((k - 0.55) / 0.45);
+        top = mixRgb(SUNSET_TOP, NIGHT_TOP, u);
+        bot = mixRgb(SUNSET_BOT, NIGHT_BOT, u);
+        sunStrength = lerp(0.62, 0.0, u);
+        warmTint = lerp(1.0, 0.0, u);
+        nightStrength = lerp(0.25, 1.0, u);
+      }
+    } else if (phase < 0.86) {
+      top = NIGHT_TOP; bot = NIGHT_BOT;
+      sunStrength = 0;
+      warmTint = 0;
+      nightStrength = 1.0;
+    } else {
+      const k = (phase - 0.86) / 0.14;
+      if (k < 0.5) {
+        const u = easeInOutCubic(k / 0.5);
+        top = mixRgb(NIGHT_TOP, DAWN_TOP, u);
+        bot = mixRgb(NIGHT_BOT, DAWN_BOT, u);
+        sunStrength = u * 0.45;
+        warmTint = u * 0.65;
+        nightStrength = 1.0 - u * 0.85;
+      } else {
+        const u = easeInOutCubic((k - 0.5) / 0.5);
+        top = mixRgb(DAWN_TOP, DAY_TOP, u);
+        bot = mixRgb(DAWN_BOT, DAY_BOT, u);
+        sunStrength = lerp(0.45, 0.86, u);
+        warmTint = lerp(0.65, 0.0, u);
+        nightStrength = lerp(0.15, 0.0, u);
+      }
+    }
+    return { top, bot, sunStrength, warmTint, nightStrength };
+  }
+
+  let domeLastAt = performance.now();
+  function renderDomeAtmosphere(now) {
+    if (!domeSkyCanvas || !domeLightCanvas || !galleryDomeBanner) return;
+    const rect = galleryDomeBanner.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+
+    const dt = Math.min(0.05, Math.max(0.004, (now - domeLastAt) * 0.001));
+    domeLastAt = now;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = rect.width, h = rect.height;
+    const tw = Math.floor(w * dpr), th = Math.floor(h * dpr);
+    if (domeSkyCanvas.width !== tw || domeSkyCanvas.height !== th) {
+      domeSkyCanvas.width = tw; domeSkyCanvas.height = th;
+      domeLightCanvas.width = tw; domeLightCanvas.height = th;
+    }
+
+    const elapsedSec = (now - galleryEnteredAt) * 0.001;
+    // Start gracefully in radiant late-morning sunlight (0.06), cycle smoothly through day -> sunset -> starry night -> dawn!
+    const phase = forcedSkyPhase !== null
+      ? ((forcedSkyPhase % 1) + 1) % 1
+      : ((0.06 + elapsedSec / SKY_CYCLE_SEC) % 1);
+    const pal = evalSkyPalette(phase);
+
+    // Sync subtle atmospheric stonework tone on dome architecture (white frame wall below stays 100% pure #ffffff!)
+    if (domeArchImg) {
+      const stoneBright = lerp(1.04, 0.78, pal.nightStrength) + pal.warmTint * 0.03;
+      const stoneSat = lerp(1.02, 0.88, pal.nightStrength) + pal.warmTint * 0.14;
+      domeArchImg.style.filter = `brightness(${stoneBright.toFixed(3)}) saturate(${stoneSat.toFixed(3)})`;
+    }
+
+    // ---- 1. SKY CANVAS (Behind transparent glass dome panes) ----
+    const sctx = domeSkyCanvas.getContext('2d');
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const skyGrad = sctx.createLinearGradient(0, 0, 0, h);
+    skyGrad.addColorStop(0, rgbStr(pal.top));
+    skyGrad.addColorStop(0.75, rgbStr(pal.bot));
+    skyGrad.addColorStop(1, rgbStr(pal.bot));
+    sctx.fillStyle = skyGrad;
+    sctx.fillRect(0, 0, w, h);
+
+    // Warm sun / horizon glow disc gliding behind dome during daytime & sunset
+    if (pal.sunStrength > 0.02) {
+      const sunX = w * (0.40 + phase * 0.42);
+      const sunY = h * (0.18 + Math.sin(phase * Math.PI * 1.6) * 0.12);
+      const sunR = Math.max(w, h) * 0.34;
+      const sunColor = pal.warmTint > 0.3
+        ? `rgba(255, 212, 148, ${(0.55 * pal.sunStrength).toFixed(3)})`
+        : `rgba(255, 250, 232, ${(0.48 * pal.sunStrength).toFixed(3)})`;
+      const sg = sctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, sunR);
+      sg.addColorStop(0, sunColor);
+      sg.addColorStop(0.42, `rgba(255, 240, 206, ${(0.18 * pal.sunStrength).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(255, 240, 206, 0)');
+      sctx.fillStyle = sg;
+      sctx.fillRect(0, 0, w, h);
+    }
+
+    // Soft painterly drifting clouds during daytime & sunset
+    const cloudVis = Math.max(0.08, 1.0 - pal.nightStrength * 0.88);
+    for (const c of domeClouds) {
+      c.x += c.speed * dt;
+      if (c.x > 1.18) c.x = -0.20;
+      const cx = c.x * w;
+      const cy = c.y * h;
+      const cloudRgb = pal.warmTint > 0.2
+        ? mixRgb([255, 255, 255], [255, 216, 186], pal.warmTint)
+        : (pal.nightStrength > 0.5 ? [48, 66, 112] : [255, 255, 255]);
+      const cg = sctx.createRadialGradient(cx, cy, c.h * 0.1, cx, cy, c.w * 0.62);
+      cg.addColorStop(0, rgbStr(cloudRgb, c.alpha * cloudVis));
+      cg.addColorStop(0.55, rgbStr(cloudRgb, c.alpha * 0.42 * cloudVis));
+      cg.addColorStop(1, rgbStr(cloudRgb, 0));
+      sctx.save();
+      sctx.scale(1, c.h / c.w);
+      sctx.fillStyle = cg;
+      sctx.beginPath();
+      sctx.arc(cx, cy * (c.w / c.h), c.w * 0.62, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.restore();
+    }
+
+    // Nighttime crisp twinkling stars + delicate micro shooting stars (微小的流星划过)
+    if (pal.nightStrength > 0.08) {
+      const t = now * 0.001;
+      // Subtle ethereal Milky Way band across open dome oculus
+      sctx.save();
+      const mw = sctx.createLinearGradient(w * 0.25, 0, w * 0.72, h * 0.75);
+      mw.addColorStop(0, 'rgba(130, 165, 245, 0)');
+      mw.addColorStop(0.5, `rgba(155, 190, 255, ${(0.085 * pal.nightStrength).toFixed(3)})`);
+      mw.addColorStop(1, 'rgba(130, 165, 245, 0)');
+      sctx.fillStyle = mw;
+      sctx.fillRect(0, 0, w, h);
+      sctx.restore();
+
+      for (const st of domeStars) {
+        const twk = 0.42 + 0.58 * Math.sin(t * st.twinkleSpeed + st.phase);
+        const sa = pal.nightStrength * twk * 0.92;
+        const sx = st.x * w;
+        const sy = st.y * h;
+        sctx.fillStyle = `rgba(232, 242, 255, ${sa.toFixed(3)})`;
+        sctx.beginPath();
+        sctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      // Spawn refined tiny shooting stars across the circular skylight area (x in 0.30..0.72, y in 0.06..0.52)
+      if (pal.nightStrength > 0.45 && now >= nextMeteorAt) {
+        const goRight = Math.random() > 0.38;
+        const startX = w * (0.31 + Math.random() * 0.38);
+        const startY = h * (0.06 + Math.random() * 0.34);
+        const len = 46 + Math.random() * 48;
+        const angle = goRight ? (0.42 + Math.random() * 0.32) : (Math.PI - 0.42 - Math.random() * 0.32);
+        const travel = 95 + Math.random() * 115;
+        domeMeteors.push({
+          x: startX, y: startY,
+          dx: Math.cos(angle) * travel,
+          dy: Math.sin(angle) * travel,
+          tailLen: len,
+          start: now,
+          dur: 620 + Math.random() * 420
+        });
+        nextMeteorAt = now + (forcedSkyPhase !== null ? 900 : (1350 + Math.random() * 1550));
+      }
+
+      for (let i = domeMeteors.length - 1; i >= 0; i--) {
+        const m = domeMeteors[i];
+        const p = (now - m.start) / m.dur;
+        if (p >= 1) { domeMeteors.splice(i, 1); continue; }
+        const headX = m.x + m.dx * p;
+        const headY = m.y + m.dy * p;
+        const mag = Math.hypot(m.dx, m.dy) || 1;
+        const ux = m.dx / mag, uy = m.dy / mag;
+        const tailScale = Math.sin(p * Math.PI);
+        const tailX = headX - ux * m.tailLen * tailScale;
+        const tailY = headY - uy * m.tailLen * tailScale;
+        const alpha = Math.sin(p * Math.PI) * pal.nightStrength;
+
+        const mg = sctx.createLinearGradient(headX, headY, tailX, tailY);
+        mg.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * alpha).toFixed(3)})`);
+        mg.addColorStop(0.28, `rgba(202, 228, 255, ${(0.55 * alpha).toFixed(3)})`);
+        mg.addColorStop(1, 'rgba(180, 210, 255, 0)');
+        sctx.save();
+        sctx.strokeStyle = mg;
+        sctx.lineWidth = 1.25;
+        sctx.lineCap = 'round';
+        sctx.beginPath();
+        sctx.moveTo(headX, headY);
+        sctx.lineTo(tailX, tailY);
+        sctx.stroke();
+
+        // Delicate tiny starhead spark
+        sctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        sctx.beginPath();
+        sctx.arc(headX, headY, 1.35, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.restore();
+      }
+    } else if (domeMeteors.length) {
+      domeMeteors.length = 0;
+    }
+
+    // ---- 2. DYNAMIC VOLUMETRIC SUNLIGHT RAYS CANVAS (In front of glass dome) ----
+    const lctx = domeLightCanvas.getContext('2d');
+    lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lctx.clearRect(0, 0, w, h);
+
+    const tSec = now * 0.001;
+    if (pal.sunStrength > 0.02) {
+      lctx.save();
+      lctx.globalCompositeOperation = 'screen';
+      const rayRgb = mixRgb([255, 246, 222], [255, 206, 146], pal.warmTint);
+
+      // 5 dynamic diagonal Tyndall sunbeams pouring through the dome glass panes into the gallery!
+      const rayOriginX = w * (0.48 + Math.sin(tSec * 0.22) * 0.06);
+      const rayOriginY = -h * 0.06;
+      const rays = [
+        { off: -0.11, spread: 0.085, lean: -0.15, phase: 0.0, amp: 0.16 },
+        { off: -0.04, spread: 0.105, lean: -0.07, phase: 1.4, amp: 0.21 },
+        { off:  0.03, spread: 0.115, lean:  0.02, phase: 2.7, amp: 0.23 },
+        { off:  0.10, spread: 0.095, lean:  0.11, phase: 4.1, amp: 0.18 },
+        { off:  0.16, spread: 0.075, lean:  0.18, phase: 5.3, amp: 0.13 }
+      ];
+
+      for (const ray of rays) {
+        const sway = Math.sin(tSec * 0.45 + ray.phase) * 0.025;
+        const breathe = 0.68 + 0.32 * Math.sin(tSec * 0.72 + ray.phase * 1.3);
+        const peakA = ray.amp * pal.sunStrength * breathe;
+
+        const x0 = rayOriginX + w * (ray.off + sway * 0.4);
+        const topHalf = w * ray.spread * 0.28;
+        const botX = x0 + w * (ray.lean + sway);
+        const botHalf = w * ray.spread * 0.92;
+
+        const rg = lctx.createLinearGradient(x0, rayOriginY, botX, h * 0.98);
+        rg.addColorStop(0, rgbStr(rayRgb, peakA * 0.75));
+        rg.addColorStop(0.45, rgbStr(rayRgb, peakA));
+        rg.addColorStop(0.82, rgbStr(rayRgb, peakA * 0.36));
+        rg.addColorStop(1, rgbStr(rayRgb, 0));
+
+        lctx.fillStyle = rg;
+        lctx.beginPath();
+        lctx.moveTo(x0 - topHalf, rayOriginY);
+        lctx.lineTo(x0 + topHalf, rayOriginY);
+        lctx.lineTo(botX + botHalf, h * 1.02);
+        lctx.lineTo(botX - botHalf, h * 1.02);
+        lctx.closePath();
+        lctx.fill();
+      }
+
+      // Tiny sunlit floating golden dust motes dancing inside the dome sunlight shafts
+      for (const dm of domeDustMotes) {
+        dm.x += dm.vx * dt;
+        dm.y += dm.vy * dt;
+        if (dm.y > 0.92) { dm.y = 0.06; dm.x = 0.26 + Math.random() * 0.48; }
+        if (dm.x > 0.78) dm.x = 0.24;
+        const shimmer = 0.35 + 0.65 * Math.sin(tSec * 2.4 + dm.phase);
+        const da = shimmer * pal.sunStrength * 0.62;
+        const mx = dm.x * w, my = dm.y * h;
+        const dg = lctx.createRadialGradient(mx, my, 0, mx, my, dm.r * 3.0);
+        dg.addColorStop(0, rgbStr(rayRgb, da));
+        dg.addColorStop(1, rgbStr(rayRgb, 0));
+        lctx.fillStyle = dg;
+        lctx.beginPath();
+        lctx.arc(mx, my, dm.r * 3.0, 0, Math.PI * 2);
+        lctx.fill();
+      }
+      lctx.restore();
+    } else if (pal.nightStrength > 0.2) {
+      // Subtle serene moonlight bloom down from oculus at night
+      const mg = lctx.createRadialGradient(w * 0.5, h * 0.26, 10, w * 0.5, h * 0.38, w * 0.32);
+      mg.addColorStop(0, `rgba(176, 206, 255, ${(0.12 * pal.nightStrength).toFixed(3)})`);
+      mg.addColorStop(1, 'rgba(176, 206, 255, 0)');
+      lctx.fillStyle = mg;
+      lctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  // Expose helper for live visual verification of Day vs Night+Meteors phases
+  window.__setGallerySkyPhase = (p) => {
+    forcedSkyPhase = (p === null || p === undefined) ? null : Number(p);
+    if (forcedSkyPhase !== null && forcedSkyPhase > 0.52 && forcedSkyPhase < 0.86) {
+      nextMeteorAt = 0; // Trigger a visible micro-meteor immediately when previewing night
+    }
+  };
+
+  // =========================================================================
+  // GALLERY CINEMA ENGINE 2: GPU WEBGL2 REAL SOFT-CLOTH SILK-VELVET CURTAINS
+  // 32x64 vertex cloth mesh with pinned cornice + outer wall + cinched petite knot,
+  // multi-harmonic travelling breeze waves & real-time moving fold specular lighting!
+  // =========================================================================
+  const CLOTH_VS = `#version 300 es
+    precision highp float;
+    in vec2 aPos; // u in [0,1], v in [0,1] (v=0 top, v=1 bottom)
+    uniform float uTime;
+    uniform float uSide;  // -1.0 left, +1.0 right
+    uniform float uDraft; // gentle pointer air current
+    uniform float uImgRatioW; // fraction of canvas width occupied by unstretched curtain image (~0.855)
+    out vec2 vUv;
+    out float vSlope;
+
+    void main() {
+      float u = aPos.x;
+      float v = aPos.y;
+      vUv = vec2(u, v);
+
+      // free = 0 along pinned outer wall edge, 1 along free inner gold-piped drape & skirt
+      float freeEdge = (uSide < 0.0) ? u : (1.0 - u);
+
+      float pinTop   = smoothstep(0.0, 0.13, v);
+      float pinOuter = smoothstep(0.0, 0.22, freeEdge);
+      // Cinched cleanly at petite tieback knot around v = 0.435
+      float waistCinch = 1.0 - 0.80 * exp(-pow((v - 0.435) / 0.082, 2.0));
+      // Supple lower skirt catches fuller soft waves toward free bottom hem
+      float hemGain = 0.54 + 1.18 * pow(max(0.0, v - 0.44) / 0.56, 1.22);
+      float phaseShift = (uSide < 0.0) ? 0.0 : 2.15;
+
+      // Multi-harmonic travelling silk breeze waves flowing down the folds
+      float t = uTime;
+      float a1 = v * 6.2 - t * 1.42 + freeEdge * 2.1 + phaseShift;
+      float a2 = v * 11.4 - t * 2.18 + freeEdge * 3.7 + phaseShift * 1.6;
+      float a3 = v * 17.6 - t * 2.95 - freeEdge * 2.4 + phaseShift * 0.7;
+
+      float rawWave = sin(a1) + 0.44 * sin(a2) + 0.20 * sin(a3);
+      float dWave   = cos(a1) * 0.62 + 0.44 * cos(a2) * 0.85 + 0.20 * cos(a3) * 0.75;
+
+      // Subtle pendulum sway specifically around the hanging petite gold tassel (v ~ 0.44..0.60)
+      float tasselZone = exp(-pow((v - 0.52) / 0.085, 2.0)) * smoothstep(0.22, 0.55, freeEdge);
+      float tasselSway = sin(t * 1.42 - 0.85 + phaseShift) * 0.34 * tasselZone;
+
+      float env = pinTop * pinOuter * waistCinch * hemGain * (1.0 + uDraft * 0.55);
+      float dispX = (rawWave * 0.044 * env + tasselSway * 0.022) * (-uSide);
+      float dispY = -abs(rawWave) * 0.0045 * env;
+
+      // Map image cleanly flush to outer edge with ~14.5% inner wave-bleed room (ZERO clipping!)
+      float baseX = (uSide < 0.0) ? (u * uImgRatioW) : (1.0 - uImgRatioW + u * uImgRatioW);
+      float px = (baseX + dispX) * 2.0 - 1.0;
+      float py = 1.0 - (v + dispY) * 2.0;
+
+      vSlope = dWave * env;
+      gl_Position = vec4(px, py, 0.0, 1.0);
+    }
+  `;
+
+  const CLOTH_FS = `#version 300 es
+    precision highp float;
+    uniform sampler2D uTex;
+    in vec2 vUv;
+    in float vSlope;
+    out vec4 fragColor;
+
+    void main() {
+      vec4 col = texture(uTex, vUv);
+      if (col.a < 0.004) discard;
+      // Dynamic traveling silk-velvet fold sheen: crests catch warm light, troughs deepen smoothly!
+      float sheen = 1.0 + clamp(vSlope, -1.2, 1.2) * 0.135;
+      vec3 lit = clamp(col.rgb * sheen, 0.0, 1.0);
+      fragColor = vec4(lit * col.a, col.a);
+    }
+  `;
+
+  function createClothCurtain(canvas, srcUrl, side) {
+    if (!canvas) return null;
+    const ctrl = {
+      canvas, side, img: null, ready: false,
+      gl: null, prog: null, vao: null, idxCount: 0, tex: null,
+      uTime: null, uSide: null, uDraft: null, uImgRatioW: null,
+      draft: 0, draftTarget: 0,
+      use2D: false
+    };
+
+    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
+    if (gl) {
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          gl.deleteShader(s);
+          return null;
+        }
+        return s;
+      };
+      const vs = compile(gl.VERTEX_SHADER, CLOTH_VS);
+      const fs = compile(gl.FRAGMENT_SHADER, CLOTH_FS);
+      if (vs && fs) {
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          const cols = 32, rows = 64;
+          const verts = new Float32Array((cols + 1) * (rows + 1) * 2);
+          let vi = 0;
+          for (let r = 0; r <= rows; r++) {
+            const v = r / rows;
+            for (let c = 0; c <= cols; c++) {
+              verts[vi++] = c / cols;
+              verts[vi++] = v;
+            }
+          }
+          const indices = new Uint16Array(cols * rows * 6);
+          let ii = 0;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const a = r * (cols + 1) + c;
+              const b = a + 1;
+              const d = a + (cols + 1);
+              const e = d + 1;
+              indices[ii++] = a; indices[ii++] = d; indices[ii++] = b;
+              indices[ii++] = b; indices[ii++] = d; indices[ii++] = e;
+            }
+          }
+
+          const vao = gl.createVertexArray();
+          gl.bindVertexArray(vao);
+          const vbo = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+          gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+          const aLoc = gl.getAttribLocation(prog, 'aPos');
+          gl.enableVertexAttribArray(aLoc);
+          gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+
+          const ebo = gl.createBuffer();
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+          gl.bindVertexArray(null);
+
+          ctrl.gl = gl;
+          ctrl.prog = prog;
+          ctrl.vao = vao;
+          ctrl.idxCount = indices.length;
+          ctrl.uTime = gl.getUniformLocation(prog, 'uTime');
+          ctrl.uSide = gl.getUniformLocation(prog, 'uSide');
+          ctrl.uDraft = gl.getUniformLocation(prog, 'uDraft');
+          ctrl.uImgRatioW = gl.getUniformLocation(prog, 'uImgRatioW');
+        }
+      }
+    }
+    if (!ctrl.gl) ctrl.use2D = true;
+
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      ctrl.img = img;
+      if (ctrl.gl) {
+        const g = ctrl.gl;
+        const tex = g.createTexture();
+        g.bindTexture(g.TEXTURE_2D, tex);
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img);
+        ctrl.tex = tex;
+      }
+      ctrl.ready = true;
+      resizeClothCurtains();
+    };
+    img.src = srcUrl;
+    return ctrl;
+  }
+
+  const clothLeft = createClothCurtain(curtainLeftCanvas, './assets/curtain-velvet-left.png?v=20261225v2', -1.0);
+  const clothRight = createClothCurtain(curtainRightCanvas, './assets/curtain-velvet-right.png?v=20261225v2', 1.0);
+
+  function resizeClothCurtains() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [clothLeft, clothRight]) {
+      if (!c || !c.canvas) continue;
+      const r = c.canvas.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      const pw = Math.floor(r.width * dpr);
+      const ph = Math.floor(r.height * dpr);
+      if (c.canvas.width !== pw || c.canvas.height !== ph) {
+        c.canvas.width = pw;
+        c.canvas.height = ph;
+      }
+    }
+  }
+
+  function renderSingleCloth(c, now) {
+    if (!c || !c.ready || !c.img) return;
+    const cw = c.canvas.width, ch = c.canvas.height;
+    if (cw < 4 || ch < 4) return;
+
+    // Gentle pointer proximity draft boost
+    const nearEdge = c.side < 0 ? (state.mouseNX < -0.58) : (state.mouseNX > 0.58);
+    c.draftTarget = nearEdge ? 0.65 : 0.0;
+    c.draft = lerp(c.draft, c.draftTarget, 0.04);
+
+    const imgAspect = c.img.naturalWidth / Math.max(1, c.img.naturalHeight);
+    const canvasAspect = cw / ch;
+    const imgRatioW = clamp(imgAspect / canvasAspect, 0.55, 0.92);
+    const t = now * 0.001;
+
+    if (c.gl && c.tex) {
+      const gl = c.gl;
+      gl.viewport(0, 0, cw, ch);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(c.prog);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, c.tex);
+      gl.uniform1f(c.uTime, t);
+      gl.uniform1f(c.uSide, c.side);
+      gl.uniform1f(c.uDraft, c.draft);
+      gl.uniform1f(c.uImgRatioW, imgRatioW);
+      gl.bindVertexArray(c.vao);
+      gl.drawElements(gl.TRIANGLES, c.idxCount, gl.UNSIGNED_SHORT, 0);
+      gl.bindVertexArray(null);
+      return;
+    }
+
+    // Crisp 2D sliced cloth-wave fallback if WebGL2 unavailable
+    const ctx = c.canvas.getContext('2d');
+    ctx.clearRect(0, 0, cw, ch);
+    const slices = 72;
+    const drawW = cw * imgRatioW;
+    const baseX = c.side < 0 ? 0 : (cw - drawW);
+    const phaseShift = c.side < 0 ? 0 : 2.15;
+    for (let s = 0; s < slices; s++) {
+      const v = s / slices;
+      const sy = (s / slices) * c.img.naturalHeight;
+      const sh = Math.ceil(c.img.naturalHeight / slices) + 1;
+      const dy = (s / slices) * ch;
+      const dh = Math.ceil(ch / slices) + 1;
+      const pinTop = clamp(v / 0.14, 0, 1);
+      const waist = 1 - 0.78 * Math.exp(-Math.pow((v - 0.435) / 0.082, 2));
+      const hem = 0.54 + 1.15 * Math.pow(Math.max(0, v - 0.44) / 0.56, 1.2);
+      const wave = (Math.sin(v * 6.2 - t * 1.42 + phaseShift) + 0.42 * Math.sin(v * 11.4 - t * 2.18 + phaseShift)) * pinTop * waist * hem;
+      const shiftX = wave * cw * 0.032 * (-c.side);
+      ctx.drawImage(c.img, 0, sy, c.img.naturalWidth, sh, baseX + shiftX, dy, drawW, dh);
+    }
+  }
+
+  // =========================================================================
+  // GALLERY CINEMA ENGINE 3: CLOSE-UP FOREGROUND MUSEUM CROWD SILHOUETTES (DOF)
+  // Articulated realistic gallery visitors in 3 optical depth-of-field planes:
+  // - Mid-close contemplative viewers pausing & gently turning head to admire works
+  // - Near-foreground unhurried strolling & pausing visitors
+  // - Ultra-close shallow-DOF bokeh foreground passersby (85mm f/1.4 cinema look)
+  // =========================================================================
+  const crowdVisitors = [
+    // Plane 0: Mid-close viewers (blur 1.5px, alpha 0.64) — mostly admiring with occasional stroll
+    { plane: 0, x: 0.20, dir:  1, state: 'admire', timer: 7.5, speed: 0.017, scale: 0.78, hair: 'bun',    shoulderW: 1.00, walkPh: 0.2, gazeYaw:  0.14, gazeTarget:  0.14, gazeTimer: 2.8, phone: false },
+    { plane: 0, x: 0.44, dir: -1, state: 'admire', timer: 10.2,speed: 0.016, scale: 0.82, hair: 'short',  shoulderW: 1.14, walkPh: 1.9, gazeYaw: -0.10, gazeTarget: -0.10, gazeTimer: 3.6, phone: true  },
+    { plane: 0, x: 0.69, dir: -1, state: 'stroll', timer: 5.0, speed: 0.019, scale: 0.76, hair: 'bob',    shoulderW: 0.96, walkPh: 3.1, gazeYaw: -0.18, gazeTarget: -0.18, gazeTimer: 2.2, phone: false },
+    { plane: 0, x: 0.83, dir: -1, state: 'admire', timer: 8.8, speed: 0.016, scale: 0.80, hair: 'wavy',   shoulderW: 1.06, walkPh: 4.5, gazeYaw: -0.08, gazeTarget: -0.08, gazeTimer: 4.0, phone: false },
+    // Plane 1: Near-foreground strolling & pausing close-up visitors (blur 3.8px, alpha 0.78)
+    { plane: 1, x: 0.14, dir:  1, state: 'stroll', timer: 6.4, speed: 0.025, scale: 1.06, hair: 'short',  shoulderW: 1.16, walkPh: 0.8, gazeYaw:  0.16, gazeTarget:  0.16, gazeTimer: 2.4, phone: false },
+    { plane: 1, x: 0.56, dir: -1, state: 'admire', timer: 6.8, speed: 0.023, scale: 1.02, hair: 'long',   shoulderW: 0.98, walkPh: 2.6, gazeYaw:  0.06, gazeTarget:  0.06, gazeTimer: 3.1, phone: false },
+    { plane: 1, x: 0.88, dir: -1, state: 'stroll', timer: 8.0, speed: 0.027, scale: 1.08, hair: 'cap',    shoulderW: 1.12, walkPh: 5.1, gazeYaw: -0.20, gazeTarget: -0.20, gazeTimer: 2.0, phone: false },
+    // Plane 2: Ultra-close cinema bokeh passersby gliding slowly across extreme foreground (blur 7.6px, alpha 0.48)
+    { plane: 2, x: 0.31, dir:  1, state: 'stroll', timer: 99,  speed: 0.022, scale: 1.46, hair: 'short',  shoulderW: 1.18, walkPh: 1.2, gazeYaw:  0.12, gazeTarget:  0.12, gazeTimer: 5.0, phone: false }
+  ];
+
+  const CROWD_PLANES = [
+    { blur: 2.2, alpha: 0.58, baseRaise: 0.54 },
+    { blur: 4.4, alpha: 0.74, baseRaise: 0.68 },
+    { blur: 8.6, alpha: 0.44, baseRaise: 0.84 }
+  ];
+
+  function drawVisitorSilhouette(ctx, cx, bottomY, unitH, v, now) {
+    const t = now * 0.001;
+    const isWalking = v.state === 'stroll';
+    const walkBob = isWalking ? Math.abs(Math.sin(v.walkPh)) * unitH * 0.036 : Math.sin(t * 1.45 + v.walkPh) * unitH * 0.009;
+    const swayRot = isWalking ? Math.sin(v.walkPh) * 0.026 : Math.sin(t * 0.85 + v.walkPh) * 0.008;
+
+    const headR = unitH * 0.185;
+    const shoulderW = unitH * 0.52 * v.shoulderW;
+    const headCy = bottomY - unitH * 0.76 - walkBob;
+    const neckTopY = headCy + headR * 0.72;
+    const shoulderY = headCy + headR * 1.42;
+
+    ctx.save();
+    ctx.translate(cx, bottomY);
+    ctx.rotate(swayRot);
+    ctx.translate(-cx, -bottomY);
+
+    // 1. Tailored Coat / Jacket Shoulders & Upper Torso
+    ctx.beginPath();
+    ctx.moveTo(cx - shoulderW * 1.08, bottomY + 18);
+    ctx.bezierCurveTo(
+      cx - shoulderW * 1.04, shoulderY + unitH * 0.16,
+      cx - shoulderW * 0.86, shoulderY + unitH * 0.01,
+      cx - shoulderW * 0.42, shoulderY - unitH * 0.03
+    );
+    // Left neck slope
+    ctx.quadraticCurveTo(cx - headR * 0.46, shoulderY - unitH * 0.05, cx - headR * 0.38, neckTopY);
+    ctx.lineTo(cx + headR * 0.38, neckTopY);
+    // Right neck slope
+    ctx.quadraticCurveTo(cx + headR * 0.46, shoulderY - unitH * 0.05, cx + shoulderW * 0.42, shoulderY - unitH * 0.03);
+    ctx.bezierCurveTo(
+      cx + shoulderW * 0.86, shoulderY + unitH * 0.01,
+      cx + shoulderW * 1.04, shoulderY + unitH * 0.16,
+      cx + shoulderW * 1.08, bottomY + 18
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    // Optional subtle raised forearm + phone silhouette for an admiring viewer snapping a photo
+    if (v.phone && !isWalking) {
+      const lift = 0.5 + 0.5 * Math.sin(t * 0.55 + 0.4);
+      if (lift > 0.35) {
+        const px = cx + shoulderW * 0.58;
+        const py = shoulderY - unitH * (0.14 + lift * 0.08);
+        ctx.beginPath();
+        ctx.moveTo(cx + shoulderW * 0.68, bottomY + 10);
+        ctx.quadraticCurveTo(cx + shoulderW * 0.86, shoulderY + unitH * 0.08, px + headR * 0.18, py + headR * 0.55);
+        ctx.lineTo(px - headR * 0.12, py + headR * 0.55);
+        ctx.quadraticCurveTo(cx + shoulderW * 0.55, shoulderY + unitH * 0.14, cx + shoulderW * 0.38, bottomY + 10);
+        ctx.closePath();
+        ctx.fill();
+        // Tiny vertical smartphone held up
+        ctx.beginPath();
+        ctx.roundRect(px - headR * 0.22, py - headR * 0.42, headR * 0.44, headR * 0.78, 2.5);
+        ctx.fill();
+      }
+    }
+
+    // 2. Natural Articulated Head & Distinct Museum-Visitor Hairstyle
+    const hx = cx + v.gazeYaw * headR * 0.55;
+    const hy = headCy;
+    ctx.beginPath();
+    ctx.ellipse(hx, hy, headR * 0.86, headR * 1.02, v.gazeYaw * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (v.hair === 'bun') {
+      // Sleek high/back chignon bun
+      const bx = hx - v.gazeYaw * headR * 0.95;
+      const by = hy - headR * 0.62;
+      ctx.beginPath();
+      ctx.arc(bx, by, headR * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (v.hair === 'bob') {
+      // Clean architectural French bob curve framing jaw
+      ctx.beginPath();
+      ctx.moveTo(hx - headR * 0.96, hy + headR * 0.52);
+      ctx.bezierCurveTo(hx - headR * 1.08, hy - headR * 0.98, hx + headR * 1.08, hy - headR * 0.98, hx + headR * 0.96, hy + headR * 0.52);
+      ctx.quadraticCurveTo(hx, hy + headR * 0.78, hx - headR * 0.96, hy + headR * 0.52);
+      ctx.fill();
+    } else if (v.hair === 'long' || v.hair === 'wavy') {
+      // Soft flowing shoulder-length hair silhouette
+      const drop = v.hair === 'long' ? headR * 1.65 : headR * 1.18;
+      ctx.beginPath();
+      ctx.moveTo(hx - headR * 0.95, hy - headR * 0.1);
+      ctx.bezierCurveTo(hx - headR * 1.12, hy - headR * 1.18, hx + headR * 1.12, hy - headR * 1.18, hx + headR * 0.95, hy - headR * 0.1);
+      ctx.bezierCurveTo(hx + headR * 1.12, hy + drop * 0.55, hx + headR * 0.92, hy + drop, hx + headR * 0.52, hy + drop * 1.04);
+      ctx.lineTo(hx - headR * 0.52, hy + drop * 1.04);
+      ctx.bezierCurveTo(hx - headR * 0.92, hy + drop, hx - headR * 1.12, hy + drop * 0.55, hx - headR * 0.95, hy - headR * 0.1);
+      ctx.closePath();
+      ctx.fill();
+    } else if (v.hair === 'cap') {
+      // Minimalist curator cap brim angled toward gaze direction
+      const brimDir = v.dir >= 0 ? 1 : -1;
+      ctx.beginPath();
+      ctx.ellipse(hx + brimDir * headR * 0.34, hy - headR * 0.42, headR * 0.95, headR * 0.36, brimDir * -0.14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  let crowdLastAt = performance.now();
+  function renderCrowd(now) {
+    if (!crowdCanvas) return;
+    const rect = crowdCanvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+
+    const dt = Math.min(0.05, Math.max(0.004, (now - crowdLastAt) * 0.001));
+    crowdLastAt = now;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = rect.width, h = rect.height;
+    const pw = Math.floor(w * dpr), ph = Math.floor(h * dpr);
+    if (crowdCanvas.width !== pw || crowdCanvas.height !== ph) {
+      crowdCanvas.width = pw;
+      crowdCanvas.height = ph;
+    }
+
+    // Update visitor state machines (admiring <-> leisurely strolling)
+    for (const v of crowdVisitors) {
+      v.timer -= dt;
+      v.gazeTimer -= dt;
+      if (v.gazeTimer <= 0) {
+        v.gazeTimer = 2.0 + Math.random() * 3.4;
+        v.gazeTarget = v.state === 'stroll'
+          ? v.dir * (0.14 + Math.random() * 0.14)
+          : (Math.random() - 0.5) * 0.44;
+      }
+      v.gazeYaw = lerp(v.gazeYaw, v.gazeTarget, Math.min(1, dt * 2.4));
+
+      if (v.plane === 2) {
+        // Ultra-close bokeh foreground passerby slowly glides continuously across lens with generous off-screen interval
+        v.x += v.dir * v.speed * dt;
+        v.walkPh += dt * 3.8;
+        if (v.x > 1.38) { v.x = -0.32; v.dir = 1; }
+        else if (v.x < -0.38) { v.x = 1.32; v.dir = -1; }
+        continue;
+      }
+
+      if (v.state === 'stroll') {
+        v.x += v.dir * v.speed * dt;
+        v.walkPh += dt * (4.6 + v.plane * 0.5);
+        // Keep mid-ground visitors wandering organically across gallery width, wrap foreground walkers cleanly off-edge
+        if (v.plane === 0) {
+          if (v.x < 0.14) { v.x = 0.14; v.dir = 1; }
+          if (v.x > 0.86) { v.x = 0.86; v.dir = -1; }
+        } else {
+          if (v.x > 1.18) { v.x = -0.16; v.dir = 1; }
+          if (v.x < -0.18) { v.x = 1.16; v.dir = -1; }
+        }
+        if (v.timer <= 0 && v.x > 0.14 && v.x < 0.86) {
+          v.state = 'admire';
+          v.timer = 5.5 + Math.random() * 7.5;
+        }
+      } else {
+        // Standing admiring exhibit
+        if (v.timer <= 0) {
+          v.state = 'stroll';
+          v.timer = 3.8 + Math.random() * 5.2;
+          if (v.x < 0.25) v.dir = 1;
+          else if (v.x > 0.75) v.dir = -1;
+          else v.dir = Math.random() > 0.5 ? 1 : -1;
+        }
+      }
+    }
+
+    const ctx = crowdCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // Draw back-to-front across 3 shallow-DOF optical planes
+    for (let pi = 0; pi < CROWD_PLANES.length; pi++) {
+      const plane = CROWD_PLANES[pi];
+      ctx.save();
+      ctx.filter = `blur(${plane.blur}px)`;
+      ctx.fillStyle = `rgba(10, 10, 13, ${plane.alpha})`;
+      for (const v of crowdVisitors) {
+        if (v.plane !== pi) continue;
+        const unitH = h * plane.baseRaise * (0.94 + (v.scale - 0.8) * 0.16);
+        drawVisitorSilhouette(ctx, v.x * w, h + 10, unitH, v, now);
+      }
+      ctx.restore();
+    }
+
+    // Ultra-subtle bottom edge atmospheric grounding feather
+    const bg = ctx.createLinearGradient(0, h - 22, 0, h);
+    bg.addColorStop(0, 'rgba(10, 10, 13, 0)');
+    bg.addColorStop(1, 'rgba(10, 10, 13, 0.24)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, h - 22, w, 22);
+  }
+
+  function resizeGalleryCanvases() {
+    resizeClothCurtains();
+    // Dome & crowd canvases auto-fit their bounding boxes on render
+  }
 
   // =========================================================================
   // FX CANVAS & MAIN 60FPS ANIMATION LOOP
@@ -1977,21 +2827,12 @@
       renderFx(now);
     }
 
-    // GALLERY VIEW: Ultra-Delicate Natural Silk-Velvet Breathing Sway & Subtle Light-Catch Sheen
-    if (state.view === 'gallery') {
-      const t = now * 0.001;
-      const rotL    = Math.sin(t * 0.62) * 0.36 + Math.sin(t * 1.14 + 0.6) * 0.14;
-      const scaleL  = 1 + Math.sin(t * 0.54 + 0.5) * 0.009;
-      const sheenL  = 1.0 + Math.sin(t * 0.62 + 0.4) * 0.025;
-
-      const rotR    = -(Math.sin(t * 0.58 + 1.9) * 0.36 + Math.sin(t * 1.08 + 2.3) * 0.14);
-      const scaleR  = 1 + Math.sin(t * 0.50 + 2.2) * 0.009;
-      const sheenR  = 1.0 + Math.sin(t * 0.58 + 2.1) * 0.025;
-
-      velvetLeftEl.style.transform  = `rotate(${rotL.toFixed(3)}deg) scaleX(${scaleL.toFixed(4)})`;
-      velvetLeftEl.style.filter     = `brightness(${sheenL.toFixed(3)})`;
-      velvetRightEl.style.transform = `rotate(${rotR.toFixed(3)}deg) scaleX(${scaleR.toFixed(4)})`;
-      velvetRightEl.style.filter    = `brightness(${sheenR.toFixed(3)})`;
+    // GALLERY VIEW: Living Baroque Dome Sky/Sunbeams/Meteors + GPU WebGL2 Soft-Cloth Curtains + DOF Crowd!
+    if (state.view === 'gallery' || (galleryView && galleryView.classList.contains('is-open'))) {
+      renderDomeAtmosphere(now);
+      renderSingleCloth(clothLeft, now);
+      renderSingleCloth(clothRight, now);
+      renderCrowd(now);
     }
 
     requestAnimationFrame(tick);
@@ -2002,6 +2843,7 @@
   // =========================================================================
   window.addEventListener('resize', () => {
     resizeHeroCanvases();
+    resizeGalleryCanvases();
     if (spState.open) populateSpotlight(spState.activeId, false, null);
     if (edState.open) updateEditorPreview();
   });

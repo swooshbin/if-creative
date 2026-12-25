@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225" />
+  <link rel="stylesheet" href="./styles.css?v=20261225v2" />
 </head>
 <body>
   <!-- ======================================================================
@@ -176,56 +176,84 @@
   </div>
 
   <!-- ======================================================================
-       VIEW 2: PURE-WHITE (#FFFFFF) 24-PIECE WATERFALL MUSEUM + VELVET CURTAINS
+       VIEW 2: GRAND BAROQUE DOME (DAY/NIGHT SKY) + WHITE WATERFALL + SOFT VELVET CURTAINS + CROWD DOF
        ====================================================================== -->
   <section class="gallery-view" id="galleryView" aria-label="IF Creative Curated Waterfall Gallery" aria-hidden="true">
-    <!-- Native Unstretched Photorealistic Tied-Back Dark-Crimson Velvet Opera Curtains -->
+    <!-- WebGL2 Real Soft-Cloth Drapery Curtains (Above Dome & Wall, Delicate Petite Gold Tieback) -->
     <div class="velvet-curtain velvet-curtain-left" id="velvetLeft" aria-hidden="true">
-      <img src="./assets/curtain-velvet-left.png?v=20261225" alt="" draggable="false" />
+      <canvas class="velvet-cloth-canvas" id="curtainLeftCanvas"></canvas>
     </div>
     <div class="velvet-curtain velvet-curtain-right" id="velvetRight" aria-hidden="true">
-      <img src="./assets/curtain-velvet-right.png?v=20261225" alt="" draggable="false" />
+      <canvas class="velvet-cloth-canvas" id="curtainRightCanvas"></canvas>
     </div>
 
-    <!-- Scrollable Pure-White Waterfall Wall -->
+    <!-- Bottom Foreground Close-Up Museum Crowd Silhouettes (Multi-Plane Depth-of-Field Blur) -->
+    <div class="crowd-foreground" id="crowdForeground" aria-hidden="true">
+      <canvas class="crowd-canvas" id="crowdCanvas"></canvas>
+    </div>
+
+    <!-- Scrollable Architectural Gallery Hall (Full-Width Dome -> White Fade -> Pure White Frame Wall) -->
     <div class="gallery-scroll" id="galleryScroll">
-      <header class="gallery-topbar">
-        <button type="button" class="gallery-back-btn" id="btnBackHero" aria-label="Return to IF Creative Hero">
-          <span>←</span>
-          <span>Return</span>
-        </button>
+      <!-- Top Full-Bleed Baroque Glass Dome Header (Underneath Curtains) -->
+      <div class="gallery-dome-banner" id="galleryDomeBanner">
+        <!-- Living Day-to-Night Sky + Drifting Clouds + Stars + Micro Meteors behind glass dome -->
+        <canvas class="dome-sky-canvas" id="domeSkyCanvas" aria-hidden="true"></canvas>
+        <!-- Crisp Expanded Upper-Half Baroque Glass Dome Architecture (Transparent Glass Panes) -->
+        <img
+          class="dome-arch-img"
+          id="domeArchImg"
+          src="./assets/dome-arch.png?v=20261225v2"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+        <!-- Dynamic Volumetric Daytime Sunlight Rays & Atmospheric Dust Motes -->
+        <canvas class="dome-light-canvas" id="domeLightCanvas" aria-hidden="true"></canvas>
+        <!-- Smooth Multi-Stop Pure-White Gradient Transition into Gallery Wall -->
+        <div class="dome-white-fade" aria-hidden="true"></div>
 
-        <div class="gallery-search" id="gallerySearchWrap">
-          <svg class="gallery-search-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7.5"></circle>
-            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
-          </svg>
-          <input
-            type="search"
-            class="gallery-search-input"
-            id="gallerySearchInput"
-            placeholder="搜索作品、类目、标签或时间…"
-            aria-label="搜索画框作品"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <button type="button" class="gallery-search-clear" id="gallerySearchClear" aria-label="清空搜索" hidden>×</button>
+        <!-- Floating Translucent Museum Topbar & Minimalist Apple Search Bar -->
+        <header class="gallery-topbar">
+          <button type="button" class="gallery-back-btn" id="btnBackHero" aria-label="Return to IF Creative Hero">
+            <span>←</span>
+            <span>Return</span>
+          </button>
+
+          <div class="gallery-search" id="gallerySearchWrap">
+            <svg class="gallery-search-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+              type="search"
+              class="gallery-search-input"
+              id="gallerySearchInput"
+              placeholder="搜索作品、类目、标签或时间…"
+              aria-label="搜索画框作品"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="gallery-search-clear" id="gallerySearchClear" aria-label="清空搜索" hidden>×</button>
+          </div>
+
+          <div class="gallery-title-mini">
+            <span class="mini-eyebrow">IF CREATIVE</span>
+            <span class="mini-sep">·</span>
+            <span class="mini-sub" id="galleryCountLabel">24 Works + 10 Editable</span>
+          </div>
+        </header>
+      </div>
+
+      <!-- Pure-White (#FFFFFF) Gallery Frame Wall Section (All Frames Strictly Inside White Area!) -->
+      <div class="gallery-wall-section">
+        <!-- 4-Column Wide-Spaced Waterfall Museum Wall -->
+        <div class="salon-wall" id="salonWall"></div>
+
+        <!-- Empty Search State -->
+        <div class="gallery-empty-state" id="galleryEmptyState" hidden>
+          <p class="gallery-empty-title" id="galleryEmptyText">未找到匹配作品</p>
+          <button type="button" class="gallery-empty-reset" id="galleryEmptyReset">显示全部画框</button>
         </div>
-
-        <div class="gallery-title-mini">
-          <span class="mini-eyebrow">IF CREATIVE</span>
-          <span class="mini-sep">·</span>
-          <span class="mini-sub" id="galleryCountLabel">24 Works + 10 Editable</span>
-        </div>
-      </header>
-
-      <!-- 4-Column Wide-Spaced Waterfall Museum Wall -->
-      <div class="salon-wall" id="salonWall"></div>
-
-      <!-- Empty Search State -->
-      <div class="gallery-empty-state" id="galleryEmptyState" hidden>
-        <p class="gallery-empty-title" id="galleryEmptyText">未找到匹配作品</p>
-        <button type="button" class="gallery-empty-reset" id="galleryEmptyReset">显示全部画框</button>
       </div>
     </div>
 
@@ -386,6 +414,6 @@
     <div class="gallery-toast" id="galleryToast" role="status" aria-live="polite"></div>
   </section>
 
-  <script src="./app.js?v=20261225"></script>
+  <script src="./app.js?v=20261225v2"></script>
 </body>
 </html>

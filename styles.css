@@ -715,53 +715,50 @@ body {
   pointer-events: auto;
 }
 
-/* Native Unstretched 4K Haute-Couture Dark-Crimson Silk-Velvet Opera Curtains
-   Subpixel anti-aliased edges + directional multi-layer shadow onto pure #FFFFFF gallery wall */
+/* WebGL2 Real Soft-Cloth Silk-Velvet Opera Curtains (Pinned Top + Waist, Supple Ripple!)
+   Canvas includes gentle internal wave bleed margin so soft billowing never clips */
 .velvet-curtain {
   position: fixed;
-  top: -1vh;
-  height: 102vh;
-  width: auto;
+  top: -1.5vh;
+  height: 103vh;
+  width: 54vh;
   pointer-events: none;
   z-index: 30;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
   opacity: 0;
   transition: opacity 0.72s ease, transform 0.95s var(--ease-portal);
 }
 
-.velvet-curtain img {
+.velvet-cloth-canvas {
   display: block;
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
+  pointer-events: none;
 }
 
-/* Tuck -9.5vh off-edge so sculpted gold tassel stays 100% visible while clearing topbar & all 4 columns */
+/* Tuck outer margin so petite sculpted gold tassel stays 100% visible & clears all 4 columns */
 .velvet-curtain-left {
-  left: -9.5vh;
+  left: -10.2vh;
   transform-origin: 0% 0%;
   transform: translateX(-55%);
 }
 
-.velvet-curtain-left img {
+.velvet-curtain-left .velvet-cloth-canvas {
   filter:
-    drop-shadow(6px 5px 8px rgba(34, 6, 12, 0.22))
-    drop-shadow(18px 14px 28px rgba(26, 4, 10, 0.14))
-    contrast(1.03) saturate(1.05);
+    drop-shadow(6px 5px 8px rgba(30, 5, 10, 0.22))
+    drop-shadow(18px 14px 28px rgba(24, 4, 10, 0.14));
 }
 
 .velvet-curtain-right {
-  right: -9.5vh;
+  right: -10.2vh;
   transform-origin: 100% 0%;
   transform: translateX(55%);
 }
 
-.velvet-curtain-right img {
+.velvet-curtain-right .velvet-cloth-canvas {
   filter:
-    drop-shadow(-6px 5px 8px rgba(34, 6, 12, 0.20))
-    drop-shadow(-18px 14px 28px rgba(26, 4, 10, 0.13))
-    contrast(1.03) saturate(1.05);
+    drop-shadow(-6px 5px 8px rgba(30, 5, 10, 0.20))
+    drop-shadow(-18px 14px 28px rgba(24, 4, 10, 0.13));
 }
 
 .gallery-view.is-open .velvet-curtain-left,
@@ -770,7 +767,35 @@ body {
   transform: translateX(0);
 }
 
-/* Scrollable Pure-White Wall with Generous Curated Air & Clean Curtain Clearance */
+/* Bottom Foreground Museum Crowd Silhouettes (Close-Up Shallow Depth-of-Field Blur) */
+.crowd-foreground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(118px, 18.5vh, 192px);
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.gallery-view.is-open .crowd-foreground {
+  opacity: 1;
+}
+
+.gallery-view.is-modal-open .crowd-foreground {
+  opacity: 0;
+}
+
+.crowd-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Scrollable Architectural Hall: Full-Width Top Dome -> Pure-White Gradient -> Pure-White Wall */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -779,7 +804,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   background-color: #ffffff;
-  padding: 20px clamp(114px, 10.2vw, 174px) 110px;
+  padding: 0;
   scroll-behavior: smooth;
 }
 
@@ -790,10 +815,82 @@ body {
   border-radius: 999px;
 }
 
+/* Full-Bleed Upper-Half Baroque Glass Dome Banner (Underneath Velvet Curtains!) */
+.gallery-dome-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 50vh, 520px);
+  overflow: hidden;
+  background-color: #161d2e;
+}
+
+.dome-sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dome-arch-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  pointer-events: none;
+  will-change: filter;
+}
+
+.dome-light-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Smooth Pure-White Architectural Transition dissolving Dome into #FFFFFF Gallery Wall */
+.dome-white-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 44%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    rgba(255, 255, 255, 0.56) 54%,
+    rgba(255, 255, 255, 0.90) 80%,
+    #ffffff 100%
+  );
+}
+
+/* Pure-White (#FFFFFF) Gallery Frame Zone — Strictly Below Dome Transition */
+.gallery-wall-section {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  background-color: #ffffff;
+  padding: clamp(16px, 2.4vh, 30px) clamp(114px, 10.2vw, 174px) clamp(190px, 25vh, 260px);
+}
+
 .gallery-topbar {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 8;
   max-width: 1580px;
-  margin: 0 auto 24px;
-  padding: 0 clamp(134px, 13.4vw, 220px);
+  margin: 0 auto;
+  padding: 0 clamp(238px, 22vw, 352px);
   display: grid;
   grid-template-columns: auto minmax(180px, 286px) auto;
   align-items: center;
@@ -801,7 +898,7 @@ body {
   gap: 16px;
 }
 
-/* Minimalist Apple-Style Gallery Search Capsule */
+/* Minimalist Apple Frosted Glass Search Capsule (Legible over Day & Night Dome Arch) */
 .gallery-search {
   position: relative;
   width: 100%;
@@ -809,22 +906,25 @@ body {
   display: flex;
   align-items: center;
   border-radius: 999px;
-  background: #f6f5f3;
-  border: 1px solid rgba(25, 22, 18, 0.11);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.16);
   padding: 0 12px;
   gap: 8px;
   transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 .gallery-search:hover {
-  background: #f1efec;
-  border-color: rgba(25, 22, 18, 0.20);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.85);
 }
 
 .gallery-search:focus-within {
   background: #ffffff;
-  border-color: rgba(25, 22, 18, 0.42);
-  box-shadow: 0 4px 16px rgba(18, 15, 12, 0.07), 0 0 0 3px rgba(25, 22, 18, 0.06);
+  border-color: rgba(25, 22, 18, 0.36);
+  box-shadow: 0 6px 24px rgba(12, 10, 14, 0.22), 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 .gallery-search-icon {
@@ -932,9 +1032,12 @@ body {
   gap: 7px;
   padding: 6px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(25, 22, 18, 0.14);
-  background: #ffffff;
-  color: #241f1c;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.16);
+  color: #1f1b18;
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
@@ -956,6 +1059,13 @@ body {
   align-items: baseline;
   gap: 8px;
   white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.14);
 }
 
 .mini-eyebrow {
@@ -995,9 +1105,9 @@ body {
   gap: clamp(36px, 3.6vw, 56px);
 }
 
-/* Outer left & outer right columns tuck cleanly below the sweeping velvet diagonal */
+/* Gentle curated stagger on outer columns (now starting cleanly on pure white below the grand dome!) */
 .salon-col-outer {
-  padding-top: clamp(178px, 23vh, 238px);
+  padding-top: clamp(26px, 3.6vh, 46px);
 }
 
 .salon-piece {
@@ -1869,9 +1979,10 @@ body {
     gap: clamp(28px, 3.6vw, 44px);
   }
   .salon-col-outer { padding-top: 0; }
-  .gallery-scroll { padding: 18px clamp(74px, 11vw, 130px) 72px; }
+  .gallery-dome-banner { height: clamp(270px, 40vh, 400px); }
+  .gallery-wall-section { padding: 18px clamp(74px, 11vw, 130px) 170px; }
   .gallery-topbar {
-    padding: 0 clamp(32px, 5vw, 90px);
+    padding: 0 clamp(140px, 16vw, 220px);
     grid-template-columns: auto 1fr;
     row-gap: 10px;
   }
@@ -1904,10 +2015,12 @@ body {
   .hero-title { font-size: 26px; }
   .touch-hand-anchor { width: 66vw; }
 
-  .velvet-curtain-left { left: -16vh; }
-  .velvet-curtain-right { right: -16vh; }
-  .gallery-scroll { padding: 14px 58px 56px; }
-  .gallery-topbar { padding: 0; }
+  .velvet-curtain-left { left: -18vh; }
+  .velvet-curtain-right { right: -18vh; }
+  .gallery-dome-banner { height: 240px; }
+  .gallery-wall-section { padding: 14px 54px 140px; }
+  .gallery-topbar { padding: 0 58px; }
+  .crowd-foreground { height: 110px; }
   .salon-wall { grid-template-columns: 1fr; }
 }
 
