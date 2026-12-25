@@ -32,7 +32,9 @@
   const velvetRightEl = document.getElementById('velvetRight');
   const curtainLeftCanvas = document.getElementById('curtainLeftCanvas');
   const curtainRightCanvas = document.getElementById('curtainRightCanvas');
-  const crowdCanvas = document.getElementById('crowdCanvas');
+  const galleryFooterScene = document.getElementById('galleryFooterScene');
+  const footerSceneImg = document.getElementById('footerSceneImg');
+  const footerMotionCanvas = document.getElementById('footerMotionCanvas');
   const galleryDomeBanner = document.getElementById('galleryDomeBanner');
   const domeSkyCanvas = document.getElementById('domeSkyCanvas');
   const domeArchImg = document.getElementById('domeArchImg');
@@ -2143,22 +2145,21 @@
       float hemGain = 0.54 + 1.18 * pow(max(0.0, v - 0.44) / 0.56, 1.22);
       float phaseShift = (uSide < 0.0) ? 0.0 : 2.15;
 
-      // Multi-harmonic travelling silk breeze waves flowing down the folds
+      // Calmed, heavy Italian silk-velvet physics: long-wavelength slow museum breath (ZERO jitter!)
       float t = uTime;
-      float a1 = v * 6.2 - t * 1.42 + freeEdge * 2.1 + phaseShift;
-      float a2 = v * 11.4 - t * 2.18 + freeEdge * 3.7 + phaseShift * 1.6;
-      float a3 = v * 17.6 - t * 2.95 - freeEdge * 2.4 + phaseShift * 0.7;
+      float a1 = v * 2.35 - t * 0.44 + freeEdge * 0.85 + phaseShift;
+      float a2 = v * 3.85 - t * 0.68 + freeEdge * 1.25 + phaseShift * 1.5;
 
-      float rawWave = sin(a1) + 0.44 * sin(a2) + 0.20 * sin(a3);
-      float dWave   = cos(a1) * 0.62 + 0.44 * cos(a2) * 0.85 + 0.20 * cos(a3) * 0.75;
+      float rawWave = sin(a1) + 0.26 * sin(a2);
+      float dWave   = cos(a1) * 0.48 + 0.26 * cos(a2) * 0.56;
 
-      // Subtle pendulum sway specifically around the hanging petite gold tassel (v ~ 0.44..0.60)
+      // Whisper-soft delayed pendulum drift on the petite antique-gold tassel
       float tasselZone = exp(-pow((v - 0.52) / 0.085, 2.0)) * smoothstep(0.22, 0.55, freeEdge);
-      float tasselSway = sin(t * 1.42 - 0.85 + phaseShift) * 0.34 * tasselZone;
+      float tasselSway = sin(t * 0.44 - 0.85 + phaseShift) * 0.26 * tasselZone;
 
-      float env = pinTop * pinOuter * waistCinch * hemGain * (1.0 + uDraft * 0.55);
-      float dispX = (rawWave * 0.044 * env + tasselSway * 0.022) * (-uSide);
-      float dispY = -abs(rawWave) * 0.0045 * env;
+      float env = pinTop * pinOuter * waistCinch * hemGain * (1.0 + uDraft * 0.18);
+      float dispX = (rawWave * 0.0115 * env + tasselSway * 0.0055) * (-uSide);
+      float dispY = -abs(rawWave) * 0.0012 * env;
 
       // Map image cleanly flush to outer edge with ~14.5% inner wave-bleed room (ZERO clipping!)
       float baseX = (uSide < 0.0) ? (u * uImgRatioW) : (1.0 - uImgRatioW + u * uImgRatioW);
@@ -2180,8 +2181,8 @@
     void main() {
       vec4 col = texture(uTex, vUv);
       if (col.a < 0.004) discard;
-      // Dynamic traveling silk-velvet fold sheen: crests catch warm light, troughs deepen smoothly!
-      float sheen = 1.0 + clamp(vSlope, -1.2, 1.2) * 0.135;
+      // Subtle sumptuous silk-velvet light breath sliding gently across moving folds
+      float sheen = 1.0 + clamp(vSlope, -1.0, 1.0) * 0.048;
       vec3 lit = clamp(col.rgb * sheen, 0.0, 1.0);
       fragColor = vec4(lit * col.a, col.a);
     }
@@ -2290,8 +2291,8 @@
     return ctrl;
   }
 
-  const clothLeft = createClothCurtain(curtainLeftCanvas, './assets/curtain-velvet-left.png?v=20261225v2', -1.0);
-  const clothRight = createClothCurtain(curtainRightCanvas, './assets/curtain-velvet-right.png?v=20261225v2', 1.0);
+  const clothLeft = createClothCurtain(curtainLeftCanvas, './assets/curtain-velvet-left.png?v=20261225v3', -1.0);
+  const clothRight = createClothCurtain(curtainRightCanvas, './assets/curtain-velvet-right.png?v=20261225v3', 1.0);
 
   function resizeClothCurtains() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2313,10 +2314,10 @@
     const cw = c.canvas.width, ch = c.canvas.height;
     if (cw < 4 || ch < 4) return;
 
-    // Gentle pointer proximity draft boost
-    const nearEdge = c.side < 0 ? (state.mouseNX < -0.58) : (state.mouseNX > 0.58);
-    c.draftTarget = nearEdge ? 0.65 : 0.0;
-    c.draft = lerp(c.draft, c.draftTarget, 0.04);
+    // Gentle pointer proximity air drift (ultra-smooth inertia)
+    const nearEdge = c.side < 0 ? (state.mouseNX < -0.62) : (state.mouseNX > 0.62);
+    c.draftTarget = nearEdge ? 0.45 : 0.0;
+    c.draft = lerp(c.draft, c.draftTarget, 0.018);
 
     const imgAspect = c.img.naturalWidth / Math.max(1, c.img.naturalHeight);
     const canvasAspect = cw / ch;
@@ -2359,234 +2360,100 @@
       const pinTop = clamp(v / 0.14, 0, 1);
       const waist = 1 - 0.78 * Math.exp(-Math.pow((v - 0.435) / 0.082, 2));
       const hem = 0.54 + 1.15 * Math.pow(Math.max(0, v - 0.44) / 0.56, 1.2);
-      const wave = (Math.sin(v * 6.2 - t * 1.42 + phaseShift) + 0.42 * Math.sin(v * 11.4 - t * 2.18 + phaseShift)) * pinTop * waist * hem;
-      const shiftX = wave * cw * 0.032 * (-c.side);
+      const wave = (Math.sin(v * 2.35 - t * 0.44 + phaseShift) + 0.26 * Math.sin(v * 3.85 - t * 0.68 + phaseShift)) * pinTop * waist * hem;
+      const shiftX = wave * cw * 0.010 * (-c.side);
       ctx.drawImage(c.img, 0, sy, c.img.naturalWidth, sh, baseX + shiftX, dy, drawW, dh);
     }
   }
 
   // =========================================================================
-  // GALLERY CINEMA ENGINE 3: CLOSE-UP FOREGROUND MUSEUM CROWD SILHOUETTES (DOF)
-  // Articulated realistic gallery visitors in 3 optical depth-of-field planes:
-  // - Mid-close contemplative viewers pausing & gently turning head to admire works
-  // - Near-foreground unhurried strolling & pausing visitors
-  // - Ultra-close shallow-DOF bokeh foreground passersby (85mm f/1.4 cinema look)
+  // GALLERY CINEMA ENGINE 3: BOTTOM REAL-SCENE MUSEUM CROWD SUBTLE ATMOSPHERE
+  // Only renders when the bottom footer photograph scrolls into view!
+  // Adds subtle scroll-depth parallax, quiet glowing phone light breath & slow
+  // bokeh foreground passerby drifting lazily across the lower exhibition floor!
   // =========================================================================
-  const crowdVisitors = [
-    // Plane 0: Mid-close viewers (blur 1.5px, alpha 0.64) — mostly admiring with occasional stroll
-    { plane: 0, x: 0.20, dir:  1, state: 'admire', timer: 7.5, speed: 0.017, scale: 0.78, hair: 'bun',    shoulderW: 1.00, walkPh: 0.2, gazeYaw:  0.14, gazeTarget:  0.14, gazeTimer: 2.8, phone: false },
-    { plane: 0, x: 0.44, dir: -1, state: 'admire', timer: 10.2,speed: 0.016, scale: 0.82, hair: 'short',  shoulderW: 1.14, walkPh: 1.9, gazeYaw: -0.10, gazeTarget: -0.10, gazeTimer: 3.6, phone: true  },
-    { plane: 0, x: 0.69, dir: -1, state: 'stroll', timer: 5.0, speed: 0.019, scale: 0.76, hair: 'bob',    shoulderW: 0.96, walkPh: 3.1, gazeYaw: -0.18, gazeTarget: -0.18, gazeTimer: 2.2, phone: false },
-    { plane: 0, x: 0.83, dir: -1, state: 'admire', timer: 8.8, speed: 0.016, scale: 0.80, hair: 'wavy',   shoulderW: 1.06, walkPh: 4.5, gazeYaw: -0.08, gazeTarget: -0.08, gazeTimer: 4.0, phone: false },
-    // Plane 1: Near-foreground strolling & pausing close-up visitors (blur 3.8px, alpha 0.78)
-    { plane: 1, x: 0.14, dir:  1, state: 'stroll', timer: 6.4, speed: 0.025, scale: 1.06, hair: 'short',  shoulderW: 1.16, walkPh: 0.8, gazeYaw:  0.16, gazeTarget:  0.16, gazeTimer: 2.4, phone: false },
-    { plane: 1, x: 0.56, dir: -1, state: 'admire', timer: 6.8, speed: 0.023, scale: 1.02, hair: 'long',   shoulderW: 0.98, walkPh: 2.6, gazeYaw:  0.06, gazeTarget:  0.06, gazeTimer: 3.1, phone: false },
-    { plane: 1, x: 0.88, dir: -1, state: 'stroll', timer: 8.0, speed: 0.027, scale: 1.08, hair: 'cap',    shoulderW: 1.12, walkPh: 5.1, gazeYaw: -0.20, gazeTarget: -0.20, gazeTimer: 2.0, phone: false },
-    // Plane 2: Ultra-close cinema bokeh passersby gliding slowly across extreme foreground (blur 7.6px, alpha 0.48)
-    { plane: 2, x: 0.31, dir:  1, state: 'stroll', timer: 99,  speed: 0.022, scale: 1.46, hair: 'short',  shoulderW: 1.18, walkPh: 1.2, gazeYaw:  0.12, gazeTarget:  0.12, gazeTimer: 5.0, phone: false }
+  const footerPassers = [
+    { x: -0.18, dir: 1,  speed: 0.024, scale: 1.18, blur: 8.5, alpha: 0.42, walkPh: 0.4 },
+    { x:  1.32, dir: -1, speed: 0.019, scale: 1.32, blur: 10.5, alpha: 0.34, walkPh: 2.6 }
   ];
 
-  const CROWD_PLANES = [
-    { blur: 2.2, alpha: 0.58, baseRaise: 0.54 },
-    { blur: 4.4, alpha: 0.74, baseRaise: 0.68 },
-    { blur: 8.6, alpha: 0.44, baseRaise: 0.84 }
-  ];
+  let footerLastAt = performance.now();
+  function renderFooterSceneAtmosphere(now) {
+    if (!galleryFooterScene || !footerMotionCanvas) return;
+    const rect = galleryFooterScene.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Skip work completely until user scrolls down near the bottom of the gallery!
+    if (rect.top > vh + 80 || rect.bottom < -80 || rect.width < 10 || rect.height < 10) return;
 
-  function drawVisitorSilhouette(ctx, cx, bottomY, unitH, v, now) {
-    const t = now * 0.001;
-    const isWalking = v.state === 'stroll';
-    const walkBob = isWalking ? Math.abs(Math.sin(v.walkPh)) * unitH * 0.036 : Math.sin(t * 1.45 + v.walkPh) * unitH * 0.009;
-    const swayRot = isWalking ? Math.sin(v.walkPh) * 0.026 : Math.sin(t * 0.85 + v.walkPh) * 0.008;
+    const dt = Math.min(0.05, Math.max(0.004, (now - footerLastAt) * 0.001));
+    footerLastAt = now;
 
-    const headR = unitH * 0.185;
-    const shoulderW = unitH * 0.52 * v.shoulderW;
-    const headCy = bottomY - unitH * 0.76 - walkBob;
-    const neckTopY = headCy + headR * 0.72;
-    const shoulderY = headCy + headR * 1.42;
-
-    ctx.save();
-    ctx.translate(cx, bottomY);
-    ctx.rotate(swayRot);
-    ctx.translate(-cx, -bottomY);
-
-    // 1. Tailored Coat / Jacket Shoulders & Upper Torso
-    ctx.beginPath();
-    ctx.moveTo(cx - shoulderW * 1.08, bottomY + 18);
-    ctx.bezierCurveTo(
-      cx - shoulderW * 1.04, shoulderY + unitH * 0.16,
-      cx - shoulderW * 0.86, shoulderY + unitH * 0.01,
-      cx - shoulderW * 0.42, shoulderY - unitH * 0.03
-    );
-    // Left neck slope
-    ctx.quadraticCurveTo(cx - headR * 0.46, shoulderY - unitH * 0.05, cx - headR * 0.38, neckTopY);
-    ctx.lineTo(cx + headR * 0.38, neckTopY);
-    // Right neck slope
-    ctx.quadraticCurveTo(cx + headR * 0.46, shoulderY - unitH * 0.05, cx + shoulderW * 0.42, shoulderY - unitH * 0.03);
-    ctx.bezierCurveTo(
-      cx + shoulderW * 0.86, shoulderY + unitH * 0.01,
-      cx + shoulderW * 1.04, shoulderY + unitH * 0.16,
-      cx + shoulderW * 1.08, bottomY + 18
-    );
-    ctx.closePath();
-    ctx.fill();
-
-    // Optional subtle raised forearm + phone silhouette for an admiring viewer snapping a photo
-    if (v.phone && !isWalking) {
-      const lift = 0.5 + 0.5 * Math.sin(t * 0.55 + 0.4);
-      if (lift > 0.35) {
-        const px = cx + shoulderW * 0.58;
-        const py = shoulderY - unitH * (0.14 + lift * 0.08);
-        ctx.beginPath();
-        ctx.moveTo(cx + shoulderW * 0.68, bottomY + 10);
-        ctx.quadraticCurveTo(cx + shoulderW * 0.86, shoulderY + unitH * 0.08, px + headR * 0.18, py + headR * 0.55);
-        ctx.lineTo(px - headR * 0.12, py + headR * 0.55);
-        ctx.quadraticCurveTo(cx + shoulderW * 0.55, shoulderY + unitH * 0.14, cx + shoulderW * 0.38, bottomY + 10);
-        ctx.closePath();
-        ctx.fill();
-        // Tiny vertical smartphone held up
-        ctx.beginPath();
-        ctx.roundRect(px - headR * 0.22, py - headR * 0.42, headR * 0.44, headR * 0.78, 2.5);
-        ctx.fill();
-      }
+    // Gentle scroll-linked architectural parallax depth on the real 35mm crowd photo
+    if (footerSceneImg) {
+      const progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+      const shiftY = (progress - 0.5) * -10;
+      footerSceneImg.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0)`;
     }
-
-    // 2. Natural Articulated Head & Distinct Museum-Visitor Hairstyle
-    const hx = cx + v.gazeYaw * headR * 0.55;
-    const hy = headCy;
-    ctx.beginPath();
-    ctx.ellipse(hx, hy, headR * 0.86, headR * 1.02, v.gazeYaw * 0.28, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (v.hair === 'bun') {
-      // Sleek high/back chignon bun
-      const bx = hx - v.gazeYaw * headR * 0.95;
-      const by = hy - headR * 0.62;
-      ctx.beginPath();
-      ctx.arc(bx, by, headR * 0.42, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (v.hair === 'bob') {
-      // Clean architectural French bob curve framing jaw
-      ctx.beginPath();
-      ctx.moveTo(hx - headR * 0.96, hy + headR * 0.52);
-      ctx.bezierCurveTo(hx - headR * 1.08, hy - headR * 0.98, hx + headR * 1.08, hy - headR * 0.98, hx + headR * 0.96, hy + headR * 0.52);
-      ctx.quadraticCurveTo(hx, hy + headR * 0.78, hx - headR * 0.96, hy + headR * 0.52);
-      ctx.fill();
-    } else if (v.hair === 'long' || v.hair === 'wavy') {
-      // Soft flowing shoulder-length hair silhouette
-      const drop = v.hair === 'long' ? headR * 1.65 : headR * 1.18;
-      ctx.beginPath();
-      ctx.moveTo(hx - headR * 0.95, hy - headR * 0.1);
-      ctx.bezierCurveTo(hx - headR * 1.12, hy - headR * 1.18, hx + headR * 1.12, hy - headR * 1.18, hx + headR * 0.95, hy - headR * 0.1);
-      ctx.bezierCurveTo(hx + headR * 1.12, hy + drop * 0.55, hx + headR * 0.92, hy + drop, hx + headR * 0.52, hy + drop * 1.04);
-      ctx.lineTo(hx - headR * 0.52, hy + drop * 1.04);
-      ctx.bezierCurveTo(hx - headR * 0.92, hy + drop, hx - headR * 1.12, hy + drop * 0.55, hx - headR * 0.95, hy - headR * 0.1);
-      ctx.closePath();
-      ctx.fill();
-    } else if (v.hair === 'cap') {
-      // Minimalist curator cap brim angled toward gaze direction
-      const brimDir = v.dir >= 0 ? 1 : -1;
-      ctx.beginPath();
-      ctx.ellipse(hx + brimDir * headR * 0.34, hy - headR * 0.42, headR * 0.95, headR * 0.36, brimDir * -0.14, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.restore();
-  }
-
-  let crowdLastAt = performance.now();
-  function renderCrowd(now) {
-    if (!crowdCanvas) return;
-    const rect = crowdCanvas.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
-
-    const dt = Math.min(0.05, Math.max(0.004, (now - crowdLastAt) * 0.001));
-    crowdLastAt = now;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = rect.width, h = rect.height;
     const pw = Math.floor(w * dpr), ph = Math.floor(h * dpr);
-    if (crowdCanvas.width !== pw || crowdCanvas.height !== ph) {
-      crowdCanvas.width = pw;
-      crowdCanvas.height = ph;
+    if (footerMotionCanvas.width !== pw || footerMotionCanvas.height !== ph) {
+      footerMotionCanvas.width = pw;
+      footerMotionCanvas.height = ph;
     }
 
-    // Update visitor state machines (admiring <-> leisurely strolling)
-    for (const v of crowdVisitors) {
-      v.timer -= dt;
-      v.gazeTimer -= dt;
-      if (v.gazeTimer <= 0) {
-        v.gazeTimer = 2.0 + Math.random() * 3.4;
-        v.gazeTarget = v.state === 'stroll'
-          ? v.dir * (0.14 + Math.random() * 0.14)
-          : (Math.random() - 0.5) * 0.44;
-      }
-      v.gazeYaw = lerp(v.gazeYaw, v.gazeTarget, Math.min(1, dt * 2.4));
-
-      if (v.plane === 2) {
-        // Ultra-close bokeh foreground passerby slowly glides continuously across lens with generous off-screen interval
-        v.x += v.dir * v.speed * dt;
-        v.walkPh += dt * 3.8;
-        if (v.x > 1.38) { v.x = -0.32; v.dir = 1; }
-        else if (v.x < -0.38) { v.x = 1.32; v.dir = -1; }
-        continue;
-      }
-
-      if (v.state === 'stroll') {
-        v.x += v.dir * v.speed * dt;
-        v.walkPh += dt * (4.6 + v.plane * 0.5);
-        // Keep mid-ground visitors wandering organically across gallery width, wrap foreground walkers cleanly off-edge
-        if (v.plane === 0) {
-          if (v.x < 0.14) { v.x = 0.14; v.dir = 1; }
-          if (v.x > 0.86) { v.x = 0.86; v.dir = -1; }
-        } else {
-          if (v.x > 1.18) { v.x = -0.16; v.dir = 1; }
-          if (v.x < -0.18) { v.x = 1.16; v.dir = -1; }
-        }
-        if (v.timer <= 0 && v.x > 0.14 && v.x < 0.86) {
-          v.state = 'admire';
-          v.timer = 5.5 + Math.random() * 7.5;
-        }
-      } else {
-        // Standing admiring exhibit
-        if (v.timer <= 0) {
-          v.state = 'stroll';
-          v.timer = 3.8 + Math.random() * 5.2;
-          if (v.x < 0.25) v.dir = 1;
-          else if (v.x > 0.75) v.dir = -1;
-          else v.dir = Math.random() > 0.5 ? 1 : -1;
-        }
-      }
-    }
-
-    const ctx = crowdCanvas.getContext('2d');
+    const ctx = footerMotionCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    const t = now * 0.001;
 
-    // Draw back-to-front across 3 shallow-DOF optical planes
-    for (let pi = 0; pi < CROWD_PLANES.length; pi++) {
-      const plane = CROWD_PLANES[pi];
+    // 1. Subtle breathing soft screen-glow aligned strictly over the raised smartphone screen (~63.0% W, 37% H)
+    const phoneGlow = 0.5 + 0.5 * Math.sin(t * 1.4);
+    const px = w * 0.630, py = h * 0.37;
+    const pg = ctx.createRadialGradient(px, py, 1, px, py, 22);
+    pg.addColorStop(0, `rgba(215, 236, 255, ${(0.11 * phoneGlow).toFixed(3)})`);
+    pg.addColorStop(1, 'rgba(215, 236, 255, 0)');
+    ctx.fillStyle = pg;
+    ctx.beginPath();
+    ctx.arc(px, py, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. One ultra-soft bokeh foreground visitor silhouette gliding lazily across the extreme lower foreground
+    for (const p of footerPassers) {
+      p.x += p.dir * p.speed * dt;
+      p.walkPh += dt * 3.2;
+      if (p.dir > 0 && p.x > 1.42) p.x = -0.34;
+      else if (p.dir < 0 && p.x < -0.42) p.x = 1.38;
+      if (p.x < -0.22 || p.x > 1.22) continue;
+
+      const cx = p.x * w;
+      const unitH = h * 0.36 * p.scale;
+      const walkBob = Math.abs(Math.sin(p.walkPh)) * unitH * 0.03;
+      const headR = unitH * 0.18;
+      const shW = unitH * 0.56;
+      const headY = h - unitH * 0.72 - walkBob;
+      const shY = headY + headR * 1.45;
+
       ctx.save();
-      ctx.filter = `blur(${plane.blur}px)`;
-      ctx.fillStyle = `rgba(10, 10, 13, ${plane.alpha})`;
-      for (const v of crowdVisitors) {
-        if (v.plane !== pi) continue;
-        const unitH = h * plane.baseRaise * (0.94 + (v.scale - 0.8) * 0.16);
-        drawVisitorSilhouette(ctx, v.x * w, h + 10, unitH, v, now);
-      }
+      ctx.filter = `blur(${p.blur}px)`;
+      ctx.fillStyle = `rgba(12, 11, 13, ${p.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(cx - shW, h + 18);
+      ctx.bezierCurveTo(cx - shW * 0.96, shY + unitH * 0.14, cx - shW * 0.78, shY, cx - headR * 0.45, shY - unitH * 0.04);
+      ctx.lineTo(cx + headR * 0.45, shY - unitH * 0.04);
+      ctx.bezierCurveTo(cx + shW * 0.78, shY, cx + shW * 0.96, shY + unitH * 0.14, cx + shW, h + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx, headY, headR * 0.86, headR * 1.02, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
-
-    // Ultra-subtle bottom edge atmospheric grounding feather
-    const bg = ctx.createLinearGradient(0, h - 22, 0, h);
-    bg.addColorStop(0, 'rgba(10, 10, 13, 0)');
-    bg.addColorStop(1, 'rgba(10, 10, 13, 0.24)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, h - 22, w, 22);
   }
 
   function resizeGalleryCanvases() {
     resizeClothCurtains();
-    // Dome & crowd canvases auto-fit their bounding boxes on render
   }
 
   // =========================================================================
@@ -2827,12 +2694,12 @@
       renderFx(now);
     }
 
-    // GALLERY VIEW: Living Baroque Dome Sky/Sunbeams/Meteors + GPU WebGL2 Soft-Cloth Curtains + DOF Crowd!
+    // GALLERY VIEW: Ultra-Sharp Dome Sky/Sunbeams/Meteors + Calm Heavy-Velvet Cloth + Bottom Scroll Crowd Scene!
     if (state.view === 'gallery' || (galleryView && galleryView.classList.contains('is-open'))) {
       renderDomeAtmosphere(now);
       renderSingleCloth(clothLeft, now);
       renderSingleCloth(clothRight, now);
-      renderCrowd(now);
+      renderFooterSceneAtmosphere(now);
     }
 
     requestAnimationFrame(tick);

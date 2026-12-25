@@ -767,35 +767,7 @@ body {
   transform: translateX(0);
 }
 
-/* Bottom Foreground Museum Crowd Silhouettes (Close-Up Shallow Depth-of-Field Blur) */
-.crowd-foreground {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(118px, 18.5vh, 192px);
-  z-index: 26;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.55s ease;
-}
-
-.gallery-view.is-open .crowd-foreground {
-  opacity: 1;
-}
-
-.gallery-view.is-modal-open .crowd-foreground {
-  opacity: 0;
-}
-
-.crowd-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Scrollable Architectural Hall: Full-Width Top Dome -> Pure-White Gradient -> Pure-White Wall */
+/* Scrollable Architectural Hall: Top Dome -> White Fade -> Pure White Wall -> White Fade -> Bottom Crowd Scene */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -815,11 +787,11 @@ body {
   border-radius: 999px;
 }
 
-/* Full-Bleed Upper-Half Baroque Glass Dome Banner (Underneath Velvet Curtains!) */
+/* Full-Bleed Upper-Half Ultra-Sharp Baroque Glass Dome Banner (Underneath Velvet Curtains) */
 .gallery-dome-banner {
   position: relative;
   width: 100%;
-  height: clamp(340px, 50vh, 520px);
+  height: clamp(360px, 52vh, 540px);
   overflow: hidden;
   background-color: #161d2e;
 }
@@ -840,7 +812,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 44%;
+  image-rendering: -webkit-optimize-contrast;
   pointer-events: none;
   will-change: filter;
 }
@@ -860,26 +833,74 @@ body {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 44%;
+  height: 40%;
   z-index: 4;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.16) 24%,
-    rgba(255, 255, 255, 0.56) 54%,
-    rgba(255, 255, 255, 0.90) 80%,
+    rgba(255, 255, 255, 0.16) 26%,
+    rgba(255, 255, 255, 0.58) 56%,
+    rgba(255, 255, 255, 0.92) 82%,
     #ffffff 100%
   );
 }
 
-/* Pure-White (#FFFFFF) Gallery Frame Zone — Strictly Below Dome Transition */
+/* Pure-White (#FFFFFF) Gallery Frame Zone — Strictly Between Top Dome Fade & Bottom Crowd Fade */
 .gallery-wall-section {
   position: relative;
   z-index: 6;
   width: 100%;
   background-color: #ffffff;
-  padding: clamp(16px, 2.4vh, 30px) clamp(114px, 10.2vw, 174px) clamp(190px, 25vh, 260px);
+  padding: clamp(16px, 2.4vh, 30px) clamp(114px, 10.2vw, 174px) clamp(26px, 4vh, 54px);
+}
+
+/* Full-Bleed Bottom Candid Museum Crowd Scene (Only Visible When Scrolled to Bottom!) */
+.gallery-footer-scene {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: clamp(390px, 60vh, 640px);
+  overflow: hidden;
+  background-color: #ffffff;
+  pointer-events: none;
+}
+
+.footer-scene-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 103%;
+  object-fit: cover;
+  object-position: 50% 96%;
+  will-change: transform;
+}
+
+.footer-motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Pure-White Top Gradient Mirroring the Dome Transition — Seamless Blend Strictly Above Visitors' Heads */
+.footer-white-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 14%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.88) 38%,
+    rgba(255, 255, 255, 0) 100%
+  );
 }
 
 .gallery-topbar {
@@ -1980,7 +2001,8 @@ body {
   }
   .salon-col-outer { padding-top: 0; }
   .gallery-dome-banner { height: clamp(270px, 40vh, 400px); }
-  .gallery-wall-section { padding: 18px clamp(74px, 11vw, 130px) 170px; }
+  .gallery-wall-section { padding: 18px clamp(74px, 11vw, 130px) 32px; }
+  .gallery-footer-scene { height: clamp(300px, 46vh, 460px); }
   .gallery-topbar {
     padding: 0 clamp(140px, 16vw, 220px);
     grid-template-columns: auto 1fr;
@@ -2018,9 +2040,9 @@ body {
   .velvet-curtain-left { left: -18vh; }
   .velvet-curtain-right { right: -18vh; }
   .gallery-dome-banner { height: 240px; }
-  .gallery-wall-section { padding: 14px 54px 140px; }
+  .gallery-wall-section { padding: 14px 54px 24px; }
+  .gallery-footer-scene { height: 270px; }
   .gallery-topbar { padding: 0 58px; }
-  .crowd-foreground { height: 110px; }
   .salon-wall { grid-template-columns: 1fr; }
 }
 
