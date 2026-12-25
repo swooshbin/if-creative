@@ -793,9 +793,9 @@ body {
 .gallery-topbar {
   max-width: 1580px;
   margin: 0 auto 24px;
-  padding: 0 clamp(164px, 15.6vw, 244px);
+  padding: 0 clamp(134px, 13.4vw, 220px);
   display: grid;
-  grid-template-columns: auto minmax(180px, 310px) auto;
+  grid-template-columns: auto minmax(180px, 286px) auto;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -955,6 +955,7 @@ body {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .mini-eyebrow {
