@@ -56,60 +56,31 @@ body {
 
 .fresco-motion-bg {
   position: absolute;
-  inset: -0.5%;
+  inset: -1.6%;
   background-image: url('./assets/fresco-bg.jpg');
-  background-size: 100% 100%;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  will-change: transform;
-  transform: translate3d(0, 0, 0) scale(1.008);
-  contain: strict;
-  overflow: hidden;
-  pointer-events: none;
+  will-change: transform, filter;
   z-index: 0;
   transition: opacity 0.55s ease;
-}
-
-.fresco-bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  object-position: center;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  opacity: 0;
-  transition: opacity 0.55s ease;
-  z-index: 1;
-}
-
-/* On narrower viewports (< 1.48 aspect), avoid excessive vertical stretch while anchoring
-   the left edge cleanly so both the top-left cherub and bottom-left IF CREATIVE never crop */
-@media (max-aspect-ratio: 37/25) {
-  .fresco-motion-bg {
-    background-size: auto 100%;
-    background-position: 0% 50%;
-  }
-  .fresco-bg-video {
-    object-fit: cover;
-    object-position: 0% 50%;
-  }
-}
-
-.fresco-bg-video.is-playing {
-  opacity: 1;
 }
 
 .fresco-motion-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 2;
-  pointer-events: none;
   background: radial-gradient(circle at 50% 50%, rgba(18, 12, 6, 0.02) 45%, rgba(18, 10, 4, 0.22) 100%);
+}
+
+.fresco-motes-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease;
 }
 
 /* Seamless Portal Push-In */
@@ -125,7 +96,8 @@ body {
 }
 
 .fresco-shell.is-portal-open .decode-canvas,
-.fresco-shell.is-portal-open .card-halo {
+.fresco-shell.is-portal-open .card-halo,
+.fresco-shell.is-portal-open .fresco-motes-canvas {
   opacity: 0;
 }
 
@@ -412,11 +384,21 @@ body {
   position: relative;
   z-index: 20;
   flex-shrink: 0;
-  padding: 8px 0 clamp(18px, 2.8vh, 32px);
+  padding: 4px 0 clamp(16px, 2.5vh, 30px);
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: clamp(10px, 1.4vh, 15px);
   transition: opacity 0.38s ease, transform 0.48s var(--ease-out-expo);
+}
+
+.powered-by {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #b0b0b0;
+  text-transform: uppercase;
 }
 
 .marquee-viewport {
@@ -463,7 +445,7 @@ body {
 }
 
 /* ==========================================================================
-   SEAMLESS LUXURY GALLERY PORTAL VEIL — CREATION OF ADAM FINGERTIP TOUCH
+   SEAMLESS LUXURY GALLERY PORTAL VEIL
    ========================================================================== */
 .portal-veil {
   position: fixed;
@@ -476,8 +458,7 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  overflow: hidden;
-  transition: opacity 0.36s var(--ease-portal), visibility 0.36s ease;
+  transition: opacity 0.42s var(--ease-portal), visibility 0.42s ease;
 }
 
 .portal-veil.is-active {
@@ -490,191 +471,24 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 47%, rgba(255, 255, 255, 1) 0%, rgba(252, 249, 244, 0.94) 56%, rgba(122, 18, 30, 0.055) 100%);
-}
-
-/* Full-bleed Creation of Adam Touching Hands Stage */
-.portal-touch-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.28s ease;
-}
-
-.portal-veil.show-touch .portal-touch-stage {
-  opacity: 1;
-}
-
-/* Exact fingertip-anchored wrappers: both fingertips meet pixel-exact at (50vw, 47vh)
-   and sleeves extend cleanly past left/right viewport edges on every screen width */
-.touch-hand-anchor {
-  position: absolute;
-  top: 47%;
-  width: 52.2vw;
-  pointer-events: none;
-}
-
-.touch-anchor-left {
-  right: calc(50% - 0.31vw);
-  transform: translateY(-60.12%);
-}
-
-.touch-anchor-right {
-  left: calc(50% - 0.22vw);
-  transform: translateY(-51.08%);
-}
-
-.touch-hand {
-  width: 100%;
-  will-change: transform, opacity;
-  opacity: 0;
-  transition:
-    transform 0.74s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.36s ease;
-}
-
-.touch-hand img {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  -webkit-user-select: none;
-  filter: drop-shadow(0 18px 28px rgba(24, 16, 10, 0.14));
-}
-
-/* Starting separated poised pose (reaching from left & right edges) */
-.touch-hand-left {
-  transform-origin: 99.4% 60.12%;
-  transform: translate3d(-20vw, 1.4vh, 0) rotate(-2.4deg) scale(0.985);
-}
-
-.touch-hand-right {
-  transform-origin: 0.42% 51.08%;
-  transform: translate3d(20vw, -1.0vh, 0) rotate(2.2deg) scale(0.985);
-}
-
-/* Phase 1: Hands glide tenderly inward until fingertips touch at exact center */
-.portal-veil.is-touching .touch-hand-left {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-}
-
-.portal-veil.is-touching .touch-hand-right {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-}
-
-/* Phase 2: Micro-settle pulse at moment of contact */
-.portal-veil.is-spark .touch-hand-left {
-  opacity: 1;
-  transform: translate3d(2px, 0, 0) rotate(0.25deg) scale(1.012);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
-}
-
-.portal-veil.is-spark .touch-hand-right {
-  opacity: 1;
-  transform: translate3d(-2px, 0, 0) rotate(-0.25deg) scale(1.012);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
-}
-
-/* Phase 3: Gentle release as veil dissolves into Gallery */
-.portal-veil.is-releasing .touch-hand-left {
-  opacity: 0;
-  transform: translate3d(-8vw, 0.6vh, 0) rotate(-1.2deg) scale(1.02);
-  transition: transform 0.42s var(--ease-portal), opacity 0.32s ease;
-}
-
-.portal-veil.is-releasing .touch-hand-right {
-  opacity: 0;
-  transform: translate3d(8vw, -0.5vh, 0) rotate(1.1deg) scale(1.02);
-  transition: transform 0.42s var(--ease-portal), opacity 0.32s ease;
-}
-
-/* Warm Renaissance Golden Spark at exact fingertip contact (50vw, 47vh) */
-.touch-spark-wrap {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  width: 0;
-  height: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.touch-spark-core {
-  position: absolute;
-  left: -46px;
-  top: -46px;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 250, 232, 0.96) 0%,
-    rgba(246, 214, 146, 0.56) 28%,
-    rgba(218, 168, 92, 0.18) 58%,
-    rgba(218, 168, 92, 0) 100%
-  );
-  opacity: 0;
-  transform: scale(0.2);
-}
-
-.touch-spark-ring {
-  position: absolute;
-  left: -42px;
-  top: -42px;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 1.2px solid rgba(196, 152, 82, 0.52);
-  opacity: 0;
-  transform: scale(0.18);
-}
-
-.portal-veil.is-spark .touch-spark-core {
-  animation: touchSparkCore 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.portal-veil.is-spark .touch-ring-a {
-  animation: touchSparkRing 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.portal-veil.is-spark .touch-ring-b {
-  animation: touchSparkRing 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.11s forwards;
-}
-
-@keyframes touchSparkCore {
-  0%   { opacity: 0; transform: scale(0.2); }
-  32%  { opacity: 1; transform: scale(1.18); }
-  100% { opacity: 0; transform: scale(1.65); }
-}
-
-@keyframes touchSparkRing {
-  0%   { opacity: 0; transform: scale(0.18); }
-  24%  { opacity: 0.72; }
-  100% { opacity: 0; transform: scale(2.65); }
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, rgba(252, 249, 246, 0.92) 55%, rgba(122, 18, 30, 0.06) 100%);
 }
 
 .portal-wordmark {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(46px, 11vh, 118px);
-  z-index: 5;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   opacity: 0;
-  transform: translate3d(-50%, 10px, 0) scale(0.97);
+  transform: translateY(10px) scale(0.97);
   transition: opacity 0.34s ease, transform 0.48s var(--ease-out-expo);
 }
 
 .portal-veil.show-wordmark .portal-wordmark {
   opacity: 1;
-  transform: translate3d(-50%, 0, 0) scale(1);
+  transform: translateY(0) scale(1);
 }
 
 .pw-eyebrow {
@@ -688,7 +502,7 @@ body {
 .pw-title {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(24px, 2.8vw, 38px);
   font-weight: 400;
   color: #161311;
   letter-spacing: -0.01em;
@@ -715,7 +529,8 @@ body {
   pointer-events: auto;
 }
 
-/* Native Unstretched Photorealistic Tied-Back Velvet Opera Curtains */
+/* Native Unstretched 4K Haute-Couture Dark-Crimson Silk-Velvet Opera Curtains
+   Subpixel anti-aliased edges + directional multi-layer shadow onto pure #FFFFFF gallery wall */
 .velvet-curtain {
   position: fixed;
   top: -1vh;
@@ -723,7 +538,7 @@ body {
   width: auto;
   pointer-events: none;
   z-index: 30;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
   opacity: 0;
   transition: opacity 0.72s ease, transform 0.95s var(--ease-portal);
 }
@@ -732,21 +547,35 @@ body {
   display: block;
   height: 100%;
   width: auto;
-  max-width: 24vw;
+  max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 18px 28px rgba(42, 6, 12, 0.22)) contrast(1.04) saturate(1.06);
 }
 
+/* Tuck -9.5vh off-edge so sculpted gold tassel stays 100% visible while clearing topbar & all 4 columns */
 .velvet-curtain-left {
-  left: clamp(-118px, -6.4vw, -44px);
+  left: -9.5vh;
   transform-origin: 0% 0%;
   transform: translateX(-55%);
 }
 
+.velvet-curtain-left img {
+  filter:
+    drop-shadow(6px 5px 8px rgba(34, 6, 12, 0.22))
+    drop-shadow(18px 14px 28px rgba(26, 4, 10, 0.14))
+    contrast(1.03) saturate(1.05);
+}
+
 .velvet-curtain-right {
-  right: clamp(-118px, -6.4vw, -44px);
+  right: -9.5vh;
   transform-origin: 100% 0%;
   transform: translateX(55%);
+}
+
+.velvet-curtain-right img {
+  filter:
+    drop-shadow(-6px 5px 8px rgba(34, 6, 12, 0.20))
+    drop-shadow(-18px 14px 28px rgba(26, 4, 10, 0.13))
+    contrast(1.03) saturate(1.05);
 }
 
 .gallery-view.is-open .velvet-curtain-left,
@@ -755,7 +584,7 @@ body {
   transform: translateX(0);
 }
 
-/* Scrollable Pure-White Wall with Generous Curated Air */
+/* Scrollable Pure-White Wall with Generous Curated Air & Clean Curtain Clearance */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -764,7 +593,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   background-color: #ffffff;
-  padding: 20px clamp(86px, 8.6vw, 152px) 110px;
+  padding: 20px clamp(114px, 10.2vw, 174px) 110px;
   scroll-behavior: smooth;
 }
 
@@ -778,7 +607,7 @@ body {
 .gallery-topbar {
   max-width: 1580px;
   margin: 0 auto 24px;
-  padding: 0 clamp(148px, 14.5vw, 230px);
+  padding: 0 clamp(164px, 15.6vw, 244px);
   display: grid;
   grid-template-columns: auto minmax(180px, 310px) auto;
   align-items: center;
@@ -981,7 +810,7 @@ body {
 
 /* Outer left & outer right columns tuck cleanly below the sweeping velvet diagonal */
 .salon-col-outer {
-  padding-top: clamp(148px, 19.5vh, 208px);
+  padding-top: clamp(178px, 23vh, 238px);
 }
 
 .salon-piece {
@@ -1886,10 +1715,10 @@ body {
   .hand-right { width: 47%; right: -5%; top: 19%; }
   .hero-copy { margin-top: 135px; padding: 0 14px; }
   .hero-title { font-size: 26px; }
-  .touch-hand-anchor { width: 66vw; }
 
-  .velvet-curtain img { max-width: 22vw; }
-  .gallery-scroll { padding: 14px 54px 56px; }
+  .velvet-curtain-left { left: -16vh; }
+  .velvet-curtain-right { right: -16vh; }
+  .gallery-scroll { padding: 14px 58px 56px; }
   .gallery-topbar { padding: 0; }
   .salon-wall { grid-template-columns: 1fr; }
 }

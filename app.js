@@ -7,7 +7,7 @@
   // Hero DOM
   const heroView = document.getElementById('heroView');
   const frescoMotionBg = document.getElementById('frescoMotionBg');
-  const frescoBgVideo = document.getElementById('frescoBgVideo');
+  const frescoMotesCanvas = document.getElementById('frescoMotesCanvas');
   const stageCard = document.getElementById('stageCard');
   const heroStage = document.getElementById('heroStage');
   const decodeCanvas = document.getElementById('decodeCanvas');
@@ -548,11 +548,6 @@
     playTone(587.33, 0.62, 0.022, 'sine', 0.12);
     playTone(783.99, 0.78, 0.020, 'sine', 0.26);
   }
-  function playTouchSparkSound() {
-    playTone(1046.5, 0.42, 0.026, 'sine', 0);
-    playTone(1318.51, 0.52, 0.020, 'triangle', 0.04);
-    playTone(1567.98, 0.64, 0.016, 'sine', 0.09);
-  }
 
   // =========================================================================
   // HERO MICRO-SCALE "IF CREATIVE" DENSE CHARACTER DECODE TRAIL ENGINE
@@ -761,6 +756,171 @@
     }
 
     decodeField.activeCount = alive;
+  }
+
+  // =========================================================================
+  // Playful Cyclic Motion for "School of Athens × IF Creative" Fresco Border:
+  // - Sweeping golden cathedral sunlight shafts
+  // - Top-left cherub's smartphone playful signal ripples & twinkling stars
+  // - Bottom-right philosopher's laptop screen glow & rising golden sparks
+  // - Bottom-left carved "IF CREATIVE" stone plaque periodic golden glint
+  // - Drifting warm Renaissance dust motes & tiny 4-point star sparkles
+  // =========================================================================
+  const frescoMotes = Array.from({ length: 46 }, (_, i) => ({
+    x: (i * 0.073 + 0.09) % 1,
+    y: (i * 0.137 + 0.04) % 1,
+    vx: ((i % 7) - 3) * 0.000042 + 0.000028,
+    vy: -0.000045 - (i % 5) * 0.000018,
+    r: 1.1 + (i % 4) * 0.65,
+    phase: i * 1.13,
+    isStar: i % 6 === 0
+  }));
+
+  const laptopSparks = Array.from({ length: 9 }, (_, i) => ({
+    phase: i / 9,
+    driftX: ((i % 5) - 2) * 14,
+    speed: 0.24 + (i % 3) * 0.06,
+    size: 1.5 + (i % 3) * 0.75
+  }));
+
+  function drawFourPointStar(ctx, x, y, r, rot, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rad = i % 2 === 0 ? r : r * 0.28;
+      const a = (i * Math.PI) / 4;
+      const px = Math.cos(a) * rad;
+      const py = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderFrescoMotes(now) {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (frescoMotesCanvas.width !== w || frescoMotesCanvas.height !== h) {
+      frescoMotesCanvas.width = w; frescoMotesCanvas.height = h;
+    }
+    const ctx = frescoMotesCanvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    const t = now * 0.001;
+
+    // 1. Two slow sweeping golden Renaissance cathedral light shafts
+    ctx.save();
+    for (let b = 0; b < 2; b++) {
+      const cycle = ((t * (b === 0 ? 0.075 : 0.055) + b * 0.48) % 1.4) - 0.2;
+      const bx = cycle * w;
+      const bw = w * (b === 0 ? 0.24 : 0.18);
+      const grad = ctx.createLinearGradient(bx - bw, 0, bx + bw, h * 0.9);
+      grad.addColorStop(0, 'rgba(255, 232, 178, 0)');
+      grad.addColorStop(0.5, `rgba(255, 234, 182, ${b === 0 ? 0.13 : 0.09})`);
+      grad.addColorStop(1, 'rgba(255, 232, 178, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(bx - bw * 0.5, 0);
+      ctx.lineTo(bx + bw * 0.5, 0);
+      ctx.lineTo(bx + bw * 0.15, h);
+      ctx.lineTo(bx - bw * 0.85, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Top-Left Cherub's Smartphone Playful AirDrop Signal Ripples & Twinkle
+    const cherubX = w * 0.064;
+    const cherubY = h * 0.105;
+    const cherubGlow = 0.45 + 0.55 * Math.sin(t * 2.4);
+    const cg = ctx.createRadialGradient(cherubX, cherubY, 0, cherubX, cherubY, 34);
+    cg.addColorStop(0, `rgba(255, 248, 224, ${(0.52 * cherubGlow).toFixed(3)})`);
+    cg.addColorStop(0.5, `rgba(255, 220, 145, ${(0.22 * cherubGlow).toFixed(3)})`);
+    cg.addColorStop(1, 'rgba(255, 220, 145, 0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(cherubX, cherubY, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let ring = 0; ring < 2; ring++) {
+      const rp = (t * 0.42 + ring * 0.5) % 1;
+      const rad = 10 + rp * 54;
+      const alpha = Math.sin(rp * Math.PI) * 0.55;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 240, 198, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.8, 2.0 * (1 - rp));
+      ctx.beginPath();
+      ctx.arc(cherubX, cherubY, rad, -Math.PI * 0.72, Math.PI * 0.25);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawFourPointStar(
+      ctx,
+      cherubX + 18 + Math.sin(t * 1.9) * 4,
+      cherubY - 14 + Math.cos(t * 2.1) * 3,
+      5.5 * (0.65 + 0.35 * Math.sin(t * 3.6)),
+      t * 0.9,
+      `rgba(255, 246, 212, ${(0.78 * cherubGlow).toFixed(3)})`
+    );
+
+    // 3. Bottom-Right Philosopher's Glowing Laptop Aura & Rising Creative Sparks
+    const lapX = w * 0.946;
+    const lapY = h * 0.725;
+    const lapPulse = 0.55 + 0.45 * Math.sin(t * 2.1 + 1.2);
+    const lg = ctx.createRadialGradient(lapX, lapY, 0, lapX, lapY, 46);
+    lg.addColorStop(0, `rgba(218, 240, 255, ${(0.44 * lapPulse).toFixed(3)})`);
+    lg.addColorStop(0.45, `rgba(255, 224, 154, ${(0.22 * lapPulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(255, 224, 154, 0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.arc(lapX, lapY, 46, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (const sp of laptopSparks) {
+      const p = (t * sp.speed + sp.phase) % 1;
+      const sx = lapX + Math.sin(p * Math.PI * 2 + sp.phase * 8) * 14 + sp.driftX * p;
+      const sy = lapY - p * h * 0.22;
+      const a = Math.sin(p * Math.PI) * 0.82;
+      drawFourPointStar(ctx, sx, sy, sp.size * (1.2 - p * 0.4), t * 1.1 + sp.phase * 6, `rgba(255, 238, 186, ${a.toFixed(3)})`);
+    }
+
+    // 4. Bottom-Left Carved "IF CREATIVE" Stone Plaque Periodic Sunlight Shimmer
+    const plaqueCycle = (t * 0.24) % 1;
+    if (plaqueCycle < 0.42) {
+      const pp = plaqueCycle / 0.42;
+      const px = w * (0.005 + pp * 0.14);
+      const py = h * 0.935;
+      const pa = Math.sin(pp * Math.PI) * 0.36;
+      const pg = ctx.createRadialGradient(px, py, 0, px, py, 48);
+      pg.addColorStop(0, `rgba(255, 240, 192, ${pa.toFixed(3)})`);
+      pg.addColorStop(1, 'rgba(255, 240, 192, 0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(px, py, 48, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 5. Floating Warm Renaissance Dust Motes & Occasional Twinkling 4-Point Stars
+    for (const m of frescoMotes) {
+      m.x = (m.x + m.vx + 1) % 1;
+      m.y = (m.y + m.vy + 1) % 1;
+      const pulse = 0.42 + 0.58 * Math.sin(now * 0.0022 + m.phase);
+      const px = m.x * w, py = m.y * h;
+      if (m.isStar) {
+        drawFourPointStar(ctx, px, py, m.r * 2.5, t * 0.5 + m.phase, `rgba(255, 238, 186, ${(0.76 * pulse).toFixed(3)})`);
+      } else {
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, m.r * 3.1);
+        grad.addColorStop(0, `rgba(255, 230, 165, ${(0.80 * pulse).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 215, 130, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, py, m.r * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
   }
 
   // =========================================================================
@@ -998,74 +1158,39 @@
   });
 
   // =========================================================================
-  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> CREATION OF ADAM TOUCH -> GALLERY
+  // SEAMLESS ARCHITECTURAL PORTAL PUSH-IN -> GALLERY
   // =========================================================================
-  let touchAssetsWarmed = false;
-  function warmTouchHandAssets() {
-    if (touchAssetsWarmed) return;
-    touchAssetsWarmed = true;
-    ['./assets/touch-hand-left.png', './assets/touch-hand-right.png'].forEach((src) => {
-      const im = new Image();
-      im.decoding = 'async';
-      im.src = src;
-      if (typeof im.decode === 'function') im.decode().catch(() => {});
-    });
-  }
-
-  function resetPortalTouchClasses() {
-    portalVeil.classList.remove('show-touch', 'is-touching', 'is-spark', 'is-releasing', 'show-wordmark');
-  }
-
   function enterGallery() {
     if (state.view !== 'hero') return;
     state.view = 'transitioning';
     state.isInteractiveAudio = true;
     decodeField.pointerInside = false;
-    warmTouchHandAssets();
     playPortalChord();
 
     state.leftTargetX = -260; state.leftTargetRot = 4;
     state.rightTargetX = 260; state.rightTargetRot = -4;
     heroView.classList.add('is-portal-open');
 
-    // Phase 0: Reveal crisp white portal veil + separated Renaissance hands
     setTimeout(() => {
-      resetPortalTouchClasses();
-      portalVeil.classList.add('is-active', 'show-touch');
-      void portalVeil.offsetWidth;
-      // Phase 1: Both hands glide inward toward fingertip contact
-      requestAnimationFrame(() => {
-        portalVeil.classList.add('is-touching', 'show-wordmark');
-      });
-    }, 220);
+      portalVeil.classList.add('is-active');
+      requestAnimationFrame(() => portalVeil.classList.add('show-wordmark'));
+    }, 260);
 
-    // Phase 2: Exact fingertip touch + golden museum spark bloom
-    setTimeout(() => {
-      portalVeil.classList.add('is-spark');
-      if (state.isInteractiveAudio) playTouchSparkSound();
-    }, 980);
-
-    // Phase 3: Prepare Gallery underneath, gently release hands & dissolve veil
     setTimeout(() => {
       heroView.classList.add('is-hidden');
       heroView.classList.remove('is-portal-open');
-      pauseFrescoVideo();
       galleryView.classList.add('is-open');
       galleryView.setAttribute('aria-hidden', 'false');
       galleryScroll.scrollTop = 0;
       staggerRevealSalonPieces();
 
-      portalVeil.classList.add('is-releasing');
       portalVeil.classList.remove('show-wordmark');
-      setTimeout(() => {
-        portalVeil.classList.remove('is-active');
-        setTimeout(resetPortalTouchClasses, 380);
-      }, 180);
-    }, 1480);
+      setTimeout(() => portalVeil.classList.remove('is-active'), 180);
+    }, 740);
 
     setTimeout(() => {
       state.view = 'gallery';
-    }, 1980);
+    }, 1360);
   }
 
   function returnToHero() {
@@ -1081,7 +1206,6 @@
     }
     playPortalChord();
 
-    resetPortalTouchClasses();
     portalVeil.classList.add('is-active');
 
     setTimeout(() => {
@@ -1097,8 +1221,6 @@
       requestAnimationFrame(() => {
         portalVeil.classList.remove('is-active');
         heroView.classList.remove('is-portal-open');
-        if (!frescoVideoInitialized) initFrescoVideo();
-        else playFrescoVideo();
       });
     }, 340);
 
@@ -1681,65 +1803,6 @@
   });
 
   // =========================================================================
-  // PROGRESSIVE NON-BLOCKING HERO BACKGROUND VIDEO LIFECYCLE
-  // Paints instant frame-0 poster first, streams lightweight faststart MP4
-  // asynchronously, pauses automatically in gallery or hidden tabs.
-  // =========================================================================
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
-  let frescoVideoInitialized = false;
-
-  function playFrescoVideo() {
-    if (!frescoBgVideo || !frescoVideoInitialized || prefersReducedMotion || saveDataEnabled) return;
-    if (document.hidden || state.view === 'gallery') return;
-    const p = frescoBgVideo.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-  }
-
-  function pauseFrescoVideo() {
-    if (!frescoBgVideo || frescoBgVideo.paused) return;
-    try { frescoBgVideo.pause(); } catch (_) {}
-  }
-
-  function initFrescoVideo() {
-    if (!frescoBgVideo || frescoVideoInitialized || prefersReducedMotion || saveDataEnabled) return;
-    frescoVideoInitialized = true;
-    frescoBgVideo.muted = true;
-    frescoBgVideo.defaultMuted = true;
-    frescoBgVideo.playsInline = true;
-
-    const markPlaying = () => {
-      if (frescoBgVideo.readyState >= 2) {
-        frescoBgVideo.classList.add('is-playing');
-      }
-    };
-    frescoBgVideo.addEventListener('playing', markPlaying);
-    frescoBgVideo.addEventListener('canplay', () => {
-      playFrescoVideo();
-      markPlaying();
-    });
-    frescoBgVideo.addEventListener('error', () => {
-      frescoBgVideo.classList.remove('is-playing');
-    });
-
-    // Attach source asynchronously after first interactive paint so hero assets load first
-    frescoBgVideo.preload = 'auto';
-    frescoBgVideo.src = './assets/fresco-bg.mp4';
-    frescoBgVideo.load();
-    playFrescoVideo();
-
-    // Gentle fallback unlock if a strict mobile browser defers muted autoplay until touch
-    window.addEventListener('pointerdown', () => {
-      if (state.view === 'hero' && frescoBgVideo.paused) playFrescoVideo();
-    }, { once: true, passive: true });
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseFrescoVideo();
-    else if (state.view === 'hero') playFrescoVideo();
-  });
-
-  // =========================================================================
   // FX CANVAS & MAIN 60FPS ANIMATION LOOP
   // =========================================================================
   function resizeHeroCanvases() {
@@ -1810,16 +1873,16 @@
 
   function tick(now) {
     if (state.view === 'hero' || state.view === 'transitioning') {
-      // 1. Subtle GPU-composited floating motion kept ultra-gentle so corner cherub & IF CREATIVE never clip
-      if (!prefersReducedMotion) {
-        const ft = now * 0.001;
-        const bgPanX = Math.sin(ft * 0.42) * 3.4 - state.mouseNX * 2.6;
-        const bgPanY = Math.sin(ft * 0.84) * 2.4 - state.mouseNY * 2.0;
-        const bgScale = 1.008 + Math.sin(ft * 0.52) * 0.004;
-        const bgRot = Math.sin(ft * 0.34) * 0.12;
-        frescoMotionBg.style.transform =
-          `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
-      }
+      // 1. Playful buoyant cyclic figure-8 fresco float (keeps cherub, full IF CREATIVE plaque & laptop visible!)
+      const ft = now * 0.001;
+      const bgPanX = Math.sin(ft * 0.44) * 8.5 - state.mouseNX * 6.5;
+      const bgPanY = Math.sin(ft * 0.88) * 5.0 - state.mouseNY * 5.0;
+      const bgScale = 1.016 + Math.sin(ft * 0.56) * 0.012;
+      const bgRot = Math.sin(ft * 0.36) * 0.32;
+      const bgWarmth = 0.99 + Math.sin(ft * 0.72) * 0.055;
+      frescoMotionBg.style.transform = `translate3d(${bgPanX.toFixed(2)}px, ${bgPanY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)}) rotate(${bgRot.toFixed(3)}deg)`;
+      frescoMotionBg.style.filter = `brightness(${bgWarmth.toFixed(3)}) saturate(1.04)`;
+      renderFrescoMotes(now);
 
       // 2. Micro-scale "IF CREATIVE" mouse decode trail inside white card
       renderDecodeTrail(now);
@@ -1977,16 +2040,21 @@
       renderFx(now);
     }
 
-    // GALLERY VIEW: Ultra-Delicate Natural Velvet Breathing Sway
+    // GALLERY VIEW: Ultra-Delicate Natural Silk-Velvet Breathing Sway & Subtle Light-Catch Sheen
     if (state.view === 'gallery') {
       const t = now * 0.001;
-      const rotL   = Math.sin(t * 0.65) * 0.42 + Math.sin(t * 1.18 + 0.6) * 0.16;
-      const scaleL = 1 + Math.sin(t * 0.56 + 0.5) * 0.011;
-      const rotR   = -(Math.sin(t * 0.61 + 1.9) * 0.42 + Math.sin(t * 1.12 + 2.3) * 0.16);
-      const scaleR = 1 + Math.sin(t * 0.52 + 2.2) * 0.011;
+      const rotL    = Math.sin(t * 0.62) * 0.36 + Math.sin(t * 1.14 + 0.6) * 0.14;
+      const scaleL  = 1 + Math.sin(t * 0.54 + 0.5) * 0.009;
+      const sheenL  = 1.0 + Math.sin(t * 0.62 + 0.4) * 0.025;
+
+      const rotR    = -(Math.sin(t * 0.58 + 1.9) * 0.36 + Math.sin(t * 1.08 + 2.3) * 0.14);
+      const scaleR  = 1 + Math.sin(t * 0.50 + 2.2) * 0.009;
+      const sheenR  = 1.0 + Math.sin(t * 0.58 + 2.1) * 0.025;
 
       velvetLeftEl.style.transform  = `rotate(${rotL.toFixed(3)}deg) scaleX(${scaleL.toFixed(4)})`;
+      velvetLeftEl.style.filter     = `brightness(${sheenL.toFixed(3)})`;
       velvetRightEl.style.transform = `rotate(${rotR.toFixed(3)}deg) scaleX(${scaleR.toFixed(4)})`;
+      velvetRightEl.style.filter    = `brightness(${sheenR.toFixed(3)})`;
     }
 
     requestAnimationFrame(tick);
@@ -2010,12 +2078,6 @@
     resizeHeroCanvases();
     runIntroReveal();
     requestAnimationFrame(tick);
-    // Start progressive video streaming right after hero paint so interactive stage is never blocked
-    requestAnimationFrame(() => setTimeout(() => {
-      if (state.view === 'hero') initFrescoVideo();
-      // Quietly pre-decode the Creation of Adam transition hands after hero settles
-      setTimeout(warmTouchHandAssets, 420);
-    }, 60));
   };
 
   if (document.readyState === 'complete') boot();
