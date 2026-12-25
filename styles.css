@@ -767,7 +767,7 @@ body {
   transform: translateX(0);
 }
 
-/* Scrollable Architectural Hall: Top Dome -> White Fade -> Pure White Wall -> White Fade -> Bottom Crowd Scene */
+/* Pure-White (#FFFFFF) Scrollable Museum Wall */
 .gallery-scroll {
   position: relative;
   z-index: 10;
@@ -787,131 +787,21 @@ body {
   border-radius: 999px;
 }
 
-/* Full-Bleed Upper-Half Ultra-Sharp Baroque Glass Dome Banner (Underneath Velvet Curtains) */
-.gallery-dome-banner {
-  position: relative;
-  width: 100%;
-  height: clamp(360px, 52vh, 540px);
-  overflow: hidden;
-  background-color: #161d2e;
-}
-
-.dome-sky-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.dome-arch-img {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 44%;
-  image-rendering: -webkit-optimize-contrast;
-  pointer-events: none;
-  will-change: filter;
-}
-
-.dome-light-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* Smooth Pure-White Architectural Transition dissolving Dome into #FFFFFF Gallery Wall */
-.dome-white-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 40%;
-  z-index: 4;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.16) 26%,
-    rgba(255, 255, 255, 0.58) 56%,
-    rgba(255, 255, 255, 0.92) 82%,
-    #ffffff 100%
-  );
-}
-
-/* Pure-White (#FFFFFF) Gallery Frame Zone — Strictly Between Top Dome Fade & Bottom Crowd Fade */
+/* Pure-White (#FFFFFF) Gallery Frame Zone */
 .gallery-wall-section {
   position: relative;
   z-index: 6;
   width: 100%;
   background-color: #ffffff;
-  padding: clamp(16px, 2.4vh, 30px) clamp(114px, 10.2vw, 174px) clamp(26px, 4vh, 54px);
-}
-
-/* Full-Bleed Bottom Candid Museum Crowd Scene (Only Visible When Scrolled to Bottom!) */
-.gallery-footer-scene {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  height: clamp(390px, 60vh, 640px);
-  overflow: hidden;
-  background-color: #ffffff;
-  pointer-events: none;
-}
-
-.footer-scene-img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 103%;
-  object-fit: cover;
-  object-position: 50% 96%;
-  will-change: transform;
-}
-
-.footer-motion-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Pure-White Top Gradient Mirroring the Dome Transition — Seamless Blend Strictly Above Visitors' Heads */
-.footer-white-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 14%;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.88) 38%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  padding: clamp(14px, 2vh, 24px) clamp(114px, 10.2vw, 174px) clamp(90px, 11vh, 140px);
 }
 
 .gallery-topbar {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 8;
   max-width: 1580px;
   margin: 0 auto;
-  padding: 0 clamp(238px, 22vw, 352px);
+  padding: clamp(22px, 3vh, 34px) clamp(238px, 22vw, 352px) clamp(14px, 2vh, 24px);
   display: grid;
   grid-template-columns: auto minmax(180px, 286px) auto;
   align-items: center;
@@ -919,7 +809,7 @@ body {
   gap: 16px;
 }
 
-/* Minimalist Apple Frosted Glass Search Capsule (Legible over Day & Night Dome Arch) */
+/* Minimalist Apple Search Capsule on Pure White Gallery Wall */
 .gallery-search {
   position: relative;
   width: 100%;
@@ -927,25 +817,22 @@ body {
   display: flex;
   align-items: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.16);
+  background: rgba(246, 245, 243, 0.85);
+  border: 1px solid rgba(25, 22, 18, 0.09);
   padding: 0 12px;
   gap: 8px;
   transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 .gallery-search:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(242, 240, 237, 0.96);
+  border-color: rgba(25, 22, 18, 0.16);
 }
 
 .gallery-search:focus-within {
   background: #ffffff;
-  border-color: rgba(25, 22, 18, 0.36);
-  box-shadow: 0 6px 24px rgba(12, 10, 14, 0.22), 0 0 0 3px rgba(255, 255, 255, 0.35);
+  border-color: rgba(25, 22, 18, 0.26);
+  box-shadow: 0 4px 16px rgba(18, 16, 14, 0.08), 0 0 0 3px rgba(25, 22, 18, 0.05);
 }
 
 .gallery-search-icon {
@@ -1053,11 +940,8 @@ body {
   gap: 7px;
   padding: 6px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.16);
+  border: 1px solid rgba(25, 22, 18, 0.12);
+  background: rgba(255, 255, 255, 0.92);
   color: #1f1b18;
   font-family: var(--font-sans);
   font-size: 11px;
@@ -1080,13 +964,7 @@ body {
   align-items: baseline;
   gap: 8px;
   white-space: nowrap;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.50);
-  box-shadow: 0 4px 18px rgba(12, 10, 14, 0.14);
+  padding: 6px 12px;
 }
 
 .mini-eyebrow {
@@ -1126,9 +1004,9 @@ body {
   gap: clamp(36px, 3.6vw, 56px);
 }
 
-/* Gentle curated stagger on outer columns (now starting cleanly on pure white below the grand dome!) */
+/* Curated salon stagger on outer columns so top outer frames sit 100% clear of the upper velvet drape */
 .salon-col-outer {
-  padding-top: clamp(26px, 3.6vh, 46px);
+  padding-top: clamp(92px, 12vh, 126px);
 }
 
 .salon-piece {
@@ -2000,11 +1878,9 @@ body {
     gap: clamp(28px, 3.6vw, 44px);
   }
   .salon-col-outer { padding-top: 0; }
-  .gallery-dome-banner { height: clamp(270px, 40vh, 400px); }
-  .gallery-wall-section { padding: 18px clamp(74px, 11vw, 130px) 32px; }
-  .gallery-footer-scene { height: clamp(300px, 46vh, 460px); }
+  .gallery-wall-section { padding: 14px clamp(74px, 11vw, 130px) 72px; }
   .gallery-topbar {
-    padding: 0 clamp(140px, 16vw, 220px);
+    padding: 20px clamp(140px, 16vw, 220px) 14px;
     grid-template-columns: auto 1fr;
     row-gap: 10px;
   }
@@ -2039,10 +1915,8 @@ body {
 
   .velvet-curtain-left { left: -18vh; }
   .velvet-curtain-right { right: -18vh; }
-  .gallery-dome-banner { height: 240px; }
-  .gallery-wall-section { padding: 14px 54px 24px; }
-  .gallery-footer-scene { height: 270px; }
-  .gallery-topbar { padding: 0 58px; }
+  .gallery-wall-section { padding: 12px 54px 64px; }
+  .gallery-topbar { padding: 18px 58px 12px; }
   .salon-wall { grid-template-columns: 1fr; }
 }
 
